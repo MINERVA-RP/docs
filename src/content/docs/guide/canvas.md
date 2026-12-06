@@ -1,0 +1,94 @@
+---
+title: "Canvas"
+description: "Draw diagrams, research maps and whiteboards on a freeform canvas, embed them in notes, and have the assistant edit them."
+---
+
+A canvas is a freeform whiteboard for diagrams, maps of the literature and sketching, built on Excalidraw and kept in your universe with everything else.
+
+<Screen id="canvas" alt="A research map on a canvas, showing six families of methods, each a box of papers, with arrows into the thesis question and a sticky note" />
+
+## Create a canvas
+
+Right-click a folder or empty space in the sidebar's Universe tree and choose **New** → **Canvas**. To attach one to a paper, open its [**Artefacts** tab](reader.md), then **Add an artefact** → **Canvas**. To copy in an `.excalidraw` file you already have, choose **Add** → **From this device…** in the tree.
+
+A canvas saves as you draw, and reopens at the position and zoom you left it on that device.
+
+## Draw
+
+The toolbar sits at the top of the canvas. Hover a tool to see its keyboard shortcut.
+
+- **Tools** are **Select**, **Pan**, **Rectangle**, **Diamond**, **Ellipse**, **Arrow**, **Line**, **Draw**, **Text**, **Image**, **Eraser** and **Frame**
+- **Keep selected tool active** stays on one tool for several shapes in a row
+- **History** has **Undo** and **Redo**
+- **View** has **Zoom in**, **Zoom out** and **Zoom to fit**. Click the percentage to reset to 100%.
+- **Find on canvas** searches the text on the canvas
+- **Library** holds your reusable shapes, shared across every canvas in the universe
+
+Selecting something shows its colours, stroke and fill. On a narrow layout, those controls move behind a **Style selection** button in the toolbar.
+
+Pinch or Cmd/Ctrl-scroll to zoom.
+
+## Change the canvas
+
+**Menu**, at the left of the toolbar, has the settings that apply to the whole canvas:
+
+- **Canvas background** is **White**, **Light gray**, **Sepia**, **Dark** or **Transparent**
+- **Theme** is **Match app**, **Light** or **Dark**
+- **Show minimap** adds a small overview you can use to pan around
+- **Open scene…** replaces this canvas with an `.excalidraw` or `.json` file
+- **Clear canvas…** removes everything, and you can undo it
+
+## Add shape libraries
+
+The **Library** panel can browse the public libraries at libraries.excalidraw.com. With a canvas open, choosing **Add to Excalidraw** on that site sends the library back to Minerva and adds it to your shapes.
+
+:::note[Desktop only]
+Installing a library from that site isn't available on iOS or Android.
+:::
+
+## Put a canvas in a note
+
+In a [note](notes-and-writing.md), type `/` and choose **Embed**, then pick the canvas, or type `@` or `[[` and choose it under **Embed Canvas**. The note shows a read-only snapshot that updates when the canvas changes, with **open canvas** to go and edit it.
+
+## Draw with the assistant
+
+To ask about a canvas where it is, open **Menu**, at the left of the toolbar, and choose **AI Assistant**. **Ask about** and **Explain** cover the selected shapes, or the whole canvas, and open a small bubble beside them. A picture of the shapes and the text on them go with your question, and the conversation is saved with your other chats, as in the [reader](reader.md#ask-the-assistant).
+
+The [research assistant](research-assistant.md) can read any canvas and propose changes to it. The canvas you have open is the one it looks at by default, so you can ask it to check a diagram or add to it.
+
+To understand a canvas, it reads its elements, labels and connections, and can render it to an image to judge the layout.
+
+To change a canvas, it can:
+
+- Add rectangles, ellipses, diamonds, text, arrows and lines, and connect arrows to shapes
+- Move, resize, relabel and recolour existing elements
+- Delete elements
+
+It can't add freehand strokes, images or frames.
+
+Every edit waits for your approval. You see a summary of the changes in an approval card and press **Apply**. An open canvas updates in place, and a closed one is rewritten on disk.
+
+## Export and share
+
+**Menu** has the ways to get a canvas out:
+
+- **Export to PNG…** and **Export to SVG…** save an image wherever you choose. On iOS and Android they open the share sheet, where **Save to Files** or another app takes it.
+- **Share image…** sends a PNG through your system's share sheet. It isn't available on Linux, which has no share sheet.
+- **Send to people…** sends the editable canvas to people in your organizations, and needs you to be signed in.
+
+Right-click the canvas in the Universe tree for **Share as web link…**. See [Sync and sharing](sync-and-sharing.md).
+
+## Where it's stored
+
+- A canvas is a `.excalidraw` file under `notes/` in your universe. A paper's canvases are in its `artefacts/` folder.
+- The shape library is `.excalidraw-library.excalidrawlib` at the universe root.
+- The position and zoom you left a canvas at stay on that device and don't sync.
+
+See [data and storage](../architecture/data-and-storage.md).
+
+## Related
+
+- [Notes and writing](notes-and-writing.md) to embed a canvas
+- [Reader](reader.md) for a paper's artefacts
+- [Research assistant](research-assistant.md) and [how the assistant works](../architecture/ai.md)
+- [Workspace](workspace.md) to place a canvas in a space

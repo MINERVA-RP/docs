@@ -1,0 +1,44 @@
+---
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+import { sections, sectionOf } from '../nav.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const current = sectionOf(Astro.locals.starlightRoute.id);
+---
+
+{/* The header has no room for the section tabs on a phone, so the menu carries them. */}
+<nav class="sections" aria-label="Sections">
+  {
+    sections.map((section) => (
+      <a href={`${base}/${section.href}`} aria-current={section === current ? 'true' : undefined}>
+        {section.label}
+      </a>
+    ))
+  }
+</nav>
+
+<Default><slot /></Default>
+
+<style>
+  .sections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+  .sections a {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+  .sections a[aria-current] {
+    color: var(--sl-color-white);
+  }
+  @media (min-width: 50rem) {
+    .sections {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../site.config.mjs';
+import { sections } from '../nav.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pages = new Map((await getCollection('docs')).map((page) => [page.id, page.data]));
+
+const link = (id: string) => {
+  const page = pages.get(id);
+  if (!page) throw new Error(`The home page lists "${id}", which is not a page.`);
+  return { href: `${base}/${id}/`, label: page.title };
+};
+const shot = (theme: 'light' | 'dark') => `${base}/screens/dashboard-${theme}.webp`;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Minerva documentation',
+    description: site.description,
+    template: 'splash',
+    tableOfContents: false,
+  }}
+>
+  <div class="home not-content">
+    <h1 class="home-title" id="_top">Minerva documentation</h1>
+    <p class="home-lead">
+      Minerva is a local-first research workspace for reading papers, writing notes and working
+      with an AI assistant. These pages explain how to use it and how it is built.
+    </p>
+    <div class="home-actions">
+      <a class="primary" href={`${base}/guide/getting-started/`}>Get started</a>
+      <a href={`${base}/architecture/`}>See how it is built</a>
+    </div>
+
+    <figure class="screen">
+      <img
+        class="screen-light"
+        src={shot('light')}
+        alt="The Minerva dashboard, with a search box, the next deadlines, unread papers and the library graph"
+        width="1920"
+        height="1200"
+      />
+      <img
+        class="screen-dark"
+        src={shot('dark')}
+        alt="The Minerva dashboard, with a search box, the next deadlines, unread papers and the library graph"
+        width="1920"
+        height="1200"
+      />
+    </figure>
+
+    <div class="home-sections">
+      {
+        sections.map((section) => (
+          <section class="home-section">
+            <div>
+              <h2>
+                <a href={`${base}/${section.href}`}>{section.label}</a>
+              </h2>
+              <p>{section.summary}</p>
+            </div>
+            <ul>
+              {section.featured.map(link).map(({ href, label }) => (
+                <li>
+                  <a href={href}>{label}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</StarlightPage>

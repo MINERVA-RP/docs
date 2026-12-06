@@ -1,0 +1,130 @@
+---
+title: "Notes and writing"
+description: "Write in a block editor that saves plain Markdown, with math, diagrams, links to your papers, and LaTeX projects you can compile."
+---
+
+Notes are written in a block editor and saved as plain Markdown files, with math, diagrams and links to everything else in your library. Use them for reading notes, literature surveys and drafts.
+
+<Screen id="note" alt="A literature survey in the note editor, with links to papers, a comparison table and inline math" />
+
+## Create a note
+
+Right-click a folder or empty space in the sidebar's Universe tree and choose **New** → **Note**. On a phone, go to **Library → Notes**, open the folder you want and tap the **+** button at the bottom right. Every paper also has its own note in the reader's [**Artefacts** tab](reader.md).
+
+To bring in Markdown files you already have, choose **Add** → **From this device…**. To import a whole vault or export, see [Library and import](library-and-import.md).
+
+Notes save as you type. Renaming the title renames the file.
+
+## Write with blocks
+
+Type `/` to open the block menu. It holds headings, quotes, lists, check lists, code blocks with syntax highlighting, dividers, tables and images, along with the blocks below. Drag a block by its handle to move it, or on a phone use the bar above the keyboard, which also holds the formatting buttons. Paste an image to add it to the note.
+
+The editor only offers formatting that Markdown can store (bold, italic, strikethrough and inline code). Tables keep one header row.
+
+| In the `/` menu | What it does |
+| --- | --- |
+| **Math** | A LaTeX equation block |
+| **Mermaid**, **Graphviz** | A diagram drawn from text |
+| **Embed** | A note, canvas or document shown inside this note |
+| **YouTube** | A playable video from its URL |
+| **Date**, **Date (long)**, **Time**, **Timestamp** | Inserts the current value as text |
+| **Ask AI about this note** | Opens the assistant with the note attached |
+| **Dictate** | Starts voice typing at the cursor |
+
+## Write math
+
+Type `$x^2$` for inline math, and it renders when you close the `$`. Use **Math** in the `/` menu for an equation on its own line. Click any equation to edit it, with buttons for common snippets such as fractions and sums. Math renders with KaTeX and saves as ordinary `$...$` and fenced `math` blocks. Pasted Markdown containing `$...$` or `$$...$$` becomes math too.
+
+## Draw diagrams
+
+Choose **Mermaid** or **Graphviz** from the `/` menu, then write the diagram's source. Click a diagram to edit it. Both save as fenced code blocks, so other Markdown tools still show the source.
+
+## Link and embed
+
+Type `@` or `[[` to link to anything. The menu suggests your documents and notes, and the same list offers:
+
+- **Embed Notes** to show another note's contents inline
+- **Embed Canvas** to show a read-only snapshot of a [canvas](canvas.md), with **open canvas** to edit it
+- **Embed Doc Notes** to show a paper's own note inline
+- **Create note** to make a note from what you typed
+
+Embedding a document through **Embed** shows a preview of the file beside its note.
+
+Cmd/Ctrl-click a link to follow it. A link to a paper opens its preview drawer, and Cmd/Ctrl-double-click opens the full paper. In reading mode a plain click follows a link.
+
+Obsidian-style links in your files, such as `[[Note]]`, `[[Note|alias]]`, `[[Note#Heading]]` and `![[image.png]]`, are kept as written and resolved by name. Clicking a link to a note that doesn't exist yet creates it next to the current note.
+
+To see what connects to a note, press **Show details** and open **Connections**. **Linked items** lists **Outgoing** links and **Backlinks**, and **Graph** draws them. Each note remembers whether its details are shown, as each document in the [reader](reader.md) does.
+
+## Change how you view a note
+
+The toolbar switches between three views:
+
+- **Rich text**, the block editor
+- **Split raw markdown and preview**
+- **Raw markdown**
+
+In rich text, **Switch to reading mode** makes the note read-only. Settings → Editor → **Open notes in reading mode** makes that the default. Notes with two or more headings get an outline rail you can click to jump around, and **Find** or Cmd/Ctrl+F searches within the note. With text selected on one line, find opens already searching for it, starting at the text you selected.
+
+Front matter at the top of a file shows as a collapsed properties line and is saved exactly as written. Edit it in the Markdown view. HTML, footnote definitions, Obsidian callouts and `%%` comments are also kept as written.
+
+The preview shows HTML in a note the way GitHub does, so `<details>`, `<kbd>`, `<sub>`, `<br>`, `align` and image `width` work. Scripts, styles and anything else GitHub removes are left out, and HTML comments are hidden. Rich text shows a block of HTML as its source.
+
+## Listen, dictate and ask
+
+- **Read this note aloud** in the toolbar reads it with your chosen voice. Right-clicking selected text, a formula or a diagram also gives **Read Aloud**, with **Read the selection**, **Read the whole note** and **Stop reading**. Equations are announced as "Equation" rather than spelled out, and diagrams are skipped. See [Listen to a paper](reader.md#listen-to-a-paper) for the voice settings.
+- **Dictate** in the `/` menu or the microphone in the toolbar inserts speech at the cursor.
+- Type `/ai` followed by an instruction to start a [research assistant](research-assistant.md) thread with the note, up to the cursor, attached. Nothing is sent until you press Enter.
+- Ask the assistant to change the note on screen, such as "add this under Results" or "put a summary here", and it edits just that part. "Here" means your cursor. What you've typed is saved first, and the note updates in place.
+- Right-click text you've selected, a math block or formula, or a diagram for **AI Assistant**. **Ask about** and **Explain** open a small bubble beside it to ask the assistant there, as in the [reader](reader.md#ask-the-assistant). The conversation is saved with your other chats, and **Open in assistant** carries it on in the panel. Right-clicking a word you haven't selected keeps the system's menu, with its spelling suggestions.
+
+:::note[Platform differences]
+Dictation runs on desktop, where it needs a downloaded speech model, and on iOS and Android, which use the phone's own speech recognition. The **AI Assistant** menu is desktop only. Phones keep their own selection menus.
+:::
+
+## Export a note
+
+The toolbar's **Export** menu has **Save as Markdown**, **Word document…**, **PDF…** and **Other formats…**. The last three open the Export window, which also makes OpenDocument, HTML and LaTeX, turns links to your papers into citations and typesets the PDF. See [Export to Word and PDF](export.md). **Print…** (Cmd/Ctrl+P) opens the note as a page in your default browser instead, styled as Minerva shows it, for its print dialog. On iOS and Android the menu has **Save as Markdown** only, and it opens the share sheet, where **Save to Files** or another app takes the file.
+
+The **Info** tab in the note's details has the share buttons, and its **Files** section starts with **Save a copy…** and **Reveal** (not on phones). See [Sync and sharing](sync-and-sharing.md).
+
+## Write LaTeX projects
+
+A LaTeX project is a folder of source files with an editor, a compiler and a PDF preview side by side. Right-click in the Universe tree and choose **New** → **Project**, then **Start from template** for a folder with a starter `main.tex`, or **Reference a folder…** to point at an existing folder without copying anything.
+
+- **Complete as you type.** `\` suggests commands, with your project's own first. Those are anything defined with `\newcommand`, `\renewcommand`, `\DeclareMathOperator`, `\NewDocumentCommand`, `\DeclarePairedDelimiter` or `\def` in any of its `.tex`, `.sty` or `.cls` files. Choosing one inserts a placeholder for each required argument, and the suggestion shows how many arguments it takes and which file defines it. `\begin{` suggests the project's environments and theorems, `\ref{` the labels from every file, and `\cite{` the keys in its `.bib` files. Edits you haven't saved count too.
+- **AI suggestions as you type.** Pause at the end of a line, or before only closing brackets, and your AI model suggests how the sentence or line goes on, in grey after the cursor. Tab accepts all of it, Cmd/Ctrl+Right Arrow accepts the next word, and Escape or typing something else dismisses it. Suggestions use your project's own macros. They're on by default and need an AI provider set up. Each one sends the text around the cursor to that provider, as [Models and privacy](models-and-privacy.md#suggestions-as-you-type) describes. Turn them off under Settings → Editor → **AI suggestions as you type**.
+- **Compile.** Press **Compile** or Cmd/Ctrl+Enter. Cmd/Ctrl+S saves and recompiles.
+- **Choose what to build.** The arrow beside **Compile** lists every file in the folder that starts a document with `\documentclass` (including one written as `\expandafter\documentclass\expandafter[\mode]{book}`, which some books use to set their options at build time), with its title and class, so you never have to find the right file first. Standalone figures and `subfiles` chapters are listed separately. When you open a `.tex` file and the choice is clear (the file is a document itself, it names its root with `% !TEX root`, or the folder has a single document or a top-level `main.tex`), Minerva picks it for you. The same menu sets the engine (pdfLaTeX, XeLaTeX or LuaLaTeX), unless the document asks for one with a `% !TEX program` line, and **Stop compiling this folder** turns compiling off until you choose a document again. Picking a document that has never been compiled builds it straight away.
+- **Read errors.** The console button at the right of the toolbar shows how many errors and warnings the last build left, and opens the panel at the bottom of the editor. **Problems** lists them. Click one with a file and line to jump there. **Output** has the full latexmk and engine log, and its `file:line` references are links too. A failed build opens **Problems** by itself.
+- **Use a terminal.** **Terminal** in the same panel is a shell in the project folder. Its shell keeps running when you close the panel, and Cmd/Ctrl-clicking a `path:line` in its output opens that line in the editor. While it has focus, its keys go to the shell, so Ctrl+S there is the shell's rather than a save. See [In the terminal](workspace.md#in-the-terminal). Source control has a terminal button that opens it as well.
+- **Move between source and PDF.** Double-click the PDF to jump to the matching source line, or use the SyncTeX buttons between the panes. **Auto-sync scroll** keeps both sides aligned as you scroll either one.
+- **Check references.** **References** lists the project's bibliography, matched against your library, and **Reference graph** draws it.
+
+To send a project to someone who works in Word, press **Export** in its toolbar. It converts the project, bibliography and figures included, to Word, OpenDocument, HTML or Markdown. See [Export to Word and PDF](export.md).
+
+Compiling runs `latexmk`, so it needs a TeX distribution such as MacTeX or TeX Live installed. **Add** → **From Git repository…** in the tree clones a repository that opens in the same editor. When the folder is in a git repository, the toolbar's branch button opens **Source control** in the same panel, where you can pull and push, stage files one at a time or all at once, view a file's changes, and commit. With nothing staged, **Commit** commits everything that changed.
+
+:::note[Desktop only]
+Compiling and the terminal aren't available on iOS or Android. A LaTeX project synced to a phone opens in the plain editor, which doesn't suggest completions, from the project or from AI. An iPad gets the full editor with its suggestions, except in a narrow split view, where it switches to the plain one.
+:::
+
+## When a file changes outside Minerva
+
+An open note reloads when another app, sync or Git changes its file. If you also have unsaved edits, Minerva pauses saving and asks you to choose **Use the version on disk**, **Keep my version** or **Save mine as a copy**.
+
+## Where it's stored
+
+- Notes are `.md` files under `notes/` in your universe, and they read normally in any Markdown tool. Obsidian can open the same folder as a vault.
+- Pasted images go in `_assets/<note name>/` next to the note.
+- A paper's own note is `notes.md` in its folder, and its other notes are in `artefacts/`.
+- LaTeX projects are ordinary folders in the tree.
+
+To keep a history of your universe in Git, turn on **Git autocommit** in Settings → Universe. See [Sync and sharing](sync-and-sharing.md) and [data and storage](../architecture/data-and-storage.md).
+
+## Related
+
+- [Reader](reader.md) and [Canvas](canvas.md)
+- [Knowledge graph](knowledge-graph.md) for links across notes and papers
+- [Research assistant](research-assistant.md), which can search and write notes
+- [Keyboard shortcuts](../reference/shortcuts.md)

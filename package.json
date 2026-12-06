@@ -1,0 +1,21 @@
+{
+  "name": "minerva-docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Minerva documentation site.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "0.4.10",
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.3.6",
+    "github-slugger": "2.0.0",
+    "mermaid": "12.4.1",
+    "sharp": "0.35.3"
+  }
+}

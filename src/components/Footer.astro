@@ -1,0 +1,40 @@
+---
+import Pagination from 'virtual:starlight/components/Pagination';
+import { site } from '../../site.config.mjs';
+
+const { editUrl } = Astro.locals.starlightRoute;
+---
+
+<footer>
+  <Pagination />
+  <div class="links print:hidden">
+    {editUrl && <a href={editUrl}>Edit this page</a>}
+    <a class="push" href={site.website}>Minerva website</a>
+    <a href={`${site.website}/download`}>Download</a>
+  </div>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-size: var(--sl-text-sm);
+  }
+  .links a {
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+  .links a:hover {
+    color: var(--sl-color-white);
+  }
+  .push {
+    margin-inline-start: auto;
+  }
+</style>

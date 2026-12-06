@@ -1,0 +1,11 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro';
+import font from '../assets/fonts/instrument-sans-latin.woff2?url';
+---
+
+<Default><slot /></Default>
+<link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+
+<script>
+  import '../scripts/diagrams.ts';
+</script>

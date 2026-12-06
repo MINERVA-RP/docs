@@ -1,0 +1,104 @@
+---
+title: "Calendar"
+description: "Deadlines, meetings and writing blocks in one calendar per universe, with repeats, reminders, countdowns and .ics import and export."
+---
+
+The calendar holds your deadlines, meetings and writing blocks next to the work they're for. Each universe has one calendar, and events can link to documents, notes and boards.
+
+<Screen id="calendar" alt="A week in the calendar with writing blocks, meetings, office hours, a seminar and an experiment run" />
+
+## Open it
+
+Click the calendar icon in the icon rail. Point at the icon without clicking to see the next six events, grouped by day, with one that's under way first. Click an event there to open it in the calendar, or **+** to add one. When nothing is coming up, it says so and offers **New event**.
+
+On a phone, tap **Calendar** in the **Up next** card on **Home**, or tap **You**, then **Calendar**. **Up next** shows the week's next three events and is hidden when the week is clear. The calendar opens on the month's agenda, with a day view beside it. **Calendar** in the Dashboard's Agenda block goes to the same place.
+
+## Move around
+
+The calendar opens on the week, scrolled to an hour before now. The switcher at the top offers **Month**, **Week** and **Day**, with arrows and **Today** to change the date. Click the month name to pick a date.
+
+In **Week** and **Day**, pinch or hold Cmd/Ctrl and scroll to zoom the hours in and out.
+
+**Settings → Calendar** sets the **Start of week** (Monday, Saturday or Sunday) and the **Visible hours** of the week and day grids. Events outside the visible hours keep their real times.
+
+## Add an event
+
+- Click **New event**. It starts at the next hour.
+- Double-click a time slot in **Week** or **Day**.
+- Double-click a date for an all-day event.
+- On a phone, tap the button at the bottom right.
+
+The editor has the title, **When** with an **All day** switch, and the fields described below, plus **Location** and **Description**. **Save** adds the event and **Cancel** discards it. An event with no title is saved as Untitled. If the end is before the start, Minerva moves the end to an hour after the start, or to the same day for an all-day event.
+
+## Change an event
+
+Click an event to edit it. Drag it to move it, or drag its edge to change its length. Right-click for **Edit…**, **Duplicate** and delete options.
+
+:::caution[Repeating events move and delete as a series]
+Dragging one occurrence of a repeating event moves the whole series. To remove a single occurrence, right-click it and choose **Delete this occurrence**. **Delete series**, and **Delete** in the editor, remove every occurrence straight away, without asking.
+:::
+
+## Repeat an event
+
+**Repeat** offers **Does not repeat**, **Daily**, **Weekly**, **Monthly** and **Yearly**, with an "every" count, such as every 2 weeks.
+
+An imported event can have a rule these controls can't express, such as particular weekdays. It shows as a read-only sentence with a **Clear** button, and the rule is kept unless you clear it.
+
+## Set reminders
+
+Under **Reminders**, add any of **At time of event**, **5 min before**, **10 min before**, **30 min before**, **1 hour before**, **2 hours before** or **1 day before**. An event can have several.
+
+**Settings → Calendar** has the **Event reminders** switch for all reminders, and two defaults for events you create, **Default duration** and **Default reminders**. Changing a default doesn't affect existing events.
+
+:::note[Desktop and mobile differ]
+**On desktop**, reminders fire while Minerva is open. Ones that came due while it was closed fire when you return, marked "Missed", up to five at a time.
+
+**On iOS and Android**, Minerva hands reminders to the system, so they fire with the app closed. It schedules up to 50, covering the next 60 days, and refreshes them when the calendar changes. The phone asks whether Minerva may send notifications the first time there's a reminder to schedule, not when the app opens.
+
+**On Android 12 and later**, a reminder fires at its exact minute only if Minerva may set exact alarms. Android 13 and later start new installs without that, so the system may hold reminders back by a few minutes to save battery. **Settings → Calendar → Exact reminder times** says which applies and opens the system's **Alarms & reminders** page. Reminders already scheduled switch to exact the next time they're refreshed, which is when the calendar changes or Minerva next starts.
+:::
+
+## Prepare for an event
+
+Turn on **Ask AI to prepare** in the event editor and choose how long before. A [routine](routines.md) then runs before each occurrence with the event's details, and saves what it finds as a note. It needs a model set up and Minerva running on a desktop computer.
+
+## See routines and due tasks
+
+Scheduled routines and tasks with a due date also appear on the grid. They're read-only here. Clicking a routine opens the Routines page, and clicking a task opens its board. Change the date on the task or routine itself.
+
+## Count down to a deadline
+
+Tick **Show a countdown to this event on the Dashboard**. The event appears in the Dashboard's **Agenda** block with the time left, and the next one within two weeks appears in the Dashboard's briefing. A repeating event counts down to its next occurrence.
+
+## Link an event to your work
+
+Under **Linked items**, click **Link** and search for a document, note, canvas, space, board, graph or list, or paste a web address. Click a link in the editor to open it.
+
+## Import and export
+
+**Import events…** in the **⋯** menu reads an `.ics` file, such as a conference schedule or an export from another calendar app. **Export events…** writes every event to one `.ics` file. On iOS and Android it opens the share sheet, where **Save to Files** or another app takes the file.
+
+- Import keeps the title, times, description, location, repeat rule, skipped occurrences and reminders.
+- Importing the same file twice adds nothing, because events are matched by their ID in the file. Events with no start date are skipped, and Minerva tells you how many.
+- Export leaves out colours, links and countdowns, which the format doesn't carry.
+
+:::note[Not in the compact layout]
+The **⋯** menu, with **Import events…** and **Export events…**, isn't shown in the compact layout used on phones and narrow windows.
+:::
+
+## Time zones
+
+Event times have no time zone. They mean the same clock time wherever you are, so a 09:00 meeting still shows as 09:00 after you fly somewhere else. Times imported with a zone are converted once, on import, to your device's zone.
+
+## Where it's stored
+
+Events are in one JSON file, `.calendar`, at the root of your universe, so they sync with the rest of it. Minerva re-reads the file when its window regains focus, which picks up changes pulled from another device.
+
+The settings under **Settings → Calendar** are preferences on each device, the same in every universe.
+
+## Related
+
+- [Dashboard](dashboard.md)
+- [Task boards](task-boards.md)
+- [Sync and sharing](sync-and-sharing.md)
+- [Platforms](platforms.md)
