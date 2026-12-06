@@ -5,9 +5,11 @@ sidebar:
   label: "0044 The assistant edits notes with anchored ops and sends only the change"
 decision:
   number: "0044"
-  status: "accepted"
+  status: "partly superseded"
   date: "2026-11-22"
 ---
+
+[0062](0062-edits-held-to-the-text-last-seen.md) supersedes the part about what an edit without `expected_rev` is held to.
 
 ## Context
 

@@ -71,7 +71,7 @@ Use the decision record template in the [writing guide](https://github.com/MINER
 | [0041](0041-account-sign-in-through-the-browser-with-emailed-codes.md) | The account signs in through the browser, and passwords need an emailed code | Accepted |
 | [0042](0042-voice-engine-in-rust.md) | Voice conversations run in one Rust session that owns the microphone and the speaker | Accepted |
 | [0043](0043-ultraresearch-voice-mode.md) | Ultraresearch is the ordinary chat, driven by a pure voice loop | Accepted, turn cap superseded by [0051](0051-voice-turns-finish-and-library-search-forgives.md) |
-| [0044](0044-anchored-note-edits.md) | The assistant edits notes with anchored ops and sends only the change | Accepted |
+| [0044](0044-anchored-note-edits.md) | The assistant edits notes with anchored ops and sends only the change | Accepted, the guard without `expected_rev` superseded by [0062](0062-edits-held-to-the-text-last-seen.md) |
 | [0045](0045-device-awareness-through-the-account.md) | Devices know about each other through the account, by short polling | Accepted |
 | [0046](0046-sync-conflicts-settled-file-by-file.md) | A sync conflict is settled file by file, never by discarding a device's work | Accepted |
 | [0047](0047-export-runs-pandoc-and-typst-downloaded-on-first-use.md) | Export runs Pandoc and Typst, downloaded on first use | Accepted |
@@ -88,3 +88,4 @@ Use the decision record template in the [writing guide](https://github.com/MINER
 | [0059](0059-notes-render-html-as-github-does.md) | Notes render HTML as GitHub does, through its allowlist | Accepted |
 | [0060](0060-pdfjs-is-a-fork-in-a-submodule.md) | pdf.js is a public fork, checked out as a submodule | Accepted |
 | [0061](0061-the-extensions-live-in-their-own-repositories.md) | The extensions live in their own repositories | Accepted |
+| [0062](0062-edits-held-to-the-text-last-seen.md) | Edits that depend on a read are held to the text the assistant last saw | Accepted |
