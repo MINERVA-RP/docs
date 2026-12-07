@@ -233,10 +233,10 @@ vaults become a priority.
 4. Force-quit & relaunch, then confirm the bookmark resolves and the universe
    loads without re-picking.
 5. Move the folder externally, then confirm graceful re-pick prompt (stale/failed).
-5a. With git sync on for a universe in iCloud Drive, remove a PDF's download
+6. With git sync on for a universe in iCloud Drive, remove a PDF's download
    (Files → Remove Download) and press **Sync now**. The commit must stop with a
    message naming the file, and no commit may delete it. Run it once online and
    once in airplane mode. The commit step (`universe/worktree_commit.rs`) stops on
    a `.<name>.icloud` placeholder and on a file flagged `SF_DATALESS`. Which of the
    two current iOS shows for an evicted file has not been seen on a device.
-6. Verify desktop unchanged (`npm run typecheck`, desktop `cargo check`).
+7. Verify desktop unchanged (`npm run typecheck`, desktop `cargo check`).

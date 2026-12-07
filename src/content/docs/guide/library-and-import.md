@@ -139,9 +139,7 @@ OCR uses Apple's Vision framework and is only available in the macOS app.
 
 ## Manage documents
 
-Cmd/Ctrl-click or Shift-click to select several rows, then right-click to open them, add them to a list or delete them. A document's details panel holds the rest:
-
-- **Info.** Edit the title, abstract, authors, dates and other metadata, and **Export citation** as BibTeX or RIS. **Add file** and **Add URL** attach more files, and **Set as main** picks the one the reader shows. The **Files** section starts with **Save a copy…**, **Export…** to Word, PDF and other formats (see [Export to Word and PDF](export.md)) and **Reveal** (not on phones), **Run OCR**, and **Reprocess** to rerun extraction. **Move document to trash…**, at the bottom, sends the document's folder to the system trash and drops it from search and the citation graph.
+Cmd/Ctrl-click or Shift-click to select several rows, then right-click to open them, add them to a list or delete them. A document's details panel holds the rest, under **Info**. Edit the title, abstract, authors, dates and other metadata, and **Export citation** as BibTeX or RIS. **Add file** and **Add URL** attach more files, and **Set as main** picks the one the reader shows. The **Files** section starts with **Save a copy…**, **Export…** to Word, PDF and other formats (see [Export to Word and PDF](export.md)) and **Reveal** (not on phones), **Run OCR**, and **Reprocess** to rerun extraction. **Move document to trash…**, at the bottom, sends the document's folder to the system trash and drops it from search and the citation graph.
 
 Settings → Maintenance has **Reprocess documents** for the whole library, **Reindex library** to rebuild search and citation links from the files on disk, and **Merge two authors** to fold a duplicate author profile into another.
 
