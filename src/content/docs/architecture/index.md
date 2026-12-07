@@ -86,7 +86,7 @@ flowchart LR
 | `src-tauri/plugins/` | Local Tauri plugins, each a Rust front for Swift or Kotlin code on iOS and Android. |
 | `src-tauri/applefm/` | The Swift helper for Apple Foundation Models on macOS. |
 | `src-tauri/gen/` | The generated Xcode and Android Studio projects, plus the WidgetKit extensions. |
-| `vendor/pdf.js/` | Our fork of pdf.js (the MINERVA-RP/pdf.js submodule), built into `vendor/pdfjs-dist/`. See [`vendor/README.md`](source:vendor/README.md). |
+| `vendor/pdf.js/` | Our fork of pdf.js (the MINERVA-RP/minerva.pdf.js submodule), built into `vendor/pdfjs-dist/`. See [`vendor/README.md`](source:vendor/README.md). |
 | `chrome-extension/`, `firefox-extension/`, `vscode-extension/` | The browser and editor extensions, each a submodule of its own public repository. |
 | `scripts/` | Build, release, screenshot and docs tooling, and the Vite half of the agent bridge. |
 | `tests/` | Fixtures (a sample Obsidian vault and a Zotero data folder). |

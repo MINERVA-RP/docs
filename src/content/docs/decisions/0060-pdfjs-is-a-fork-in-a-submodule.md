@@ -1,6 +1,6 @@
 ---
 title: "pdf.js is a public fork, checked out as a submodule"
-description: "Our pdf.js changes live on the minerva branch of the public MINERVA-RP/pdf.js fork, which the app checks out as the vendor/pdf.js submodule."
+description: "Our pdf.js changes live on the main branch of the public MINERVA-RP/minerva.pdf.js fork, which the app checks out as the vendor/pdf.js submodule."
 sidebar:
   label: "0060 pdf.js is a public fork, checked out as a submodule"
 decision:
@@ -15,13 +15,13 @@ decision:
 
 ## Decision
 
-The changes live on the `minerva` branch of [MINERVA-RP/pdf.js](https://github.com/MINERVA-RP/pdf.js), a public fork whose `master` mirrors upstream. The app checks the branch out as the `vendor/pdf.js` submodule, over HTTPS, so any clone and CI can fetch it without credentials.
+The changes live on the `main` branch of [MINERVA-RP/minerva.pdf.js](https://github.com/MINERVA-RP/minerva.pdf.js), a public fork whose `master` mirrors upstream. The app checks the branch out as the `vendor/pdf.js` submodule, over HTTPS, so any clone and CI can fetch it without credentials.
 
 - The branch started from the upstream commit 0024 pinned. The vendored history was replayed onto it, one commit per app commit, with its author and date. The fork's tree matched the vendored copy except for the copy's own `.gitignore` rules.
 - `minerva-upstream.json` in the fork pins the upstream base. The build still numbers pdf.js with that version.
 - Upstream is merged in, never rebased, because every app commit records a fork commit, which must stay reachable.
 - The fork's comments and commit messages are written for pdf.js readers. The app-side context of each change (the workaround it replaced, the app tests that cover it) stays in `vendor/README.md` in the app's repository, because that repository is private.
-- `npm run pdfjs:build` checks the submodule out when it's missing, and the release paths check out the recorded commit. `npm run release` refuses one that isn't on the fork's `origin/minerva`.
+- `npm run pdfjs:build` checks the submodule out when it's missing, and the release paths check out the recorded commit. `npm run release` refuses one that isn't on the fork's `origin/main`.
 
 ## Alternatives considered
 

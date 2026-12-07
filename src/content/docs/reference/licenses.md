@@ -12,7 +12,7 @@ The Rust list covers all targets, including build and test dependencies. The npm
 
 | Component | License | Notes |
 | --- | --- | --- |
-| pdf.js (modified fork) | Apache-2.0 | The `vendor/pdf.js` submodule (MINERVA-RP/pdf.js). Our changes are listed in `vendor/README.md`. |
+| pdf.js (modified fork) | Apache-2.0 | The `vendor/pdf.js` submodule (MINERVA-RP/minerva.pdf.js). Our changes are listed in `vendor/README.md`. |
 | PDFium | BSD-3-Clause and Apache-2.0 | Downloaded at build time from bblanchon/pdfium-binaries. |
 | Instrument Sans | SIL OFL 1.1 | The documentation site’s font. |
 | whisper.cpp models | MIT | Downloaded on request, for speech to text on desktop. |
