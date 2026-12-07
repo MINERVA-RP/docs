@@ -5,9 +5,11 @@ sidebar:
   label: "0051 Voice turns get their own tool cap, and library search forgives an extra word"
 decision:
   number: "0051"
-  status: "accepted"
+  status: "partly superseded"
   date: "2026-11-24"
 ---
+
+[0064](0064-the-assistants-library-search-ranks-by-any-word.md) supersedes the fallback to some of the words.
 
 ## Context
 

@@ -78,7 +78,7 @@ Use the decision record template in the [writing guide](https://github.com/MINER
 | [0048](0048-word-citations-through-a-hosted-add-in.md) | Word citations come from a hosted Office add-in, formatted by hayagriva over HTTPS on loopback | Accepted |
 | [0049](0049-agent-clis-get-tools-over-mcp.md) | Agent CLIs get Minerva's tools over a per-turn MCP endpoint, with text markers as the fallback | Accepted |
 | [0050](0050-the-assistant-asks-through-a-tool.md) | The assistant asks the user to choose through a tool that waits for the answer | Accepted |
-| [0051](0051-voice-turns-finish-and-library-search-forgives.md) | Voice turns get their own tool cap, and library search forgives an extra word | Accepted |
+| [0051](0051-voice-turns-finish-and-library-search-forgives.md) | Voice turns get their own tool cap, and library search forgives an extra word | Accepted, the fallback to some of the words superseded by [0064](0064-the-assistants-library-search-ranks-by-any-word.md) |
 | [0052](0052-intel-macs-get-a-separate-build-without-onnx-runtime.md) | Intel Macs get a separate build, without ONNX Runtime | Accepted |
 | [0053](0053-new-notes-go-where-the-user-keeps-them.md) | The assistant saves a new note in the user's folders, and asks which when they haven't said | Accepted |
 | [0054](0054-the-menu-bar-shows-the-pages-shortcuts.md) | The menu bar shows the page's shortcuts, and the burger menu draws the native bar | Accepted |
@@ -89,3 +89,5 @@ Use the decision record template in the [writing guide](https://github.com/MINER
 | [0060](0060-pdfjs-is-a-fork-in-a-submodule.md) | pdf.js is a public fork, checked out as a submodule | Accepted |
 | [0061](0061-the-extensions-live-in-their-own-repositories.md) | The extensions live in their own repositories | Accepted |
 | [0062](0062-edits-held-to-the-text-last-seen.md) | Edits that depend on a read are held to the text the assistant last saw | Accepted |
+| [0063](0063-a-papers-search-row-is-found-by-rowid.md) | A paper's search row is found by rowid, and a rebuild writes the same citation rows | Accepted |
+| [0064](0064-the-assistants-library-search-ranks-by-any-word.md) | The assistant's library search ranks by any word and fuses two rankings | Accepted |

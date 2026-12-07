@@ -299,7 +299,7 @@ flowchart LR
 
 | Tool | Backend | Also used by |
 | --- | --- | --- |
-| `search_library` | `searchFts` (SQLite FTS5) | The library's Paper Finder |
+| `search_library` | `searchRanked` (SQLite FTS5) | The library's Paper Finder searches the same table with `searchFts` |
 | `search_notes` | `notes_search` in [`notes_search.rs`](source:src-tauri/src/commands/notes_search.rs) | Paper Finder, folder dashboards |
 | `find_papers_online` | `aggregateDiscovery` | Discover's Deep search |
 | `find_patents` | `aggregateDiscovery` with the EPO source | Discover's patent source |

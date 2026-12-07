@@ -6,7 +6,7 @@ editUrl: false
 
 Every command the renderer can call, grouped by Rust module. This page is generated from the app's source, so it always matches the code.
 
-There are 437 commands in 99 modules. Summaries come from each command's doc comment, so a blank means it has none. The renderer calls these through typed wrappers in [`bindings.ts`](source:src/lib/bindings.ts). See [the Rust backend](../architecture/backend.md) for how the layers fit together.
+There are 438 commands in 99 modules. Summaries come from each command's doc comment, so a blank means it has none. The renderer calls these through typed wrappers in [`bindings.ts`](source:src/lib/bindings.ts). See [the Rust backend](../architecture/backend.md) for how the layers fit together.
 
 ## `account_sign_in`
 
@@ -646,6 +646,7 @@ There are 437 commands in 99 modules. Summaries come from each command's doc com
 | `paper_get` |  |
 | `papers_list` |  |
 | `papers_search_fts` |  |
+| `papers_search_ranked` | The assistant's library search: documents ranked by the query's words, whether or not one has them all. |
 
 ## `pdf_text`
 

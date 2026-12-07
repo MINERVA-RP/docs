@@ -8,6 +8,7 @@ Local search is lexical, with SQLite FTS5 for the library and an on-demand scan 
 | Surface | Searches | Backend | Ranking |
 | --- | --- | --- | --- |
 | Library search page | The library, notes, the universe tree's items and conversations | `papers_search_fts` over FTS5, plus an in-memory metadata match, `notes_search` and a name match over the tree and conversation titles | Metadata hits first, then weighted BM25 |
+| The assistant's `search_library` | The library | `papers_search_ranked` over the same FTS5 table | Two weighted BM25 rankings, fused |
 | Note search | `notes/` | `notes_search`, reading files on demand | Term occurrences plus bonuses |
 | Quick surfaces | Loaded library and tree | In the renderer | Fuzzy score |
 | Discover, fast | Catalogues | One command per source | Round-robin by source position |
@@ -23,11 +24,18 @@ The assistant's tools use these same backends rather than an index of their own.
 `papers_fts` is an FTS5 table over `title`, `abstract`, `fulltext` and `authors`, with the `porter unicode61` tokenizer, filled by `db::papers::upsert` from `metadata.yaml` and `fulltext.txt`. The author names came last, through migration `0007_papers_fts_authors`, which rebuilds the table once from its stored text. `search_fts` in [`db/papers.rs`](source:src-tauri/core/src/db/papers.rs) does the query:
 
 - **Input is sanitized.** `fts_query_from_user_input` splits on anything that isn't a letter or digit, drops single-character tokens, and quotes each remaining one, so user text can't become an FTS5 expression. The last token gets `*` for prefix matching as you type.
-- **Every word must match.** `search_fts_any_words` is the same query with the tokens joined by `OR`, for when that finds nothing. The command takes it as `anyWords`. The assistant's `search_library` falls back to it on an empty result and says so in `matched` ([0051](../decisions/0051-voice-turns-finish-and-library-search-forgives.md)).
-- **Ranking is weighted.** `bm25(papers_fts, 0.0, 10.0, 5.0, 1.0, 10.0)` favors title and authors over abstract over full text. Authors weigh as much as the title because a name in a body is usually a citation. The weights are positional over every column, including the unindexed `id` at position zero.
+- **Every word must match.** The library page asks for the documents that have all the words typed.
+- **Ranking is weighted.** `bm25(0.0, 10.0, 5.0, 1.0, 10.0)` favors title and authors over abstract over full text. Authors weigh as much as the title because a name in a body is usually a citation. The weights are positional over every column, including the unindexed `id` at position zero. They are set as the table's `rank` and the query sorts by `rank`, so FTS5 sorts before it hands out rows and a snippet is built only for the rows returned.
 - **Snippets** come back with `<mark>` around matches. An optional tag filter narrows the match.
 
-`PaperFinder.tsx` composes this with client-side filtering:
+The assistant's `search_library` runs `search_ranked` from the same file, through the `papers_search_ranked` command ([0064](../decisions/0064-the-assistants-library-search-ranks-by-any-word.md)). What reaches it is often a sentence, and few documents hold every word of one.
+
+- **Any content word counts.** The tokens lose English function words (`QUERY_STOPWORDS`) and are joined with `OR`, with no prefix on the last one. A query made only of function words keeps them.
+- **Two rankings are fused.** One ranks over `title`, `abstract` and `authors` and the other over `fulltext`, each by the weighted BM25 above and each kept to its best 100. Reciprocal rank fusion with a constant of 60 joins them, and a place in the first ranking counts double (`METADATA_WEIGHT`). An author's own papers therefore come before the papers that cite them, as they do on the library page. A tie goes to the better place in the first ranking, then to the lower rowid, so the order is the same on every run.
+- **Snippets are built last,** for the hits returned and no others.
+- **`everyWord` says whether a hit has every word ranked by.** The tool passes it on as `matched`, and the model is told to check the titles when it reads `some words`.
+
+`PaperFinder.tsx` composes `search_fts` with client-side filtering:
 
 1. UI facets from `searchFacets.ts` and `author:`, `tag:` and `year:` operators in the query narrow the loaded papers. `type:` picks papers, notes or chats.
 2. Metadata hits, a substring match on title, ids, authors and tags, come first. The match is `includesLoose` from `src/lib/fuzzy.ts`, which treats spaces, hyphens and underscores as one character, so a query typed with spaces finds a hyphenated name. A query that names a paper should find that paper before others that merely cite it, so the browse sort doesn't apply while a query is active.
@@ -121,7 +129,7 @@ FTS5 needs nothing beyond the SQLite index the app already keeps, and works on e
 
 - [`commands/epo.rs`](source:src-tauri/src/commands/epo.rs) for EPO sign-in, CQL, XML parsing and error messages.
 - [`commands/alphaxiv.rs`](source:src-tauri/src/commands/alphaxiv.rs) for alphaXiv's search, feeds and the parsers for its replies.
-- [`db/papers.rs`](source:src-tauri/core/src/db/papers.rs) for `search_fts` and query sanitizing.
+- [`db/papers.rs`](source:src-tauri/core/src/db/papers.rs) for `search_fts`, `search_ranked` and query sanitizing.
 - [`commands/notes_search.rs`](source:src-tauri/src/commands/notes_search.rs) is the note ranker.
 - [`commands/discover.rs`](source:src-tauri/src/commands/discover.rs) for fan-out, RRF and novelty.
 - `src/lib/searchAggregate.ts` is the renderer's wrapper around `discover`.

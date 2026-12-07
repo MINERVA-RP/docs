@@ -131,6 +131,15 @@ FTS5 virtual table over title + abstract + fulltext + author names for sub-milli
 
 Its constraints are `tokenize = 'porter unicode61'`.
 
+## `paper_search_rows`
+
+Which row of `papers_fts` holds each paper's text. `id` is UNINDEXED there, so looking a paper's row up by id reads the whole search table, stored text included. Replacing or deleting the row through `fts_rowid` reads that one row. db::papers writes a row here with every row it writes to `papers_fts`, in the same transaction, and migration 0009 fills the table for an index that predates it. Anything that rebuilds `papers_fts` must refill it too.
+
+| Column | Definition |
+| --- | --- |
+| `fts_rowid` | `INTEGER PRIMARY KEY` |
+| `paper_id` | `TEXT NOT NULL UNIQUE` |
+
 ## `schema_meta`
 
 Schema migrations record (single integer `version` row).
@@ -152,3 +161,4 @@ Schema migrations record (single integer `version` row).
 | `0006_drop_semantic_index` | Drop the removed semantic-search chunk + vector tables |
 | `0007_papers_fts_authors` | Add author names to the papers_fts search index |
 | `0008_papers_added_at` | Add added_at (synced arrival date from attachments.json) to papers |
+| `0009_paper_search_rows` | Record which papers_fts row holds each paper, so a row is replaced without a scan |
