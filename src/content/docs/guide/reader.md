@@ -54,7 +54,7 @@ The card shows the reference and whether it's in your library. Click a library m
 - **Open in Minerva** opens its web page in an in-app tab (not on phones), and **arXiv**, **DOI** or **Link** opens it in your browser.
 - **Discover** searches arXiv, OpenAlex, CrossRef and Semantic Scholar for it.
 
-Only single-number brackets become chips. Forms such as `[1, 2]` and author-year citations get a card when the PDF links them. Hovering other internal links, such as "Table 1", previews the page they point to.
+Only single-number brackets become chips. Forms such as `[1, 2]` and author-year citations get a card when the PDF links them. Hovering other internal links, such as "Table 1", previews the page they point to. Pinch or Cmd/Ctrl-scroll over the preview to zoom it, drag to move around the page, and double-click to go there.
 
 When other documents in your library cite the same work, the card's **Cited in your library** section quotes a sentence from each of up to three of them, newest first, with the citation marked. Click a sentence to open that document with its find bar on the sentence.
 
