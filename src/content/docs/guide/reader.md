@@ -22,6 +22,8 @@ The toolbar above the page has zoom and page controls, and **Pages & outline** o
 - Page layout, set to **Single-page**, **Two-page (odd)** or **Two-page (even)**
 - **Zoom sensitivity** for Cmd/Ctrl-scroll and pinch
 
+Zoom goes from 25% to 2500%, and text and figures stay sharp all the way in. A slide deck opens at **Fit page**, so each slide shows whole. Space or Page Down moves to the next page or slide, and Shift+Space or Page Up to the one before, each landing at the same place on screen however many times you press. On a page taller than the window they scroll a screen at a time first. The left and right arrow keys turn the page.
+
 The toolbar also has **Night mode** for dark pages, **Rotate clockwise**, **Open in system viewer** and **Fullscreen**. **Open in system viewer** opens the PDF in your system's PDF app, where you can print it. On a phone the same button is **Print**, which opens the system print sheet. **Find in document** or Cmd/Ctrl+F opens a find bar with match case, whole word and an **All results** list. With text selected on the page, the find bar opens searching for it, with words broken across lines joined back up.
 
 :::note[Narrow windows and phones]
