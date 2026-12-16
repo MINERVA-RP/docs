@@ -64,7 +64,7 @@ The widget types are:
 - **Documents.** Browse a folder to edit text, code, Markdown and LaTeX, with live previews. Drag a file or folder in its tree onto another folder to move it there. Dropped on a file, it moves into that file's folder, and dropped on empty space, to the top level. A Markdown preview shows the file's images, including ones at paths relative to the file, as on GitHub.
 - **Web Browser.** This is an embedded browser for research links.
 - **Terminal.** This is an interactive shell. Cmd- or Ctrl-click a web link in its output to open it in your browser, or a `path:line` to open that line in the editor. A plain click selects text.
-- **Git.** Stage, commit, push and pull for a folder that has a `.git`. Its terminal button opens a **Terminal** tab in the repository.
+- **Git.** Stage, commit, push and pull for a folder that has a `.git`, and browse its history as a graph of branches and merges. Its terminal button opens a **Terminal** tab in the repository.
 - **Assistant.** This is a conversation of its own in a pane. Like the docked assistant, it knows what's on screen.
 - **Knowledge base.** Browse documents, filtered by tags.
 - **Document.** Read and annotate one document.
