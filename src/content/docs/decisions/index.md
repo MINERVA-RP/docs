@@ -92,3 +92,4 @@ Use the decision record template in the [writing guide](https://github.com/MINER
 | [0063](0063-a-papers-search-row-is-found-by-rowid.md) | A paper's search row is found by rowid, and a rebuild writes the same citation rows | Accepted |
 | [0064](0064-the-assistants-library-search-ranks-by-any-word.md) | The assistant's library search ranks by any word and fuses two rankings | Accepted |
 | [0065](0065-latex-build-settings-live-in-the-folder.md) | A LaTeX folder's build settings live in the folder | Accepted |
+| [0066](0066-latex-recipes-are-the-persons-own.md) | LaTeX build recipes are the person's own | Accepted |

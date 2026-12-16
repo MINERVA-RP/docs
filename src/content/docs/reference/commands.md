@@ -6,7 +6,7 @@ editUrl: false
 
 Every command the renderer can call, grouped by Rust module. This page is generated from the app's source, so it always matches the code.
 
-There are 439 commands in 99 modules. Summaries come from each command's doc comment, so a blank means it has none. The renderer calls these through typed wrappers in [`bindings.ts`](source:src/lib/bindings.ts). See [the Rust backend](../architecture/backend.md) for how the layers fit together.
+There are 445 commands in 100 modules. Summaries come from each command's doc comment, so a blank means it has none. The renderer calls these through typed wrappers in [`bindings.ts`](source:src/lib/bindings.ts). See [the Rust backend](../architecture/backend.md) for how the layers fit together.
 
 ## `account_sign_in`
 
@@ -461,6 +461,19 @@ There are 439 commands in 99 modules. Summaries come from each command's doc com
 | `latex_synctex_edit` | SyncTeX inverse search: PDF point -&gt; source file + line. |
 | `latex_synctex_view` | SyncTeX forward search: source line -&gt; PDF page + box. |
 | `latex_toolchain_status` | Find each TeX program and ask it for its version. |
+
+## `latex_tools` (Desktop only)
+
+[`src-tauri/src/commands/latex_tools.rs`](source:src-tauri/src/commands/latex_tools.rs)
+
+| Command | Summary |
+| --- | --- |
+| `latex_clean` | Run `latexmk -c`, which deletes what the build generated (.aux, .log, .toc and the rest) and keeps the PDF, its SyncTeX data and the bibliography. |
+| `latex_find_package` | Find the TeX Live package that has `file`, such as `tikz-cd` for `tikz-cd.sty`. |
+| `latex_format` | The text formatted by latexindent, which reads it on stdin. |
+| `latex_install_packages` | Install TeX Live packages with tlmgr. |
+| `latex_lint` | ChkTeX's style findings for one file's text (unsaved edits included). |
+| `latex_word_count` | TeXcount's totals for the document and every file it includes. |
 
 ## `layout`
 
