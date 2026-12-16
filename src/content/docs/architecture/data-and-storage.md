@@ -25,6 +25,7 @@ Paths below use `<root>` for the universe folder and `<paper>` for a paper's fol
 | Universe documents | `.md`, `.excalidraw`, `.space`, `.kanban`, `.graph`, `.paperlink` | `<root>/notes/` | Canonical | Yes |
 | Calendar | JSON | `<root>/.calendar` | Canonical | Yes |
 | Workspace state | JSON | `<root>/research-platform.json` | Canonical | Yes |
+| LaTeX build settings | JSON | `<folder>/.minerva/latex.json` | Canonical, written on a choice | Yes, in a universe |
 | README index | Marked Markdown block | `<root>/README.md` | Derived, regenerated | Yes |
 | Index | SQLite | `.research-platform/index.db` | Derived, rebuildable | No |
 | Universe settings | JSON | `.research-platform/settings.json` | Canonical, per-device | No |
@@ -48,6 +49,8 @@ Paths below use `<root>` for the universe folder and `<paper>` for a paper's fol
 `.research-platform/` sits under `<root>`. Git excludes it, but copying the folder or a cloud sync carries it along. The AI assistant's memory, research plans and routines live in `notes/AI/`, so they sync with the universe. See the [AI subsystem](ai.md).
 
 A LaTeX project or repo node keeps its editor's doc in a hidden `.workspace.space` inside the folder. The editor's folder and open file are written relative to the project (`.` and `./main.tex`) by `portableFolderDoc` in [`spaceDoc.ts`](source:src/lib/spaceDoc.ts), and loading puts them back under the folder on this device, so the synced file carries no device's absolute paths. A folder picked by hand outside the project is kept as an absolute path. The PDF highlight overlays in the same doc are still keyed by absolute path.
+
+What a LaTeX folder builds is the folder's, not the editor's. The document to build, its engine, and whether the folder builds at all are in `.minerva/latex.json` inside it, read and written by [`latexProjectSettings.ts`](source:src/lib/latexProjectSettings.ts), and every editor open on the folder shares them. The file is written only when someone picks a document or an engine or stops the build. Keys it doesn't know are kept when it's rewritten. The editor's doc keeps a copy of the document to build, which is also where a document the editor found by itself is remembered. The engine follows a `% !TEX program` line first, then the file, then an engine an editor saved before the file existed, then the default in Settings. See [0065](../decisions/0065-latex-build-settings-live-in-the-folder.md).
 
 ## Paper sidecars
 
