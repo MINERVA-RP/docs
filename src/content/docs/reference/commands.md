@@ -6,7 +6,7 @@ editUrl: false
 
 Every command the renderer can call, grouped by Rust module. This page is generated from the app's source, so it always matches the code.
 
-There are 438 commands in 99 modules. Summaries come from each command's doc comment, so a blank means it has none. The renderer calls these through typed wrappers in [`bindings.ts`](source:src/lib/bindings.ts). See [the Rust backend](../architecture/backend.md) for how the layers fit together.
+There are 439 commands in 99 modules. Summaries come from each command's doc comment, so a blank means it has none. The renderer calls these through typed wrappers in [`bindings.ts`](source:src/lib/bindings.ts). See [the Rust backend](../architecture/backend.md) for how the layers fit together.
 
 ## `account_sign_in`
 
@@ -460,6 +460,7 @@ There are 438 commands in 99 modules. Summaries come from each command's doc com
 | `latex_compile` |  |
 | `latex_synctex_edit` | SyncTeX inverse search: PDF point -&gt; source file + line. |
 | `latex_synctex_view` | SyncTeX forward search: source line -&gt; PDF page + box. |
+| `latex_toolchain_status` | Find each TeX program and ask it for its version. |
 
 ## `layout`
 

@@ -67,7 +67,7 @@ This goes to the provider selected under **Settings → AI assistant → Models*
 
 Nothing is sent while the selected provider is a CLI tool or Apple's model, while it has no API key, while battery saver is on, or while you're offline, unless Ollama is at a local address. Suggestions don't appear in the **API call trace**, and analytics don't count them.
 
-To keep suggestions on your device, use Ollama at its local address. To stop them, switch off **Settings → Editor → AI suggestions as you type**.
+To keep suggestions on your device, use Ollama at its local address. To stop them, switch off **Settings → LaTeX → AI suggestions as you type**.
 
 Minerva sends all of this straight to the provider. Your chats don't pass through Minerva's servers.
 
