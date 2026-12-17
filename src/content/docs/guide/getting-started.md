@@ -54,9 +54,10 @@ The sun and moon button under the sign-in card switches the theme. Each click mo
 
 A [universe](index.md#the-words-youll-see) is the folder that holds your work. On the **Open a universe** screen, choose one:
 
-- **Create new universe…** makes a new one in a folder you pick. This also starts a git repository there.
+- **New universe…** asks for a **Name** and a **Location**, then makes a folder of that name there and starts a git repository in it. To bring down a universe you keep in a git repository instead, from GitHub, GitLab, Bitbucket or any Git URL, also fill in **Clone from a Git repo (optional)**.
 - **Open existing universe…** opens a folder that's already a universe.
-- **Clone from Git repo…** brings down a universe you keep in a git repository, from GitHub, GitLab, Bitbucket or any Git URL.
+
+On Android the universe lives in the app's own folder, so **New universe…** makes it there straight away, and **Clone from Git repo…** brings down another one.
 
 ## Run through the setup
 

@@ -18,7 +18,7 @@ Each pass commits what changed, pulls, then pushes. What a pull, or a [reset to 
 
 If your changes can't be committed, a notification says why. On a computer, sync stops there, with `Sync stopped: changes not committed`. It means a git hook or commit signing refused the commit, or a merge or rebase you started in the folder isn't finished. Nothing is pulled or pushed until you fix it, so a half-finished merge never reaches your other devices. On a phone or tablet, where it usually means a file couldn't be read, the pass still pulls and pushes what was already committed.
 
-A universe made with **Create new universe…** already has a git repository, and so does a cloned one. If the panel says **Not a git repository**, run `git init` in the folder.
+A universe made with **New universe…** already has a git repository, and so does a cloned one. If the panel says **Not a git repository**, run `git init` in the folder.
 
 ## Choose where it syncs
 
@@ -42,10 +42,10 @@ A cloud workspace is an ordinary git repository on the Minerva server. Minerva d
 
 On the **Open a universe** screen, either:
 
-- pick a workspace under **Cloud workspaces**, which fills in the clone form for you, or
-- choose **Clone from Git repo…** and enter the **Repo URL**, **Clone into** and **Folder name**.
+- pick a workspace under **Cloud workspaces**, which fills in the **New universe** form for you, or
+- choose **New universe…** and enter a **Name**, a **Location** and the repository's URL under **Clone from a Git repo (optional)**.
 
-**Shallow clone (faster, no history)** downloads only the latest snapshot, which suits a big repository. **Use a different remote (optional)** points `origin` at another repository after cloning, for when you can only read the source. Then click **Clone & open**. A cloud workspace opens with sync already on.
+With a URL entered, two more options appear. **Shallow clone (faster, no history)** downloads only the latest snapshot, which suits a big repository. **Use a different remote (optional)** points `origin` at another repository after cloning, for when you can only read the source. Then click **Clone & open**. A cloud workspace opens with sync already on.
 
 To connect a universe you already have, copy the clone URL from the workspace's page on the website and paste it into **Add remote**. The first push sets the upstream. If the remote already has commits, the next sync merges them in. If the two share no history, sync pauses and asks [**Reset to the remote?**](#when-the-histories-are-unrelated).
 
@@ -124,12 +124,12 @@ Two universes started separately share no history, so they can't be combined fil
 
 ## Connect a private git host
 
-Open **Settings → Git accounts**, click **Add account**, and paste any repository URL on that host. Use `https://` for a personal access token, and `ssh://` or `git@` for a key. The clone form walks you through the same steps when a clone fails for lack of credentials. Secrets stay in your device's keychain.
+Open **Settings → Git accounts**, click **Add account**, and paste any repository URL on that host. Use `https://` for a personal access token, and `ssh://` or `git@` for a key. The **New universe** form walks you through the same steps when a clone fails for lack of credentials. Secrets stay in your device's keychain.
 
 :::note[Desktop and mobile differ]
 **iOS and Android** run git inside the app. They use your token for HTTPS, and for SSH they generate a key on the device for you to add to your provider. GitHub, GitLab, Bitbucket and Codeberg host keys are built in. Any other server's key is shown once for you to check, then listed under **Trusted SSH hosts**.
 
-**macOS, Windows and Linux** run your system's `git`, which has to be installed. SSH uses your own ssh keys and `known_hosts`. A token saved in **Git accounts** authenticates clones, but pushing and pulling to that host use whatever credentials your system git has, so set up a credential helper as well.
+**macOS, Windows and Linux** run your system's `git`, which has to be installed. A token saved in **Git accounts** is used for every HTTPS clone, pull and push to its host, sync included. SSH uses your own ssh keys and `known_hosts`.
 :::
 
 ## Use a folder sync tool instead

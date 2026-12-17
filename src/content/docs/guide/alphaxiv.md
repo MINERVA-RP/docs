@@ -7,7 +7,7 @@ Minerva connects to your [alphaXiv](https://www.alphaxiv.org) account. Discover 
 
 ## Connect your account
 
-Open **Settings → alphaXiv** and choose one:
+Open **Settings → Integrations** and, under **Connect alphaXiv**, choose one:
 
 - **Sign in with alphaXiv** opens alphaXiv in your browser. Sign in there, and Minerva connects on its own. **Cancel** stops waiting.
 - **Connect with key** takes an API key. Create one on alphaXiv under **Settings → API Keys**, paste it into the box and click **Connect with key**. Minerva checks it with alphaXiv before keeping it.
@@ -31,7 +31,7 @@ Cards look like the rest of Discover's. Vote counts are alphaXiv votes, and the 
 
 To search alphaXiv, switch on the **alphaXiv** source next to the search box on the Discover or Import tab. It shows only while you're connected, and stays off until you switch it on, because each search uses some of your alphaXiv quota. A **Deep** search sends alphaXiv only your own query, not every variant.
 
-Without a connected account, the feed shows **Connect alphaXiv**, which opens **Settings → alphaXiv**.
+Without a connected account, the feed shows **Connect alphaXiv**, which opens **Settings → Integrations** at alphaXiv.
 
 ## On a paper's page
 

@@ -132,7 +132,7 @@ This also works the other way round, where [outside tools](research-assistant.md
 
 ## OpenReview
 
-Sign in under **Settings → OpenReview** to read the reviews of your submissions, get told when scores change, and reply to reviewers from Minerva. Importing from an OpenReview link needs the same sign-in. See [OpenReview](openreview.md).
+Sign in under **Settings → Integrations** to read the reviews of your submissions, get told when scores change, and reply to reviewers from Minerva. Importing from an OpenReview link needs the same sign-in. See [OpenReview](openreview.md).
 
 ## Zotero
 

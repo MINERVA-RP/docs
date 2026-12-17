@@ -37,7 +37,7 @@ The up and down arrows walk the list, Enter runs the highlighted row, and the bu
 
 <Screen id="quick-entry-ask" alt="The quick-entry bar with a typed question and the Ask the assistant row highlighted" />
 
-Searching, asking or picking a result brings Minerva forward and carries the action out there. Importing brings Minerva forward only when **Desktop notifications** is off in Settings → General, since nothing else would tell you how it went. If your system blocks Minerva's notifications instead, the import still runs, but nothing on screen reports it until you switch to Minerva. With nothing typed, Enter opens the library. The logo at the left of the bar opens Minerva without doing anything else.
+Searching, asking or picking a result brings Minerva forward and carries the action out there. Importing brings Minerva forward only when **Desktop notifications** is off in **Settings → About & Updates**, since nothing else would tell you how it went. If your system blocks Minerva's notifications instead, the import still runs, but nothing on screen reports it until you switch to Minerva. With nothing typed, Enter opens the library. The logo at the left of the bar opens Minerva without doing anything else.
 
 ## Dismiss it
 

@@ -150,7 +150,7 @@ A code block has **Copy** and **Copy as Markdown** in its header. Right-clicking
 
 ## Use alphaXiv
 
-With [alphaXiv](alphaxiv.md) connected under **Settings → alphaXiv**, the assistant also has alphaXiv's own tools. They cover its paper search, reading a paper or its code, finding researchers and their papers, and your alphaXiv folders, follows and notes. Ask for something like "what's new on world models for robotics on alphaXiv" or "what have the people I follow posted this month".
+With [alphaXiv](alphaxiv.md) connected under **Settings → Integrations**, the assistant also has alphaXiv's own tools. They cover its paper search, reading a paper or its code, finding researchers and their papers, and your alphaXiv folders, follows and notes. Ask for something like "what's new on world models for robotics on alphaXiv" or "what have the people I follow posted this month".
 
 Tools that only read run without asking, and a [routine](routines.md) can use them too. Saving to or changing your alphaXiv folders, following someone, or anything else that changes your alphaXiv account asks first. Searching, reading papers and looking up researchers count against your alphaXiv quota.
 

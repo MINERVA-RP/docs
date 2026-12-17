@@ -32,7 +32,7 @@ Right-click a tab for:
 
 Right-click an empty part of the strip for **Vertical tab bar**, which moves tabs into a rail with its own search box, and **Scrollable tabs**, which scrolls the strip instead of shrinking tabs to fit. The rail's **Hide top tab bar** and **Show top tab bar** button sets whether it replaces the strip or sits beside it.
 
-**Settings → General → Tabs kept alive** sets how many tabs stay in memory. Tabs beyond that reload when you return to them.
+**Settings → Appearance → Tabs kept alive** sets how many tabs stay in memory. Tabs beyond that reload when you return to them.
 
 The Dashboard, the Import page and the full-screen assistant are tabs with no entry in the strip. You reach them from the icon rail.
 
@@ -147,7 +147,7 @@ A few to start with, shown with their default keys:
 | Cmd/Ctrl+Shift+P | Command palette |
 | Cmd/Ctrl+Shift+F | Library search |
 | Cmd/Ctrl+T | New tab, with the palette in it |
-| Cmd/Ctrl+W | Close tab |
+| Cmd/Ctrl+W | Close tab, or the window when only the Dashboard is open |
 | Cmd/Ctrl+Shift+T | Reopen closed tab |
 | Cmd/Ctrl+\\ | Split with… |
 | Cmd/Ctrl+/ | List every shortcut |

@@ -7,7 +7,7 @@ Minerva connects to your [OpenReview](https://openreview.net) account. It lists 
 
 ## Sign in
 
-Open **Settings → OpenReview**, enter your OpenReview email and password, and click **Sign in**. If your account uses two-factor sign-in, enter the code from your authenticator app, a code OpenReview emails you, or one of your recovery codes.
+Open **Settings → Integrations**, enter your OpenReview email and password under **Sign in to OpenReview**, and click **Sign in**. If your account uses two-factor sign-in, enter the code from your authenticator app, a code OpenReview emails you, or one of your recovery codes.
 
 OpenReview has no app passwords or tokens, so Minerva signs in the same way the website does. Your password goes only to openreview.net. What Minerva keeps:
 
@@ -59,7 +59,7 @@ While Minerva is open, it checks your submissions under review every 15 minutes 
 
 Several changes at once come as one notification. Clicking it opens the submission at the note that changed. Notifications name who and what, never what a review says.
 
-Under **Settings → OpenReview**, switch off **Watch my submissions** or choose how often it checks. Changes made by you or your co-authors aren't announced.
+Under **OpenReview alerts** in **Settings → Integrations**, switch off **Watch my submissions** or choose how often it checks. Changes made by you or your co-authors aren't announced.
 
 ## Draft your replies
 
