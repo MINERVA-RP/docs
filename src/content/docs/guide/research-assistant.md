@@ -133,7 +133,7 @@ iOS and Android use the phone's own speech recognition, with no model to downloa
 
 ## Find and manage chats
 
-The chat list shows pinned chats first, then the rest by when you last used them. The groups are **Today**, **Yesterday**, **Previous 7 days**, **Previous 30 days**, then one group per month. **Search chats…** at the top matches titles and message text. Titles are written by the model after the first reply.
+The chat list shows pinned chats first, then the rest by when you last used them. The groups are **Today**, **Yesterday**, **Previous 7 days**, then one group per month. Chats are kept until you delete them. **Search chats…** at the top matches titles and message text. Titles are written by the model after the first reply.
 
 Right-click a chat to:
 
