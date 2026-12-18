@@ -36,6 +36,7 @@ Pinch or Cmd/Ctrl-scroll to zoom.
 - **Theme** is **Match app**, **Light** or **Dark**
 - **Show minimap** adds a small overview you can use to pan around
 - **Open scene…** replaces this canvas with an `.excalidraw` or `.json` file
+- **Version history…** shows the canvas as it was at each saved version and can restore one, as for [notes](notes-and-writing.md#earlier-versions). It needs Git autocommit and the desktop app.
 - **Clear canvas…** removes everything, and you can undo it
 
 ## Add shape libraries

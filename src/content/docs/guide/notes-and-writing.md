@@ -115,6 +115,20 @@ Compiling runs `latexmk`, so it needs a TeX distribution such as MacTeX, TeX Liv
 Compiling and the terminal aren't available on iOS or Android. A LaTeX project synced to a phone opens in the plain editor, which doesn't suggest completions, from the project or from AI. An iPad gets the full editor with its suggestions, except in a narrow split view, where it switches to the plain one.
 :::
 
+## Earlier versions
+
+With Git autocommit on, your universe saves a version of every note that changed, every 5 minutes by default. To look back, press **Version history** in the note's toolbar, choose it in the command palette, or right-click the note in the Universe tree and choose **Version history**.
+
+The list beside the preview has the note's versions by day, newest first, with **Current version** at the top. Click one, or step through them with the arrow keys, to read the note as it was then. **Show changes** marks what changed since the version before it. **Restore this version** makes it the note's text again. The text it replaces is saved as a version first, so you can go back to that too. When it can't be saved, because autocommit is off or a sync is still running, Minerva asks before replacing it.
+
+A note keeps its versions when you rename or move it. Versions saved on your other devices appear once they sync, and when they come from more than one Git identity, each one says whose it is. A note inside a repository you added from Git lists that repository's commits.
+
+When autocommit is off, the list is empty and **Turn on autocommit** starts it, saving the first version straight away. See [Sync and sharing](sync-and-sharing.md).
+
+:::note[Desktop only]
+Version history needs the desktop's git, so it isn't available on iOS or Android.
+:::
+
 ## When a file changes outside Minerva
 
 An open note reloads when another app, sync or Git changes its file. If you also have unsaved edits, Minerva pauses saving and asks you to choose **Use the version on disk**, **Keep my version** or **Save mine as a copy**.

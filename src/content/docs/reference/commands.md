@@ -6,7 +6,7 @@ editUrl: false
 
 Every command the renderer can call, grouped by Rust module. This page is generated from the app's source, so it always matches the code.
 
-There are 465 commands in 101 modules. Summaries come from each command's doc comment, so a blank means it has none. The renderer calls these through typed wrappers in [`bindings.ts`](source:src/lib/bindings.ts). See [the Rust backend](../architecture/backend.md) for how the layers fit together.
+There are 466 commands in 101 modules. Summaries come from each command's doc comment, so a blank means it has none. The renderer calls these through typed wrappers in [`bindings.ts`](source:src/lib/bindings.ts). See [the Rust backend](../architecture/backend.md) for how the layers fit together.
 
 ## `account_sign_in`
 
@@ -979,6 +979,7 @@ There are 465 commands in 101 modules. Summaries come from each command's doc co
 | --- | --- |
 | `universe_git_autocommit_boot` | Boot the autocommit loop for an arbitrary root path. |
 | `universe_git_autocommit_now` | Manually trigger an autocommit pass for the given root, bypassing the interval. |
+| `universe_git_checkpoint` | Commit what's pending now, without pulling or pushing: a version to come back to before the renderer rewrites a file (restoring an older version of a note or canvas). |
 | `universe_git_detect` |  |
 | `universe_git_merge_preview` | The base, local and remote versions of every file merging the upstream into HEAD would conflict on, for the renderer to settle; `None` when the two haven't diverged. |
 | `universe_git_merge_resolved` | Commit the merge a preview described, with the renderer's result for each conflicted file, and apply it like a clean pull. |
