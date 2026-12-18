@@ -90,7 +90,7 @@ Rest the pointer on a figure, table, algorithm or displayed equation and an **As
 
 Other ways in:
 
-- Right-click a page for **AI Assistant**. It has **Ask about** and **Explain** for the figure, table or equation under the pointer and for the selected text, and in a paper from your library **Ask about this paper**, which all open the same bubble. Then come **Send snip to AI** (drag a rectangle over the page), **Send PDF to AI** and **Summarize document**.
+- Right-click a page for **AI Assistant**. It has **Ask about** and **Explain** for the figure, table or equation under the pointer and for the selected text, and in a paper from your library **Ask about this paper**, which all open the same bubble. **Add the selection to the chat** quotes the selected text in your next message in the assistant panel. Then come **Send snip to AI** (drag a rectangle over the page), **Send PDF to AI** and **Summarize document**.
 - Right-click the paper's tab for **Quiz me on this paper**.
 
 A bubble's conversation is saved with your other chats, titled like them. **Open in assistant** carries it on in the assistant panel. Closing a bubble before its reply is finished lets the reply finish and save. A reply that takes a while sends a notification when it's ready.

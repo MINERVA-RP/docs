@@ -18,6 +18,7 @@ You can also start from where you are:
 - **Dashboard.** Type in the **Search everything, or ask the assistant…** box and choose **Ask the assistant**.
 - **A document.** Use **Ask AI about this document…** in its sidebar. Your selected text goes along if you have any.
 - **A note.** Type `/ai` and choose **Ask AI about this note**. The note down to your cursor is attached, and you press Enter when ready.
+- **Selected text.** Right-click a selection in a document, a note, the code editor or a Markdown preview and choose **Add the selection to the chat** under **AI Assistant**. It goes into your next message as a quote. Selecting text doesn't send it on its own.
 - **[Quick entry](quick-entry.md).** Type a question and choose **Ask**.
 - **A [split or space](workspace.md#split-the-screen).** Add the **Assistant** widget for a conversation of its own in a pane. Closing the widget deletes it.
 
