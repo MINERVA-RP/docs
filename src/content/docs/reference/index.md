@@ -13,3 +13,4 @@ These pages are generated from the app's source, so they match the code they des
 | [Tauri commands](commands.md) | Every `#[tauri::command]` in `src-tauri/src/` |
 | [Database schema](database.md) | `schema.sql` and `migrations.rs` |
 | [Third-party licenses](licenses.md) | The npm and Cargo lockfiles |
+| [Extension API](extension-api.md) | `src/extensions/api.ts` |

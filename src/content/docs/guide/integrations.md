@@ -3,7 +3,7 @@ title: "Extensions and integrations"
 description: "Send papers from your browser and VS Code, cite from your library in Microsoft Word, read PDFs in dark mode in Chrome, connect Claude through the local MCP server, and work with Zotero, Notion and Obsidian."
 ---
 
-Minerva connects to the tools around your research. There are browser and editor extensions that send papers to the app, a Word add-in that cites from your library, a local server that lets Claude work in your library, and imports and sync for Zotero, Notion and Obsidian.
+Minerva connects to the tools around your research. There are browser and editor extensions that send papers to the app, a Word add-in that cites from your library, a local server that lets Claude work in your library, and imports and sync for Zotero, Notion and Obsidian. [Extensions](extensions.md) that add widgets to Minerva itself have a page of their own.
 
 :::note[Desktop only]
 Everything on this page, apart from PDF dark mode in Chrome and OpenReview, needs the desktop app on macOS, Windows or Linux. The extensions and Claude talk to the app on your own computer, and the Zotero, Notion and Obsidian imports need files outside a phone's sandbox. See [Platforms](platforms.md).

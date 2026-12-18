@@ -57,6 +57,10 @@ export const sections = [
         ],
       },
       {
+        label: 'Extend Minerva',
+        items: ['guide/extensions', 'guide/write-an-extension'],
+      },
+      {
         label: 'Everywhere you work',
         items: ['guide/sync-and-sharing', 'guide/platforms', 'guide/integrations'],
       },
@@ -105,6 +109,7 @@ export const sections = [
           'architecture/services',
           'architecture/security-and-privacy',
           'architecture/word-addin',
+          'architecture/extensions',
         ],
       },
       {
@@ -166,6 +171,7 @@ export const sections = [
           'reference/commands',
           'reference/database',
           'reference/licenses',
+          'reference/extension-api',
         ],
       },
     ],

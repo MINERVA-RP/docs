@@ -6,7 +6,7 @@ editUrl: false
 
 Every command the renderer can call, grouped by Rust module. This page is generated from the app's source, so it always matches the code.
 
-There are 445 commands in 100 modules. Summaries come from each command's doc comment, so a blank means it has none. The renderer calls these through typed wrappers in [`bindings.ts`](source:src/lib/bindings.ts). See [the Rust backend](../architecture/backend.md) for how the layers fit together.
+There are 465 commands in 101 modules. Summaries come from each command's doc comment, so a blank means it has none. The renderer calls these through typed wrappers in [`bindings.ts`](source:src/lib/bindings.ts). See [the Rust backend](../architecture/backend.md) for how the layers fit together.
 
 ## `account_sign_in`
 
@@ -309,6 +309,33 @@ There are 445 commands in 100 modules. Summaries come from each command's doc co
 | `export_tool_download_cancel` |  |
 | `export_tool_remove` | Delete the downloaded copy of `tool` (an installed copy is left alone). |
 | `export_tools_status` | Whether Pandoc and Typst are available, and what can be downloaded. |
+
+## `extensions` (Desktop only)
+
+[`src-tauri/src/commands/extensions/mod.rs`](source:src-tauri/src/commands/extensions/mod.rs)
+
+| Command | Summary |
+| --- | --- |
+| `extension_allow_origin` | Let an extension reach one more origin, after the person allowed it, for a self-hosted service. |
+| `extension_fetch` | `minerva.net.fetch`, for an enabled extension and the origins it may reach. |
+| `extension_forget_origin` |  |
+| `extension_inspect` | Read and check a zip or a folder without installing it. |
+| `extension_install` | Install a zip, or replace the installed version with it. |
+| `extension_load_folder` | Load a folder an author is working in, or load it again after a build. |
+| `extension_read_asset` | A file from an installed extension as base64, for `minerva.assets.url`. |
+| `extension_read_text` | Read a text file from an installed extension, such as a script the host inlines into a frame. |
+| `extension_remove` | Remove an extension with its files, device storage and keychain entries. |
+| `extension_secret_delete` |  |
+| `extension_secret_get` | An extension's secret, from this device's keychain. |
+| `extension_secret_set` |  |
+| `extension_set_enabled` |  |
+| `extension_storage_delete` |  |
+| `extension_storage_get` |  |
+| `extension_storage_keys` |  |
+| `extension_storage_set` |  |
+| `extensions_list` |  |
+| `extensions_set_running` | The host says whether any extension frame is running, so a session that ends uncleanly while one does can be put down to extensions. |
+| `extensions_take_recovery` | Whether to offer starting with extensions paused, once per launch: Shift was held, or the last session ended uncleanly while extension frames ran. |
 
 ## `feedback`
 

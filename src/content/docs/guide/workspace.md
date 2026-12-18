@@ -72,6 +72,8 @@ The widget types are:
 - **Kanban board.** Embed a [board](task-boards.md).
 - **Graph.** Embed a [concept map](knowledge-graph.md).
 
+[Extensions](extensions.md) can add more widget types, which appear in the same panel.
+
 A LaTeX project, made with **File → New Project**, opens as one **LaTeX** widget filling the window. That widget isn't offered in the panel, because the **Documents** widget does the same job in a space. The [generated reference](../reference/modules.md) describes each widget.
 
 ### Arrange the panes

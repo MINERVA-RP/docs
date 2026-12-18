@@ -63,6 +63,7 @@ On mobile, the **Import** tab offers **Documents** only, and the first-run setup
 | Feature | macOS | Windows | Linux | iOS | Android |
 | --- | --- | --- | --- | --- | --- |
 | [System widgets](widgets.md) | Yes | No | No | Yes | Yes |
+| [Extensions](extensions.md) | Yes | Not yet | Yes | No | No |
 | Quick actions on the app icon | No | No | No | Yes | Yes |
 | Siri, Shortcuts and Spotlight | No | No | No | Yes | No |
 | Control Center and Lock Screen controls | No | No | No | Yes | No |
