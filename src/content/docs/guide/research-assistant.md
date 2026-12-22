@@ -104,7 +104,7 @@ Set these up under **Settings → AI assistant → Instructions**.
 
 - **Personalities** are instructions for how the assistant works, sent as its system prompt, and a **Style** from **Precise** to **Creative**, which sets the temperature. **New personality** starts from a template (**Research assistant**, **Critical reviewer**, **Socratic tutor**, **Writing editor** or **Voice assistant**) or a blank page. **Try it** answers one question with your edits, using your default provider, before you save. The same personalities are available in every universe, and each chat keeps the one it started with.
 - **Skills** are reusable instructions with a **Name**, a description of when to use them and **Instructions**. They belong to the current universe. The assistant loads a skill when its description fits your request, or type `/` and pick a skill to use it for one message.
-- **Memory** is a note of facts about you, such as your field and how you like replies. **Remember things about me** is on by default. After each reply the assistant updates the note, and later chats start with it. You can edit it on that page or as a normal note. When it fills up, learning pauses until you trim it.
+- **Memory** is a note of facts about you, such as your field and how you like replies. **Remember things about me** is on by default. After each reply the assistant updates the note, and later chats start with it. You can edit it on that page or as a normal note. An update that would drop much of what the note already says isn't saved. When it fills up, learning pauses until you trim it.
 
 ## Quiz yourself
 

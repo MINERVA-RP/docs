@@ -34,8 +34,10 @@ The editor has the title, **When** with an **All day** switch, and the fields de
 
 Click an event to edit it. Drag it to move it, or drag its edge to change its length. Right-click for **Edit…**, **Duplicate** and delete options.
 
-:::caution[Repeating events move and delete as a series]
-Dragging one occurrence of a repeating event moves the whole series. To remove a single occurrence, right-click it and choose **Delete this occurrence**. **Delete series**, and **Delete** in the editor, remove every occurrence straight away, without asking.
+When you drag or resize one occurrence of a repeating event, Minerva asks whether to change **This event** or **All events**. **This event** turns that occurrence into an event of its own and leaves the rest of the series where it was. **All events** moves every occurrence by the same amount.
+
+:::caution[Deleting can remove a whole series]
+To remove a single occurrence, right-click it and choose **Delete this occurrence**. **Delete series**, and **Delete** in the editor, remove every occurrence straight away, without asking.
 :::
 
 ## Repeat an event

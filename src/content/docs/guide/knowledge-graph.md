@@ -59,7 +59,7 @@ A concept map is a graph you curate by hand. It holds only what you add, and not
 3. Click **Connect nodes** and drag from one node to another. Holding <kbd>Shift</kbd> while dragging does the same without turning the mode on.
 4. Drag nodes where you want them, or use **Auto-arrange** to run the layout once.
 
-Double-click a node to open it, or right-click for **Open**, **Connect from here** and **Remove from graph**. <kbd>Delete</kbd> removes whatever is selected.
+Double-click a node to open it, or right-click for **Open**, **Connect from here** and **Remove from graph**. <kbd>Delete</kbd> removes whatever is selected. Cmd/Ctrl+Z undoes the last change to the map and Cmd/Ctrl+Shift+Z redoes it, and the toolbar has a button for each.
 
 Two kinds of line appear on a concept map:
 

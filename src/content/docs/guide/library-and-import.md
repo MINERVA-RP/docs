@@ -91,7 +91,7 @@ Each search uses some of your weekly allowance, and **Deep** sends several searc
 
 ## Search your library
 
-Click **Universe search** in the icon rail, or press Cmd/Ctrl+Shift+F from anywhere, including inside a web page, to open the **All documents** page with the cursor in its search box. The last search stays, selected, so typing starts a new one. One search covers document titles, IDs, authors, categories, tags and body text, along with your notes, the other items in your sidebar and your AI conversations. Git and LaTeX projects, spaces, boards, canvases and graphs match by name, and a Git project also matches by the GitHub owner and name it clones from. Conversations match by title. Spaces, hyphens and underscores count as the same, so `research gempo` finds a project named `research-gempo`. Metadata matches come first, then body-text matches with the matching passage shown. The **All**, **Documents**, **Notes** and **Chats** pills narrow the results, and **Notes** includes the sidebar items.
+Click **Universe search** in the icon rail, or press Cmd/Ctrl+Shift+F from anywhere, including inside a web page, to open the **All documents** page with the cursor in its search box. The last search stays, selected, so typing starts a new one. One search covers document titles, IDs, authors, categories, tags and body text, along with your notes, the other items in your sidebar, the tasks on your boards, your calendar events and your AI conversations. Git and LaTeX projects, spaces, boards, canvases, graphs and document lists match by name, and a Git project also matches by the GitHub owner and name it clones from. Tasks, finished ones included, match by title and notes. Events match by title, place and description. Conversations match by title. Spaces, hyphens and underscores count as the same, so `research gempo` finds a project named `research-gempo`. Something named exactly what you typed comes first. Among documents, metadata matches come before body-text matches, which show the matching passage. The **All**, **Documents**, **Notes**, **Tasks**, **Events** and **Chats** pills narrow the results, and **Notes** includes the sidebar items.
 
 Add these to a search to narrow it further:
 
@@ -100,11 +100,11 @@ Add these to a search to narrow it further:
 | `author:smith` or `author:"jane smith"` | Author names containing the text |
 | `tag:draft` | Tags containing the text |
 | `year:2023` | That exact publication year |
-| `type:papers`, `type:notes`, `type:chats`, `type:all` | That kind of result |
+| `type:papers`, `type:notes`, `type:tasks`, `type:events`, `type:chats`, `type:all` | That kind of result |
 
-Operators combine with each other and with plain text. `author:`, `tag:` and `year:` only narrow documents, not notes, sidebar items or conversations.
+Operators combine with each other and with plain text. `author:`, `tag:` and `year:` only narrow documents, not notes, sidebar items, tasks, events or conversations.
 
-Click a result to preview it in a drawer, and double-click to open it in the [reader](reader.md). Arrow keys and Enter also work from the search box.
+Click a document to preview it in a drawer, and double-click to open it in the [reader](reader.md). Clicking a task opens it on its board, and clicking an event opens it in the calendar on its next date. Arrow keys and Enter also work from the search box.
 
 ## Filter and sort
 

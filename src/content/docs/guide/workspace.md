@@ -79,7 +79,7 @@ A LaTeX project, made with **File → New Project**, opens as one **LaTeX** widg
 ### Arrange the panes
 
 - Drag a widget's tab onto the edge of a pane to split it, or onto the middle to tab them together. Drag the gap between panes to resize them.
-- Drag a note or canvas from the sidebar or tab strip into a space to make a **Notes** widget.
+- Drag a note, canvas, board, graph, document or list from the sidebar into a space to open it there as a widget. Notes and canvases can also be dragged in from the tab strip.
 - Use a pane's **…** menu for **Add widget here**, **Add widget to the right**, **Add widget below**, **Full screen** and **Delete widget**.
 - Right-click a widget's tab for **Rename**, **Settings**, **Open in new window** and **Delete**. Double-clicking the tab also renames it. Deleting asks first.
 

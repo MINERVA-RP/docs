@@ -13,7 +13,7 @@ Right-click a folder or empty space in the sidebar's Universe tree and choose **
 
 To bring in Markdown files you already have, choose **Add** → **From this device…**. To import a whole vault or export, see [Library and import](library-and-import.md).
 
-Notes save as you type. Renaming the title renames the file.
+Notes save as you type. Renaming the title renames the file, and links to the note from your other notes follow it. They also follow when you move the note, or rename or move its folder.
 
 ## Write with blocks
 
@@ -52,7 +52,7 @@ Embedding a document through **Embed** shows a preview of the file beside its no
 
 Cmd/Ctrl-click a link to follow it. A link to a paper opens its preview drawer, and Cmd/Ctrl-double-click opens the full paper. In reading mode a plain click follows a link.
 
-Obsidian-style links in your files, such as `[[Note]]`, `[[Note|alias]]`, `[[Note#Heading]]` and `![[image.png]]`, are kept as written and resolved by name. Clicking a link to a note that doesn't exist yet creates it next to the current note.
+Obsidian-style links in your files, such as `[[Note]]`, `[[Note|alias]]`, `[[Note#Heading]]` and `![[image.png]]`, are kept as written and resolved by name. When a link points to a note that doesn't exist, Minerva opens the note of that name if it's in another folder, and otherwise asks before creating it.
 
 To see what connects to a note, press **Show details** and open **Connections**. **Linked items** lists **Outgoing** links and **Backlinks**, and **Graph** draws them. Each note remembers whether its details are shown, as each document in the [reader](reader.md) does.
 
@@ -131,7 +131,7 @@ Version history needs the desktop's git, so it isn't available on iOS or Android
 
 ## When a file changes outside Minerva
 
-An open note reloads when another app, sync or Git changes its file. If you also have unsaved edits, Minerva pauses saving and asks you to choose **Use the version on disk**, **Keep my version** or **Save mine as a copy**.
+An open note reloads when another app, sync or Git changes its file. If you also have unsaved edits, Minerva pauses saving and asks you to choose **Use the version on disk**, **Keep my version** or **Save mine as a copy**. Files open in a **Documents** widget or a LaTeX project work the same way.
 
 ## Where it's stored
 

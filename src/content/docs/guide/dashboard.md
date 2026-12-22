@@ -21,7 +21,7 @@ Type in the box at the top and a list opens under it:
 
 - **Search everything for "…"** runs the full library search. This is what Enter does by default.
 - `Ask the assistant: "…"` sends your text as the first message of a fresh conversation with the [research assistant](research-assistant.md). Cmd/Ctrl+Enter picks this from anywhere in the list.
-- **Jump to** lists the best live matches across the universe, such as documents, notes, boards and chats. Matches inside note bodies appear a moment after you stop typing.
+- **Jump to** lists the best live matches across the universe, such as documents, notes, boards, tasks, events, lists and chats. Matches inside note bodies appear a moment after you stop typing.
 
 The arrow keys move through the list. Esc clears the box, and a second Esc leaves it.
 
