@@ -1,9 +1,9 @@
 ---
 title: "Canvas"
-description: "Draw diagrams, research maps and whiteboards on a freeform canvas, embed them in notes, and have the assistant edit them."
+description: "Draw diagrams, research maps and whiteboards on a freeform canvas, place documents and notes on it, embed it in notes, and have the assistant edit it."
 ---
 
-A canvas is a freeform whiteboard for diagrams, maps of the literature and sketching, built on Excalidraw and kept in your universe with everything else.
+A canvas is a freeform whiteboard for diagrams, maps of the literature and sketching, built on Excalidraw and kept in your universe with everything else. Documents, notes and anything else from your library can sit on it as cards, next to what you draw.
 
 <Screen id="canvas" alt="A research map on a canvas, showing six families of methods, each a box of papers, with arrows into the thesis question and a sticky note" />
 
@@ -19,14 +19,29 @@ The toolbar sits at the top of the canvas. Hover a tool to see its keyboard shor
 
 - **Tools** are **Select**, **Pan**, **Rectangle**, **Diamond**, **Ellipse**, **Arrow**, **Line**, **Draw**, **Text**, **Image**, **Eraser** and **Frame**
 - **Keep selected tool active** stays on one tool for several shapes in a row
+- **Add from library** puts a document, a note or anything else you keep on the canvas as a card
 - **History** has **Undo** and **Redo**
 - **View** has **Zoom in**, **Zoom out** and **Zoom to fit**. Click the percentage to reset to 100%.
 - **Find on canvas** searches the text on the canvas
-- **Library** holds your reusable shapes, shared across every canvas in the universe
+- **Shape library** holds your reusable shapes, shared across every canvas in the universe
 
 Selecting something shows its colours, stroke and fill. On a narrow layout, those controls move behind a **Style selection** button in the toolbar.
 
 Pinch or Cmd/Ctrl-scroll to zoom.
+
+## Put your library on it
+
+Drag documents, notes, canvases, boards, graphs or spaces from the sidebar onto the canvas, one or several at a time. Each becomes a card where you drop it. **Add from library** in the toolbar opens a search over the same things and your lists, where you can also paste a web address, and it stays open so you can add several.
+
+- A document's card shows its first page, title, authors and year
+- A note's card shows how the note starts, with its formatting and equations, and follows the note as you edit it
+- Everything else shows its name and what it is
+
+A card behaves like a shape. You can move, resize, group, colour, copy and delete it, and an arrow you attach follows it around. Zoomed out, a card shows only its name in larger type. Double-click it, or click the link icon at its corner, to open the item.
+
+A card points at the item rather than copying it, so renaming or moving a note updates its cards on every canvas, and deleting a card leaves the item alone. When a note is deleted, its card says that it's missing.
+
+Shapes and pen strokes placed over a card are drawn behind it. On a canvas that is a pane in a [space](workspace.md), dragging an item from the sidebar opens it as a pane beside the canvas, so use **Add from library** there.
 
 ## Change the canvas
 
@@ -41,7 +56,7 @@ Pinch or Cmd/Ctrl-scroll to zoom.
 
 ## Add shape libraries
 
-The **Library** panel can browse the public libraries at libraries.excalidraw.com. With a canvas open, choosing **Add to Excalidraw** on that site sends the library back to Minerva and adds it to your shapes.
+The **Shape library** panel can browse the public libraries at libraries.excalidraw.com. With a canvas open, choosing **Add to Excalidraw** on that site sends the library back to Minerva and adds it to your shapes.
 
 :::note[Desktop only]
 Installing a library from that site isn't available on iOS or Android.
@@ -57,11 +72,12 @@ To ask about a canvas where it is, open **Menu**, at the left of the toolbar, an
 
 The [research assistant](research-assistant.md) can read any canvas and propose changes to it. The canvas you have open is the one it looks at by default, so you can ask it to check a diagram or add to it.
 
-To understand a canvas, it reads its elements, labels and connections, and can render it to an image to judge the layout.
+To understand a canvas, it reads its elements, labels and connections, and can render it to an image to judge the layout. It knows which document or note each card stands for, so it can go and read them.
 
 To change a canvas, it can:
 
-- Add rectangles, ellipses, diamonds, text, arrows and lines, and connect arrows to shapes
+- Add rectangles, ellipses, diamonds, text, arrows and lines, and connect arrows to shapes and cards
+- Add cards for documents, notes, canvases, boards and web pages
 - Move, resize, relabel and recolour existing elements
 - Delete elements
 
@@ -76,6 +92,8 @@ Every edit waits for your approval. You see a summary of the changes in an appro
 - **Export to PNG…** and **Export to SVG…** save an image wherever you choose. On iOS and Android they open the share sheet, where **Save to Files** or another app takes it.
 - **Share image…** sends a PNG through your system's share sheet. It isn't available on Linux, which has no share sheet.
 - **Send to people…** sends the editable canvas to people in your organizations, and needs you to be signed in.
+
+An image shows each card as a picture of it, with the document's first page or the start of the note. So does a web link, which means that anyone with the link can read what the cards show.
 
 Right-click the canvas in the Universe tree for **Share as web link…**. See [Sync and sharing](sync-and-sharing.md).
 

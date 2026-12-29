@@ -74,6 +74,7 @@ To show a concept map inside a [space](widgets.md), add the **Graph** widget and
 
 - A concept map is a `.graph` file in your universe's notes tree (the universe is the folder Minerva keeps your library in), so it appears in the sidebar.
 - Your hand-drawn connections live in one hidden file, `notes/.universe-links.json`, which is why they outlast any single map.
+- Both name each item by where it sits in the universe, so they work on every device you sync to.
 - The Network graph isn't saved as a file. Minerva builds it from your documents, notes and the citation index, and caches the result on this device.
 
 :::note[Phones]

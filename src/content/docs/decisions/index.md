@@ -93,3 +93,5 @@ Use the decision record template in the [writing guide](https://github.com/MINER
 | [0064](0064-the-assistants-library-search-ranks-by-any-word.md) | The assistant's library search ranks by any word and fuses two rankings | Accepted |
 | [0065](0065-latex-build-settings-live-in-the-folder.md) | A LaTeX folder's build settings live in the folder | Accepted |
 | [0066](0066-latex-recipes-are-the-persons-own.md) | LaTeX build recipes are the person's own | Accepted |
+| [0068](0068-library-items-on-a-canvas-are-excalidraw-embeds.md) | Library items on a canvas are Excalidraw embeds | Accepted |
+| [0069](0069-synced-files-name-items-relative-to-the-universe.md) | Synced files name items relative to the universe | Accepted |
