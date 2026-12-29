@@ -63,7 +63,7 @@ Double-click a node to open it, or right-click for **Open**, **Connect from here
 
 Two kinds of line appear on a concept map:
 
-- **Your connections** are solid and in the accent colour. Removing one removes it everywhere, including the **Connections** sidebars of both items. A connection between documents or notes also feeds the Network graph.
+- **Your connections** are solid and in the accent colour. Removing one removes it everywhere, including the **Connections** sidebars of both items and the [canvases](canvas.md#see-how-theyre-connected) that show them. A connection between documents or notes also feeds the Network graph.
 - **Derived lines** are dashed. They come from citations and note links between items on your map, and appear on their own once both ends are on it. You can't edit them here, because they belong to the underlying documents.
 
 Removing a node from the map doesn't delete the item or its connections, and deleting the map doesn't delete your connections either. If an item's file is deleted, its node turns into a hollow outline, and restoring the file brings it back.
@@ -74,7 +74,7 @@ To show a concept map inside a [space](widgets.md), add the **Graph** widget and
 
 - A concept map is a `.graph` file in your universe's notes tree (the universe is the folder Minerva keeps your library in), so it appears in the sidebar.
 - Your hand-drawn connections live in one hidden file, `notes/.universe-links.json`, which is why they outlast any single map.
-- Both name each item by where it sits in the universe, so they work on every device you sync to.
+- Both name each item by where it sits in the universe, so they work on every device you sync to. Renaming or moving an item updates them.
 - The Network graph isn't saved as a file. Minerva builds it from your documents, notes and the citation index, and caches the result on this device.
 
 :::note[Phones]

@@ -41,6 +41,16 @@ A card behaves like a shape. You can move, resize, group, colour, copy and delet
 
 A card points at the item rather than copying it, so renaming or moving a note updates its cards on every canvas, and deleting a card leaves the item alone. When a note is deleted, its card says that it's missing.
 
+### See how they're connected
+
+When your library already connects two items, a line runs between their cards. It is solid in the accent colour for a connection you saved, and dashed for a citation or a link between notes. The lines follow the cards and the library, so a citation appears as soon as both documents are on the canvas. They are the same connections a [concept map](knowledge-graph.md#draw-your-own-concept-map) shows.
+
+An arrow you draw belongs to the canvas. To keep the connection in your library too, select an arrow that runs from one card to another and click **Save as connection** in the toolbar. It then shows in the **Connections** of both items, on concept maps and on your other canvases. Click the button again to remove the connection. Deleting the arrow leaves it in place.
+
+Between two cards an arrow already joins, only the arrow is drawn. The lines aren't part of the drawing, so they can't be selected and don't appear in an exported image. Turn them off with **Show connections** in **Menu**.
+
+### Cards and what you draw
+
 Shapes and pen strokes placed over a card are drawn behind it. On a canvas that is a pane in a [space](workspace.md), dragging an item from the sidebar opens it as a pane beside the canvas, so use **Add from library** there.
 
 ## Change the canvas
@@ -50,6 +60,7 @@ Shapes and pen strokes placed over a card are drawn behind it. On a canvas that 
 - **Canvas background** is **White**, **Light gray**, **Sepia**, **Dark** or **Transparent**
 - **Theme** is **Match app**, **Light** or **Dark**
 - **Show minimap** adds a small overview you can use to pan around
+- **Show connections** draws the lines between cards whose items your library connects
 - **Open scene…** replaces this canvas with an `.excalidraw` or `.json` file
 - **Version history…** shows the canvas as it was at each saved version and can restore one, as for [notes](notes-and-writing.md#earlier-versions). It needs Git autocommit and the desktop app.
 - **Clear canvas…** removes everything, and you can undo it
@@ -72,7 +83,7 @@ To ask about a canvas where it is, open **Menu**, at the left of the toolbar, an
 
 The [research assistant](research-assistant.md) can read any canvas and propose changes to it. The canvas you have open is the one it looks at by default, so you can ask it to check a diagram or add to it.
 
-To understand a canvas, it reads its elements, labels and connections, and can render it to an image to judge the layout. It knows which document or note each card stands for, so it can go and read them.
+To understand a canvas, it reads its elements, labels and connections, and can render it to an image to judge the layout. It knows which document or note each card stands for, so it can go and read them, and which of them your library connects.
 
 To change a canvas, it can:
 

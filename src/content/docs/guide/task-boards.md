@@ -43,7 +43,7 @@ Edits save as you type. **Delete card** removes the card straight away, without 
 
 In **Linked items**, search for a document, note, canvas, space, board, graph or list and pick it, or paste a web address. You can add several in a row.
 
-Links show as small badges on the card. Clicking a document badge previews the document, and clicking any other badge opens the item. Web links open in your system browser.
+Links show as small badges on the card. Clicking a document badge previews the document, and clicking any other badge opens the item. Web links open in your system browser. When you rename or move a linked item, its badge follows.
 
 ## Attach files
 

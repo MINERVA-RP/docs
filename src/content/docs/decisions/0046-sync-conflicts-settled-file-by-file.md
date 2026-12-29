@@ -21,7 +21,7 @@ The app already knows how to merge its own formats. The open-document stores mer
 
 - **Two commands per engine, one contract.** `universe_git_merge_preview` returns the base, local and remote version of every path git couldn't merge, without changing the folder, the index or a ref. `universe_git_merge_resolved` takes one resolution per conflicted path (keep local, keep remote, delete, or merged text) plus optional copies of either side, checks the preview still holds, and commits the merge with both parents. The types are in [`sync_status.rs`](source:src-tauri/src/universe/sync_status.rs). Desktop builds the tree with `git merge-tree` and a temporary index, the phone with libgit2's merge index ([`git2_net/merge.rs`](source:src-tauri/src/git2_net/merge.rs)), and both apply it the way they apply a clean merge.
 - **The renderer decides, by file** ([`syncConflictResolver.ts`](source:src/lib/syncConflictResolver.ts)):
-  - Boards, the calendar, spaces, graphs and a paper's `annotations.json` merge by id with the same functions the open documents use.
+  - Boards, the calendar, spaces, graphs, saved connections and a paper's `annotations.json` merge by id with the same functions the open documents use.
   - `reading-state.json` keeps the newer position. The page now records when it was written.
   - A README's generated index block is taken from this device and regenerated, and the text around it merges by line.
   - `notes/AI/Memory.md` keeps both devices' lines.

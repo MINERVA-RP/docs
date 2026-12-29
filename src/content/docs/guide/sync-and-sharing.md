@@ -97,7 +97,7 @@ iOS and Android only check in while Minerva is open in front, so a phone in your
 
 ## When a document changed on two devices
 
-An open document is never saved over a version it didn't load. When a board, the calendar, a graph or a paper's highlights changed on another device while you were editing it here, the two are combined. Cards, events and highlights added or removed on either device are kept that way, and an edit wins over a deletion. If the same detail of a card, event or highlight changed differently on each, such as two different titles, both versions are kept, one after the other, so you can keep either.
+An open document is never saved over a version it didn't load. When a board, the calendar, a graph, your saved connections or a paper's highlights changed on another device while you were editing here, the two are combined. Cards, events, connections and highlights added or removed on either device are kept that way, and an edit wins over a deletion. If the same detail of a card, event or highlight changed differently on each, such as two different titles, both versions are kept, one after the other, so you can keep either.
 
 A note opened elsewhere asks which version to keep. Where two versions can't be combined, such as a canvas or a board column renamed on both devices, the other device's stays in the file and yours is saved beside it as a `(conflicted copy)`.
 
