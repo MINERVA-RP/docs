@@ -37,7 +37,7 @@ Drag documents, notes, canvases, boards, graphs or spaces from the sidebar onto 
 - A note's card shows how the note starts, with its formatting and equations, and follows the note as you edit it
 - Everything else shows its name and what it is
 
-A card behaves like a shape. You can move, resize, group, colour, copy and delete it, and an arrow you attach follows it around. Zoomed out, a card shows only its name in larger type. Double-click it, or click the link icon at its corner, to open the item.
+A card behaves like a shape. You can move, resize, group, colour, copy and delete it, and an arrow you attach follows it around. Zoomed out, a card shows its name in larger type, and a document keeps the picture of its first page. A document without a PDF shows its title and authors. Double-click it, or click the link icon at its corner, to open the item.
 
 A card points at the item rather than copying it, so renaming or moving a note updates its cards on every canvas, and deleting a card leaves the item alone. When a note is deleted, its card says that it's missing.
 
