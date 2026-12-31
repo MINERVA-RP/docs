@@ -85,11 +85,11 @@ Under **Reminders**, add any of **At time of event**, **5 min before**, **10 min
 
 ## Prepare for an event
 
-Turn on **Ask AI to prepare** in the event editor and choose how long before. A [routine](routines.md) then runs before each occurrence with the event's details, and saves what it finds as a note. It needs a model set up and Minerva running on a desktop computer.
+Turn on **Ask AI to prepare** in the event editor and choose how long before. A [routine](routines.md) then runs before each occurrence with the event's details, and saves what it finds as a note. Renaming the event renames the routine too, unless you gave the routine a name of its own. It needs a model set up and Minerva running on a desktop computer.
 
 ## See due tasks and routines
 
-Tasks with a due date appear on the grid in gray, with a check box. Tick a task there to mark it as done, drag it to change its due date, or click it to open its card. If a board is open beside the calendar, you can drag a card from it onto a day or a time to give it that due date.
+Tasks with a due date appear on the grid in gray, with a check box. Tick a task there to mark it as done, drag it to change its due date, or click it to open its card. If its board is open beside the calendar, the card opens there, and you can drag other cards from the board onto a day or a time to give them that due date.
 
 Scheduled [routines](routines.md) appear too, but can't be changed here. Clicking one opens the Routines page.
 

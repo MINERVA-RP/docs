@@ -87,7 +87,7 @@ A split's tab is named after its panes, such as **nanoGPT | Ideas**. Splits come
 - **Save as space…**, which keeps the split as a space in your notes under a name you choose. Its tab stays where it was.
 - **Separate into tabs**, which puts each pane back in a tab of its own. A pane that only exists as a pane, such as a browser or a terminal, keeps a split of its own.
 
-Documents, notes, canvases, boards, graphs, projects and repositories can all be panes. So can the library, and pages such as the calendar, a list, a folder, your highlights, Discover, routines and OpenReview. The Dashboard, the Import page and other spaces can't. **New split**, in the tab bar's right-click menus, starts an empty one.
+Documents, notes, canvases, boards, graphs, projects and repositories can all be panes. So can the library, and pages such as the calendar, a list, a folder, your highlights, the Network graph, Discover, routines and OpenReview. The Dashboard, the Import page and other spaces can't. **New split**, in the tab bar's right-click menus, starts an empty one.
 
 The [AI assistant](research-assistant.md) knows what's in a split and which pane you're in, including the folder and open file of a project or repository pane, and can open things beside what you're looking at.
 
@@ -118,7 +118,7 @@ A LaTeX project, made with **File → New Project**, opens as one **LaTeX** widg
 
 - Drag a widget's tab onto the edge of a pane to split it, or onto the middle to tab them together. Drag the gap between panes to resize them.
 - Drag a note, canvas, board, graph, document or list from the sidebar into a space to open it there as a widget. Notes and canvases can also be dragged in from the tab bar.
-- Use a pane's **⋯** menu for **Add widget here**, **Add widget to the right**, **Add widget below**, **Full screen** and **Delete widget**. The **Exit full screen** button or Esc ends full screen. In a terminal, use the button, because the terminal gets the Esc key.
+- Use a pane's **⋯** menu for **Add widget here**, **Add widget to the right**, **Add widget below**, **Full screen** and **Delete widget…**. In a split, the last one is **Close pane…**. The **Exit full screen** button or Esc ends full screen. In a terminal, use the button, because the terminal gets the Esc key.
 - A widget follows the note, board or project it shows when you rename or move it.
 - Right-click a widget's tab for **Rename**, **Settings**, **Open in new window** and **Delete**. Double-clicking the tab also renames it. Deleting a widget asks first and can't be undone, but what it shows is left alone.
 - When the note or canvas a widget shows has been deleted, the pane says so and offers **Choose another**.

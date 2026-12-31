@@ -59,7 +59,7 @@ A passage from a paper can sit on the canvas in its own words, with its source. 
 
 When your library already connects two items, a line runs between their cards. It is solid in the accent color for a connection you saved, and dashed for a citation or a link between notes. The lines follow the cards and the library, so a citation appears as soon as both documents are on the canvas. They are the same connections a [concept map](knowledge-graph.md#draw-your-own-concept-map) shows.
 
-An arrow you draw from one card to another joins them and follows them when they move. It belongs to the canvas. To keep the connection in your library too, select the arrow and click **Save as connection** in the toolbar. It then shows in the **Connections** of both items, on concept maps and on your other canvases. **Remove connection** takes it away again. Deleting the arrow leaves it in place.
+An arrow you draw from one card to another joins them and follows them when they move. It belongs to the canvas. To keep the connection in your library too, select the arrow and click **Save as connection** in the toolbar. It then shows in the **Connections** of both items, on concept maps and on your other canvases. **Remove connection** takes it away again. Both can be undone. Deleting the arrow leaves it in place.
 
 Between two cards an arrow already joins, only the arrow is drawn. The lines aren't part of the drawing, so they can't be selected and don't appear in an exported image. Turn them off with **Show connections** in **Menu**.
 

@@ -57,7 +57,7 @@ Each run saves a note, sends a notification, and appears on the routine's row. F
 
 ## Delete a routine
 
-Deleting a routine asks first. Its settings and the notes it saved go to the trash with it. To stop a routine and keep its notes, use **Pause** on its row instead.
+Deleting a routine asks first. Its settings and the notes it saved go with it, and the message that follows has **Undo**, to bring all of it back. A run in progress stops. To stop a routine and keep its notes, use **Pause** on its row instead.
 
 ## Use more than one computer
 

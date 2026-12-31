@@ -45,12 +45,12 @@ The narrow side column holds context:
 
 - **Agenda** lists the next seven days of your [calendar](calendar.md), both the events and the [tasks](task-boards.md) that are due. Overdue tasks come first. Events you set a [countdown](calendar.md#count-down-to-a-deadline) for are listed however far off they are, with the time left ticking. Clicking an event opens it in the calendar, and clicking a task opens its card on the board. Hidden while there's nothing to list.
 - **OpenReview** lists your [OpenReview](openreview.md) submissions under review, and any with news since you last looked, such as a decision. Each row shows the venue and submission number, how many reviews are in, each reviewer's rating and how many replies are new. Click a row to open its discussion, or **All submissions** for the full list. Shown only while you're signed in to OpenReview and a submission is in play. The ratings come from Minerva's own checks of your submissions, so they fill in after the first check or once you've opened the OpenReview page.
-- **Knowledge graph** is a live preview of your [graph](knowledge-graph.md). Colors are topic clusters and sizes show how connected a node is. Click a node to open it in the full graph, or use **Open graph**.
+- **Network graph** is a live preview of your [graph](knowledge-graph.md). Colors are topic clusters and sizes show how connected a node is. Click a node to open it in the full graph, or use **Open graph**.
 - **Activity** is a heatmap of reading, imports and notes, with your active days, longest streak and busiest day. Hover a day for its breakdown. It shows up to a year, or as many weeks as fit the column.
 - **Devices** shows your other devices, such as `3 devices · all in sync`, each with whether it's online and in sync with this one. **Manage** opens **Settings → Devices**. Hidden until you turn on [device awareness](sync-and-sharing.md#your-devices) and another device reports.
 - **Most visited** lists documents, notes, canvases, boards, graphs, spaces, projects and repositories ranked by times opened. Hidden until you've opened something.
 
-In the lists, a click on a document or a note previews it in a drawer, a double-click opens it, and Cmd/Ctrl-click opens it in a tab that stays. Right-clicking gives its menu.
+In the lists, a click on a document or a note previews it in a drawer, a double-click opens it, and Cmd/Ctrl-click opens it in a tab that stays. Right-clicking gives its menu. You can drag a document onto a list or a folder in the sidebar.
 
 ## Review old highlights
 

@@ -10,7 +10,7 @@ The knowledge graph draws your library as a network. Documents and notes are the
 ## Open the graph
 
 - Click **Network graph** in the sidebar (the hexagon) to see the whole library.
-- On the [Dashboard](dashboard.md), the **Knowledge graph** block shows a small version. Click **Open graph**, or click a node to open it in the full graph.
+- On the [Dashboard](dashboard.md), the **Network graph** block shows a small version. Click **Open graph**, or click a node to open it in the full graph.
 - The **Connections** tab in a document's or a note's details shows the same graph, narrowed to what is connected to that item.
 
 ## Read what you see

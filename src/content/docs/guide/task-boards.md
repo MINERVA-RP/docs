@@ -28,7 +28,7 @@ On a phone, each column fills the screen. Swipe sideways to move between them. T
 
 Click **+** at the top of a column or **Add card** at its foot, and type a title. Enter adds the card and keeps the field open for the next one, and Shift+Enter starts a new line. Clicking elsewhere adds what you typed, and Esc discards it.
 
-Drag a card to move it, within a column or to another one. From the keyboard, the arrow keys go from card to card, and Option/Alt with an arrow key moves the card.
+Drag a card to move it, within a column or to another one. From the keyboard, the arrow keys go from card to card, Enter opens one, Option/Alt with an arrow key moves it, and Backspace deletes it.
 
 Click a card to open its editor, which has:
 
@@ -40,7 +40,7 @@ Click a card to open its editor, which has:
 - **Linked items**, described in [Link a card to your work](#link-a-card-to-your-work).
 - **Attachments**, described in [Attach files](#attach-files).
 
-Edits save as you type.
+Edits save as you type. Enter in the title closes the editor.
 
 Right-click a card for **Open…**, **Mark as done**, **Move to** and **Delete card**. A deleted card goes at once, and the message that follows has **Undo**. Cmd/Ctrl+Z also takes back changes to cards, columns, tags and views. See [Undo a change](workspace.md#undo-a-change).
 
