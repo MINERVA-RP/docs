@@ -168,7 +168,7 @@ Mark a document as **Unread**, **Reading** or **Read** with **Mark as** in its r
 
 **Lists.** A list is an ordered group of documents. Create one with **New list** in the sidebar's **Lists** section. Add documents with **Add documents** on the list's page, with **Add to list…** in a document's right-click menu, or by dragging them onto the list. On the page, drag a document to another place or press Option/Alt with the up and down arrows to move it, and press Backspace or choose **Remove from list** to take it off. Right-click a list to rename it, change its icon, open it in a split or **Pin to sidebar**. Deleting a list asks first and leaves its documents in your library.
 
-**Folders.** To file a document in the sidebar, drag it onto a folder, or right-click a folder and choose **Add** → **From library…**. This makes a document link there, not a copy, and **Remove from folder** in the link's menu takes it out again. A document's **Connections** tab shows its lists and folders.
+**Folders.** To file a document in the sidebar, drag it onto a folder, or right-click a folder and choose **Add** → **From library…**. This makes a document link there, not a copy, and **Remove from folder…** in the link's menu takes it out again. A document's **Connections** tab shows its lists and folders.
 
 ## Find duplicates
 

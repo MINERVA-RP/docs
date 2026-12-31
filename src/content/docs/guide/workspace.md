@@ -26,7 +26,7 @@ The **Search** box filters the tree. Enter opens the best match, and the last ro
 
 Right-click an item for what you can do with it, such as **Open in split**, **Move to side pane**, **Duplicate**, **Move to…**, **Rename** and **Delete…**. On a folder, **New** makes something in it, and **Add** brings in documents from the library, files from this computer or a git repository. Right-click the empty part of the tree to do the same at the top level.
 
-A document in the tree is a link to it, and the document itself stays in the library. **Remove from folder** takes away only the link.
+A document in the tree is a link to it, and the document itself stays in the library. **Remove from folder…** asks first and takes away only the link.
 
 Drag items to move them. To act on several at once, select them with Shift-click or Cmd/Ctrl-click first.
 
