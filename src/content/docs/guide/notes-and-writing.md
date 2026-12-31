@@ -106,7 +106,7 @@ Dictation runs on desktop, where it needs a downloaded speech model, and on iOS 
 
 ## Turn text into tasks
 
-Select text in a note, right-click it and choose **Add to board…**. The menu on a block's handle has it too. Each item of a list becomes a task. Other text becomes one task, with its first line as the title and the rest as its notes. Choose the board and, if you like, a due date, then press **Add**. Each task links back to the note. See [Task boards](task-boards.md).
+Select text in a note, right-click it and choose **Add to board…**. The menu on a block's handle has it too. Each item of a list becomes a task. Other text becomes one task, with its first line as the title and the rest as its notes. Choose the board and, if you like, a due date, then press **Add**. Each task links back to the note. See [Boards](task-boards.md).
 
 ## Export a note
 

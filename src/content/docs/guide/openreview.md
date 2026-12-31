@@ -89,7 +89,7 @@ Minerva turns your note into OpenReview's Markdown on the way. Equations become 
 
 ## Ask the assistant
 
-**Ask AI** in the header opens the [research assistant](research-assistant.md) with the whole discussion attached, and asks it one of:
+**Ask AI** in the header opens the [AI assistant](research-assistant.md) with the whole discussion attached, and asks it one of:
 
 - **Summarize the reviews**
 - **List the concerns across reviewers**, grouped where several reviewers raise the same one

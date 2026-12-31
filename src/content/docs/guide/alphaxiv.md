@@ -58,7 +58,7 @@ Your searches, the papers you look at in the alphaXiv section and feed, and what
 ## Related
 
 - [Library and import](library-and-import.md#discover-papers) covers Discover's other sources and feeds.
-- [Research assistant](research-assistant.md) covers what else the assistant can do.
+- [AI assistant](research-assistant.md) covers what else the assistant can do.
 - [Models and privacy](models-and-privacy.md#what-tools-send) covers what each tool sends.
 - [Search and recommendations](../architecture/search.md#alphaxiv) explains how the alphaXiv source and feeds work.
 - Decision [0033](../decisions/0033-alphaxiv-through-its-mcp-server.md) explains why alphaXiv comes in through its MCP server.

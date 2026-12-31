@@ -21,7 +21,7 @@ and scene delegates (through tao), and the renderer owns the data, so each featu
 ## App Intents
 
 `AppIntents/MinervaIntents.swift` defines the actions. They are New Note, Import
-Document, Open Research Assistant, Open Dashboard, Open Library, Open Tasks
+Document, Open AI Assistant, Open Dashboard, Open Library, Open Tasks
 (optionally one board) and Open Document. Each one opens the app and then
 opens the matching `research-platform://widget?route=…` link. That link
 already has a complete path to the renderer, through the deep-link plugin,
