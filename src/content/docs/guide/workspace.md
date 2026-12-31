@@ -221,6 +221,8 @@ Extra windows exist on macOS, Windows and Linux. On Windows and Linux, the menus
 
 Closing the main window keeps Minerva running in the [tray](quick-entry.md#the-tray-menu), and on macOS hides the app. Other windows close for real. To bring the main window back, choose **Show Minerva** from the tray menu, or double-click the tray icon on Windows. On a Mac, click Minerva in the Dock. To exit completely, choose **Quit** from the tray menu. Windows you left open come back on the next launch.
 
+On a Mac, Cmd+Q asks first, because it's easy to hit by accident. Hold it until the windows fade, or press it again while the message is showing, and Minerva quits when you let go. To make a single press quit, turn off **Minerva → Warn Before Quitting (⌘Q)**. Choosing **Quit** from a menu or the Dock never asks.
+
 ## Use the keyboard
 
 A few to start with, shown with their default keys:
@@ -232,6 +234,7 @@ A few to start with, shown with their default keys:
 | Cmd/Ctrl+T | New tab, with the palette in it |
 | Cmd/Ctrl+W | Close tab, or the window when only the Dashboard is open |
 | Cmd/Ctrl+Shift+T | Reopen closed tab |
+| Cmd+Q, held or pressed twice | Quit, on macOS |
 | Cmd/Ctrl+Z | Undo the last change |
 | F6, Shift+F6 | Move between the sidebar and the panes |
 | Esc | Close whatever opened last, such as a menu, a dialog or a preview |

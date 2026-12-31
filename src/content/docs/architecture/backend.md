@@ -39,6 +39,8 @@ Platform differences use one of these mechanisms, documented in [`commands/mod.r
 
 Some input also has to be taken before the page sees it. WebKit reports a mouse's back and forward buttons as the middle button on macOS and as none on Linux, so [`macos_mouse.rs`](source:src-tauri/src/macos_mouse.rs) and [`linux_gestures.rs`](source:src-tauri/src/linux_gestures.rs) catch them and run the Go menu's **Back** and **Forward**.
 
+Cmd+Q on macOS is taken the same way, by [`macos_quit.rs`](source:src-tauri/src/macos_quit.rs), which shows a panel on the first press and quits on a hold or a second press. It waits for the key to come up in a nested event loop, because a key-up made with Cmd held goes past every event monitor in this app. Even a decided quit waits for that key-up. Otherwise the held Cmd+Q would repeat into the next app to come forward and quit that one too.
+
 Android differs from iOS in places. Read aloud, for example, needs `tts_system` on Android, whose WebView has no speech synthesis, while iOS speaks through the webview.
 
 ## Long-running work
