@@ -162,3 +162,4 @@ Schema migrations record (single integer `version` row).
 | `0007_papers_fts_authors` | Add author names to the papers_fts search index |
 | `0008_papers_added_at` | Add added_at (synced arrival date from attachments.json) to papers |
 | `0009_paper_search_rows` | Record which papers_fts row holds each paper, so a row is replaced without a scan |
+| `0010_papers_reading_status` | Add reading_status (from reading-status.json) to papers |

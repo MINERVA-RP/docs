@@ -13,9 +13,15 @@ Rebind these in Settings, under Keyboard shortcuts. An action marked Unassigned 
 | Action | Default |
 | --- | --- |
 | About Minerva | Unassigned |
+| Back | <kbd>Cmd/Ctrl</kbd> <kbd>[</kbd> |
 | Check for updates | Unassigned |
+| Close universe | Unassigned |
+| Focus next pane | <kbd>F6</kbd> |
+| Focus previous pane | <kbd>Shift</kbd> <kbd>F6</kbd> |
+| Focus sidebar | Unassigned |
+| Forward | <kbd>Cmd/Ctrl</kbd> <kbd>]</kbd> |
 | Give feedback | Unassigned |
-| Go to knowledge base | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>3</kbd> |
+| Go to library | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>3</kbd> |
 | Go to notes | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>1</kbd> |
 | Go to spaces | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>2</kbd> |
 | Keyboard shortcuts | <kbd>Cmd/Ctrl</kbd> <kbd>/</kbd> |
@@ -28,8 +34,7 @@ Rebind these in Settings, under Keyboard shortcuts. An action marked Unassigned 
 | Open settings | Unassigned |
 | Open the Minerva website | Unassigned |
 | Open universe folder in OS | <kbd>Cmd/Ctrl</kbd> <kbd>Shift</kbd> <kbd>O</kbd> |
-| Switch universe | Unassigned |
-| Toggle AI panel | <kbd>Cmd/Ctrl</kbd> <kbd>Shift</kbd> <kbd>I</kbd> |
+| Toggle AI assistant | <kbd>Cmd/Ctrl</kbd> <kbd>Shift</kbd> <kbd>I</kbd> |
 | Toggle pinned space pane | <kbd>Cmd/Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd> |
 | Toggle sidebar | <kbd>Cmd/Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd> |
 | Ultraresearch | <kbd>Cmd/Ctrl</kbd> <kbd>Shift</kbd> <kbd>U</kbd> |
@@ -45,6 +50,10 @@ Rebind these in Settings, under Keyboard shortcuts. An action marked Unassigned 
 | Action | Default |
 | --- | --- |
 | Close current tab | <kbd>Cmd/Ctrl</kbd> <kbd>W</kbd> |
+| Go to calendar | Unassigned |
+| Go to Discover | Unassigned |
+| Go to highlights | Unassigned |
+| Go to network graph | Unassigned |
 | Import… | Unassigned |
 | New tab | <kbd>Cmd/Ctrl</kbd> <kbd>T</kbd> |
 | Next tab | <kbd>Ctrl</kbd> <kbd>Tab</kbd> |

@@ -6,7 +6,7 @@ editUrl: false
 
 Every command the renderer can call, grouped by Rust module. This page is generated from the app's source, so it always matches the code.
 
-There are 466 commands in 101 modules. Summaries come from each command's doc comment, so a blank means it has none. The renderer calls these through typed wrappers in [`bindings.ts`](source:src/lib/bindings.ts). See [the Rust backend](../architecture/backend.md) for how the layers fit together.
+There are 472 commands in 102 modules. Summaries come from each command's doc comment, so a blank means it has none. The renderer calls these through typed wrappers in [`bindings.ts`](source:src/lib/bindings.ts). See [the Rust backend](../architecture/backend.md) for how the layers fit together.
 
 ## `account_sign_in`
 
@@ -137,7 +137,8 @@ There are 466 commands in 101 modules. Summaries come from each command's doc co
 | --- | --- |
 | `attachments_add` |  |
 | `attachments_list` |  |
-| `attachments_remove` |  |
+| `attachments_put_back` | Have an attachment as it was before it was removed or its file replaced. |
+| `attachments_remove` | Take an attachment off the list. |
 | `attachments_rename` |  |
 | `attachments_reorder` |  |
 | `attachments_replace_file` | Replace the on-disk file backing an existing attachment. |
@@ -444,6 +445,7 @@ There are 466 commands in 101 modules. Summaries come from each command's doc co
 | --- | --- |
 | `build_research_graph` |  |
 | `graph_fingerprint` | Cheap "did the graph change?" probe. |
+| `notes_links` | The links in every note and canvas, as they're written, for what links to a note or a document (src/lib/backlinks.ts). |
 
 ## `http`
 
@@ -485,6 +487,7 @@ There are 466 commands in 101 modules. Summaries come from each command's doc co
 | --- | --- |
 | `latex_collect_references` (Desktop) | Parse the project's bibliography into structured references keyed by cite key. |
 | `latex_compile` |  |
+| `latex_stop` | Stop a build that is running, with every program it started. |
 | `latex_synctex_edit` | SyncTeX inverse search: PDF point -&gt; source file + line. |
 | `latex_synctex_view` | SyncTeX forward search: source line -&gt; PDF page + box. |
 | `latex_toolchain_status` | Find each TeX program and ask it for its version. |
@@ -727,8 +730,9 @@ There are 466 commands in 101 modules. Summaries come from each command's doc co
 | `pty_attach` | Snapshot recent output for an existing PTY so a renderer that just (re)mounted can reconstruct the visible state. |
 | `pty_create` |  |
 | `pty_key_focus` | The renderer reports a terminal gaining or losing keyboard focus. |
-| `pty_kill` |  |
+| `pty_kill` | End a terminal's shell and everything running in it. |
 | `pty_resize` |  |
+| `pty_running` | The commands running in these terminals, beside their shells. |
 | `pty_write` |  |
 
 ## `quick_actions`
@@ -1089,6 +1093,15 @@ There are 466 commands in 101 modules. Summaries come from each command's doc co
 | --- | --- |
 | `workspace_unwatch` |  |
 | `workspace_watch` |  |
+
+## `watcher::folders`
+
+[`src-tauri/src/watcher/folders.rs`](source:src-tauri/src/watcher/folders.rs)
+
+| Command | Summary |
+| --- | --- |
+| `folders_unwatch` |  |
+| `folders_watch` | Tell a file tree, by its `id`, of changes to the folders open in it: the event `folders:changed`. |
 
 ## `web_share`
 

@@ -155,7 +155,7 @@ Defined in [`src/lib/ai/tools/builtin/taskTools.ts`](source:src/lib/ai/tools/bui
 
 ## `describe_canvas`
 
-Read the contents of an Excalidraw canvas: every element's id, type, position (x,y), size, label/text, colors, and - for arrows/lines - the ids of the elements they connect (`from`/`to`). A library item placed on the canvas is an element of type `card` with an `item`: its kind and title, plus `paper_id` for a document, `path` for a note, canvas or board, or `url` for a web page. The card holds no more than that, so read the item itself (read_paper, read_note) when its content matters. `connections` lists the pairs of cards whose items the library connects and no arrow joins: `saved` ones were made by the user, the rest are citations and note links. Use this to inspect, check, or critique a diagram, or to find element ids and coordinates before editing it with edit_canvas. Defaults to the canvas the user is currently viewing; pass `path` (a .excalidraw file relative to the notes folder) to target another one.
+Read the contents of an Excalidraw canvas: every element's id, type, position (x,y), size, label/text, colors, and - for arrows/lines - the ids of the elements they connect (`from`/`to`). A library item placed on the canvas is an element of type `card` with an `item`: its kind and title, plus `paper_id` for a document, `path` for a note, canvas or board, or `url` for a web page. A card of a passage also has the `page` it's on and the `quote`, the document's own words, or the `figure` it shows. Any other card holds no more than that, so read the item itself (read_paper, read_note) when its content matters. `connections` lists the pairs of cards whose items the library connects and no arrow joins: `saved` ones were made by the user, the rest are citations and note links. Use this to inspect, check, or critique a diagram, or to find element ids and coordinates before editing it with edit_canvas. Defaults to the canvas the user is currently viewing; pass `path` (a .excalidraw file relative to the notes folder) to target another one.
 
 Defined in [`src/lib/ai/tools/builtin/describeCanvas.ts`](source:src/lib/ai/tools/builtin/describeCanvas.ts).
 
@@ -166,7 +166,7 @@ Defined in [`src/lib/ai/tools/builtin/describeCanvas.ts`](source:src/lib/ai/tool
 
 ## `edit_canvas`
 
-Modify an Excalidraw canvas by applying a list of `ops`. Each op is one of: {"op":"add","type":"rectangle"\|"ellipse"\|"diamond"\|"text"\|"arrow"\|"line"\|"card", ref?, x, y, width?, height?, text?, strokeColor?, backgroundColor?, start?, end?} - for shapes `text` is a label; for arrows/lines `start`/`end` are the `ref` of another element added in this same call OR the `id` of an existing element (from describe_canvas) to connect. A `card` shows something from the library and opens it: give exactly one of `paper_id` (a document id from search_library), `path` (a note, canvas or board, relative to the notes folder, or "paper:&lt;id&gt;" for a document's own notes) or `url`. Use cards rather than labelled boxes for documents and notes. Leave out width/height for the usual size (a document 240x330, a note 280x260, anything else 240x84) and leave 40 or more between cards. {"op":"update", id, x?, y?, width?, height?, text?, strokeColor?, backgroundColor?} moves/relabels/recolors/resizes an element by id. {"op":"delete", id} removes an element. Call describe_canvas first to get element ids and coordinates so you can place things in the right spot. You MUST pass `path` - the .excalidraw file to edit, relative to the notes folder (see the "Current canvas" context, or use search_notes); the canvas is never inferred for edits. This requires user approval.
+Modify an Excalidraw canvas by applying a list of `ops`. Each op is one of: {"op":"add","type":"rectangle"\|"ellipse"\|"diamond"\|"text"\|"arrow"\|"line"\|"card", ref?, x, y, width?, height?, text?, strokeColor?, backgroundColor?, start?, end?} - for shapes `text` is a label; for arrows/lines `start`/`end` are the `ref` of another element added in this same call OR the `id` of an existing element (from describe_canvas) to connect. A `card` shows something from the library and opens it: give exactly one of `paper_id` (a document id from search_library), `path` (a note, canvas or board, relative to the notes folder, or "paper:&lt;id&gt;" for a document's own notes) or `url`. Use cards rather than labelled boxes for documents and notes. With `paper_id`, add `quote` for a card that shows a passage of the document and opens it there: a claim, a finding or a definition in the document's own words, copied from read_paper in one piece, with nothing changed or left out, and `page` when you know it. The quote is looked up in the PDF, and the call fails when it isn't there. Use one for each claim that matters rather than a text box with your own wording. Leave out width/height for the usual size (a document 240x330, a note 280x260, a passage 260 to 380 wide and 65 to 450 high by its length, anything else 240x84) and leave 40 or more between cards. {"op":"update", id, x?, y?, width?, height?, text?, strokeColor?, backgroundColor?} moves/relabels/recolors/resizes an element by id. {"op":"delete", id} removes an element. Call describe_canvas first to get element ids and coordinates so you can place things in the right spot. You MUST pass `path` - the .excalidraw file to edit, relative to the notes folder (see the "Current canvas" context, or use search_notes); the canvas is never inferred for edits. This requires user approval.
 
 Defined in [`src/lib/ai/tools/builtin/editCanvas.ts`](source:src/lib/ai/tools/builtin/editCanvas.ts).
 
@@ -223,15 +223,15 @@ Defined in [`src/lib/ai/tools/builtin/noteTools.ts`](source:src/lib/ai/tools/bui
 
 ## `find_papers_online`
 
-Discover documents in public academic catalogues (arXiv, OpenAlex, Crossref, Semantic Scholar). Free, no API key. Use this to find documents not yet in the library. Every call searches all four catalogues. Pass several complementary queries in `queries` (synonyms, adjacent subfields, key methods, notable authors/venues) - the tool fans them across the catalogues, fuses + de-duplicates the union, and ranks NEW documents first. How many queries it runs and how many results it returns scale with the effort level, so prefer richer query sets at higher effort. Each result lists which catalogues found it and whether it is already in the library. For patents, use find_patents.
+Discover documents in public academic catalogs (arXiv, OpenAlex, Crossref, Semantic Scholar). Free, no API key. Use this to find documents not yet in the library. Every call searches all four catalogs. Pass several complementary queries in `queries` (synonyms, adjacent subfields, key methods, notable authors/venues) - the tool fans them across the catalogs, fuses + de-duplicates the union, and ranks NEW documents first. How many queries it runs and how many results it returns scale with the effort level, so prefer richer query sets at higher effort. Each result lists which catalogs found it and whether it is already in the library. For patents, use find_patents.
 
 Defined in [`src/lib/ai/tools/builtin/findPapersOnline.ts`](source:src/lib/ai/tools/builtin/findPapersOnline.ts).
 
 | Argument | Type | Description |
 | --- | --- | --- |
-| `queries` | array | Complementary free-text queries. The tool searches each across the catalogues and fuses the results; more queries = wider discovery (capped by the effort level). |
+| `queries` | array | Complementary free-text queries. The tool searches each across the catalogs and fuses the results; more queries = wider discovery (capped by the effort level). |
 | `query` | string | Shorthand for a single query. Prefer `queries` when you have several. |
-| `sources` | array | Optional: restrict to a subset of catalogues, e.g. arXiv alone for preprints. Omit to search all four. |
+| `sources` | array | Optional: restrict to a subset of catalogs, e.g. arXiv alone for preprints. Omit to search all four. |
 | `limit` | integer | Optional per-source result cap. Defaults to the effort budget. |
 | `includeKnown` | boolean | Include documents already in the library (flagged). Default false - new documents only. |
 
@@ -415,7 +415,7 @@ Defined in [`src/lib/ai/tools/builtin/openPaper.ts`](source:src/lib/ai/tools/bui
 
 ## `open_view`
 
-Open one of the app's pages as the main tab: `page` is dashboard, calendar, routines, import, discover (search for new papers online), recommendations or assistant (the chat panel). Or pass `query` instead to open a library search for it. Use this when the user asks to go to, show or open one of these ("show me my calendar", "go to the dashboard", "search my library for diffusion").
+Open one of the app's pages as the main tab: `page` is dashboard, calendar, routines, import, discover (search for new papers online), recommendations, highlights (every highlight in the library) or assistant (the chat panel). Or pass `query` instead to open a library search for it. Use this when the user asks to go to, show or open one of these ("show me my calendar", "go to the dashboard", "search my library for diffusion").
 
 Defined in [`src/lib/ai/tools/builtin/openView.ts`](source:src/lib/ai/tools/builtin/openView.ts).
 
@@ -439,7 +439,7 @@ Defined in [`src/lib/ai/tools/builtin/proposeResearchPlan.ts`](source:src/lib/ai
 
 ## `read_file`
 
-Read a file from a project or the notes folder: LaTeX sources, a .bib, code, a README, or the text of a PDF (an opened or compiled one, not just library documents). Takes the path from the "On screen" section or list_files, absolute or relative to the open project. Returns up to N lines from `start_line` and the file's `rev`; pass `next_start_line` back to continue. Shows the text as the user's editor has it, unsaved typing included.
+Read a file from a project or the notes folder: LaTeX sources, a .bib, code, a README, or the text of a PDF (an opened or compiled one, not just library documents). Takes the path from the "On screen" section or list_files, absolute or relative to the open project. Returns up to N lines from `start_line` and the file's `rev`; pass `next_start_line` back to continue. Shows the text as the user's editor has it, unsaved typing included, unless a `warning` says otherwise.
 
 Defined in [`src/lib/ai/tools/builtin/projectFiles.ts`](source:src/lib/ai/tools/builtin/projectFiles.ts).
 
@@ -511,7 +511,7 @@ Defined in [`src/lib/ai/tools/builtin/renderCanvas.ts`](source:src/lib/ai/tools/
 
 ## `search_library`
 
-Search the user's local document library by keyword (full-text search over titles, authors, abstracts and document text). Returns matching documents, each with an `id`, title, and a snippet of the passage that matched. Documents come back best match first, ranked by the words of the query, so a title, a name or a question all work. When no hit has every word, `matched` says "some words": check the titles before taking one as what the user meant. Use this whenever the user asks about something they may already have in their library. Search by the title's distinctive words or an author's surname; words like "paper" or a year narrow nothing. Pass `tag` to restrict the search to documents the user has filed under that exact tag. When you reference one of these documents in your reply, link it as a markdown link `[Document title](rp://paper/<id>)` using the hit's `id`, so the user can click it to open the document's summary.
+Search the user's local document library by keyword (full-text search over titles, authors, abstracts and document text). Returns matching documents, each with an `id`, title, and a snippet of the passage that matched. Documents come back best match first, ranked by the words of the query, so a title, a name or a question all work. When no hit has every word, `matched` says "some words": check the titles before taking one as what the user meant. Use this whenever the user asks about something they may already have in their library. Search by the title's distinctive words or an author's surname; words like "paper" or a year narrow nothing. Pass `tag` to restrict the search to documents the user has filed under that exact tag. When you reference one of these documents in your reply, link it as a markdown link `[Document title](rp://paper/<id>)` using the hit's `id`, so the user can click it to open the document.
 
 Defined in [`src/lib/ai/tools/builtin/searchLibrary.ts`](source:src/lib/ai/tools/builtin/searchLibrary.ts).
 
@@ -567,7 +567,7 @@ Defined in [`src/lib/ai/tools/builtin/calendarTools.ts`](source:src/lib/ai/tools
 
 ## `update_task`
 
-Change a task on one of the user's boards: mark it done, move it to another column, reschedule it, rename it, or edit its notes or tags. `task_id` comes from list_tasks. Only pass what should change. `due` is a date (2026-03-14) or date and time (2026-03-14T09:30); an empty string clears it. `tags` replaces the task's tags and must name tags the board already has.
+Change a task on one of the user's boards: mark it done, move it to another column, reschedule it, rename it, or edit its notes or tags. On a board with a Done column, marking a task done moves it there, and moving it there marks it done. `task_id` comes from list_tasks. Only pass what should change. `due` is a date (2026-03-14) or date and time (2026-03-14T09:30); an empty string clears it. `tags` replaces the task's tags and must name tags the board already has.
 
 Defined in [`src/lib/ai/tools/builtin/taskTools.ts`](source:src/lib/ai/tools/builtin/taskTools.ts).
 
