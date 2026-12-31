@@ -168,7 +168,7 @@ The side pane doesn't appear in the compact layout on phones and narrow windows.
 
 ## Undo a change
 
-Deleting something you made, such as a note, a folder, a board, a list or a document, asks first. The question also names any commands running in its terminals and any documents compiling in it. The message that follows has **Undo**.
+Deleting something you made, such as a note, a folder, a board, a card, an event, a chat, a list or a document, asks first. The question also names any commands running in its terminals and any documents compiling in it. The message that follows has **Undo**.
 
 Cmd/Ctrl+Z takes back the last thing you did in this window, such as deleting, moving, renaming, tagging or changing a color, and pressing it again takes back the one before. It works for about ten minutes after each change. There's no redo for these changes.
 

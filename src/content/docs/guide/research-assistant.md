@@ -160,7 +160,7 @@ Click the title over the conversation, or right-click a chat in the list, to:
 - **Pin** it above the rest, or **Rename** it.
 - **Copy as Markdown.** This copies the whole conversation, titled, with each turn under **You** or **Assistant**. Only the versions on show are included, not the ones you regenerated or edited. Reasoning and tool calls are left out, and attachments are listed by name.
 - **Create note.** This saves the same Markdown as a note at the top of your notes, named after the chat, and opens it. Creating another later makes a second note rather than overwriting the first.
-- **Delete** it. The chat goes at once and **Undo** brings it back. Once it can't be undone, it goes to your system trash. Chats are kept until you delete them.
+- **Delete** it. Minerva asks first, and **Undo** brings the chat back. Once it can't be undone, it goes to your system trash. Chats are kept until you delete them.
 
 ### Copy from a reply
 

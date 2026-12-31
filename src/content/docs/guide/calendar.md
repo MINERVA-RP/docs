@@ -37,7 +37,7 @@ With the calendar focused, these keys work:
 | Option/Alt with an arrow key | Move the selected event or task |
 | Option/Alt+Shift with an arrow key | Change when the selected event ends |
 | Space | Mark the selected task as done |
-| Delete | Delete the selected event |
+| Delete | Delete the selected event, after asking |
 
 ## Add an event
 
@@ -59,9 +59,9 @@ When you change, move or link one occurrence of a repeating event, Minerva asks 
 
 ## Delete an event
 
-Right-click an event and choose **Delete**, press the Delete key, or use **Delete** in the editor. The event goes at once, and the message that follows has **Undo**. Undo also takes back adding, moving, duplicating or importing events.
+Right-click an event and choose **Delete…**, press the Delete key, or use **Delete** in the editor. Minerva asks first, and the message that follows has **Undo**. Undo also takes back adding, moving, duplicating or importing events.
 
-For a repeating event, the editor and the Delete key ask whether to delete **This event** or **All events**. The right-click menu has **Delete this occurrence** and **Delete series**, which act without asking.
+For a repeating event, the editor and the Delete key ask whether to delete **This event** or **All events**. The right-click menu has **Delete this occurrence…** and **Delete series…**, which ask about just that.
 
 ## Repeat an event
 
