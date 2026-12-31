@@ -120,7 +120,7 @@ A LaTeX project, made with **File → New Project**, opens as one **LaTeX** widg
 - Drag a note, canvas, board, graph, document or list from the sidebar into a space to open it there as a widget. Notes and canvases can also be dragged in from the tab bar.
 - Use a pane's **⋯** menu for **Add widget here**, **Add widget to the right**, **Add widget below**, **Full screen** and **Delete widget…**. In a split, the last one is **Close pane…**. The **Exit full screen** button or Esc ends full screen. In a terminal, use the button, because the terminal gets the Esc key.
 - A widget follows the note, board or project it shows when you rename or move it.
-- Right-click a widget's tab for **Rename**, **Settings**, **Open in new window** and **Delete**. Double-clicking the tab also renames it. Deleting a widget asks first and can't be undone, but what it shows is left alone.
+- Right-click a widget's tab for **Rename**, **Settings**, **Open in new window** and **Delete widget…**, or **Close pane…** in a split. Double-clicking the tab also renames it. Deleting a widget asks first and can't be undone, but what it shows is left alone.
 - When the note or canvas a widget shows has been deleted, the pane says so and offers **Choose another**.
 
 ### Work with files
