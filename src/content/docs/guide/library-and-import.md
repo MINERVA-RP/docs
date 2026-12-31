@@ -114,7 +114,7 @@ One search covers:
 - **Calendar events**, by title, place and description.
 - **Chats** with the assistant, by title.
 
-Spaces, hyphens and underscores count as the same, and accents don't matter, so `research gempo` finds a project named `research-gempo` and `munoz` finds Muñoz. Something named exactly what you typed comes first. Among documents, metadata matches come before body-text matches, which show the matching passage.
+Spaces, hyphens and underscores count as the same, and accents don't matter, so `research gempo` finds a project named `research-gempo` and `munoz` finds Muñoz. A link to a paper finds that paper, as its arXiv ID or DOI does, and **Import** adds it when it isn't in your library. Something named exactly what you typed comes first. Among documents, metadata matches come before body-text matches, which show the matching passage.
 
 The **All**, **Documents**, **Notes**, **Highlights**, **Tasks**, **Events** and **Chats** pills narrow the results and show how many of each there are. **Notes** includes the other sidebar items. With **Highlights** picked, **Open in Highlights** continues on the [Highlights](highlights.md) page, where you can browse the highlights of every document.
 
@@ -124,10 +124,10 @@ Add these to a search to narrow it further:
 | --- | --- |
 | `author:smith` or `author:"jane smith"` | Author names containing the text |
 | `tag:draft` | Tags containing the text |
-| `year:2023` | That exact publication year |
+| `year:2023`, `year:2010-2020`, `year:>2020` or `year:<=2015` | That publication year or range of years. `2010-2020` has both of its ends in it |
 | `type:documents`, `type:notes`, `type:highlights`, `type:tasks`, `type:events`, `type:chats`, `type:all` | That kind of result |
 
-Operators combine with each other and with plain text. `author:`, `tag:` and `year:` are about documents, so with one of them the results hold only documents and the highlights in them.
+Operators combine with each other and with plain text. One with a value it doesn't know, such as `type:books`, finds nothing. `author:`, `tag:` and `year:` are about documents, so with one of them the results hold only documents and the highlights in them.
 
 ### Open, preview and select
 
@@ -151,7 +151,7 @@ Other results open on a single click. A task opens on its board, an event in the
 Press **Filter** to narrow the list by **Tags**, **Authors**, **Years**, **Reading status** or **Notes** (**Has notes**). Typing in the filter menu finds matching values across every field. Clicking an author or a tag in the results adds it as a filter and keeps the search. Each filter becomes a pill, and clicking its operator changes how it applies:
 
 - For tags and authors, the operators are **has all of**, **is any of** and **is not**
-- For years, the operators are **is any of**, **is not**, **before**, **after** and **between**
+- For years, the operators are **is any of**, **is not**, **before**, **after** and **between**. Either end of **between** can be left open
 - For reading status, the operators are **is any of** and **is not**
 
 All pills apply together, and **Clear filters** removes them. While a filter is set, the results hold only documents and the highlights in them.
@@ -188,7 +188,7 @@ OCR uses Apple's Vision framework and is only available in the macOS app.
 
 ## Manage documents
 
-Right-click a document anywhere, or use the menu on its card, to open it, open it in a split, preview it, add it to a list, tag it, mark it, share it, copy its citation or link, or delete it. Its details panel holds the rest, under **Info**. Edit the title, abstract, authors, dates and other metadata, and **Export citation** as BibTeX or RIS. **Add file** and **Add URL** attach more files, and **Set as main** picks the one the reader shows. The **Files** section starts with **Save a copy…**, **Export…** to Word, PDF and other formats (see [Export to Word and PDF](export.md)) and **Reveal** (not on phones), **Run OCR**, and **Reprocess** to rerun extraction.
+Right-click a document anywhere, or use the menu on its card, to open it, open it in a split, preview it, add it to a list, tag it, mark it, share it, copy its citation or link, or delete it. Its details panel holds the rest, under **Info**. Edit the title, abstract, authors, dates and other metadata, and **Export citation** as BibTeX or RIS. **Add file** and **Add URL** attach more files, and so does dropping files on the **Attachments** section. **Set as main** picks the one the reader shows. A document that has no file yet has **Add file** on its page, and a file dropped there is attached to it. Deleting or replacing a file asks first and can be undone. The **Files** section starts with **Save a copy…**, **Export…** to Word, PDF and other formats (see [Export to Word and PDF](export.md)) and **Reveal** (not on phones), **Run OCR**, and **Reprocess** to rerun extraction.
 
 **Delete…** asks first and says how many other documents cite this one or link to it. Its notes and highlights go with it, and you can [undo the deletion](workspace.md#undo-a-change). Once it can't be undone any more, its files go to the system trash. Changes to tags, authors and other details can be undone too.
 
