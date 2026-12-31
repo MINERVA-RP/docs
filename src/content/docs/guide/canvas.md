@@ -25,7 +25,7 @@ The toolbar sits at the top of the canvas. Hover a tool to see its keyboard shor
 - **Find on canvas** (Cmd/Ctrl+F) searches the text you've written and the cards, by title, author, year and what a note or passage says. Enter goes to the next match.
 - **Shape library** holds your reusable shapes, shared across every canvas in the universe
 
-Selecting something shows its colors, stroke and fill. On a narrow layout, those controls move behind a **Style selection** button in the toolbar. Right-click a selection to copy it as an image, group, arrange, lock or link it, or put it in a frame.
+Selecting something shows its colors, stroke and fill. On a narrow layout, those controls are behind the **Style** button in the toolbar. It also sets the style of what you draw next. Right-click a selection to copy it as an image, group, arrange, lock or link it, or put it in a frame.
 
 As you move a shape, it lines up with the ones around it. Right-click empty canvas to turn that off with **Snap to objects**, to show a grid, or to choose **View only**, where nothing on the canvas can change. Pinch or Cmd/Ctrl-scroll to zoom. A minimap at the bottom right shows where you are, and you can drag in it to move around. It's hidden when the canvas is in a small pane.
 
