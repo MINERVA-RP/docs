@@ -1,6 +1,6 @@
 ---
 title: "Rust backend"
-description: "The Cargo workspace, the command layer and platform gating, background work, the watcher, graph layout, PDF and OCR, HTTP, and error handling."
+description: "The Cargo workspace, the command layer and platform gating, background work, programs the app starts, the watcher, graph layout, PDF and OCR, HTTP, and error handling."
 ---
 
 The backend is one Rust process that owns everything the renderer can't do from a webview (filesystem access, SQLite, networking without CORS, native APIs, and long-running work). The renderer calls it through Tauri commands and hears back through events.
@@ -37,6 +37,8 @@ Platform differences use one of these mechanisms, documented in [`commands/mod.r
 | Stub helpers | `embedded_webview` on mobile | No commands, but cross-cutting callers like zoom still compile. |
 | Capability flag | `app_capabilities` in [`shell_ops.rs`](source:src-tauri/src/commands/shell_ops.rs) | Tells the renderer what this build can do. These flags have to match what's actually registered. |
 
+Some input also has to be taken before the page sees it. WebKit reports a mouse's back and forward buttons as the middle button on macOS and as none on Linux, so [`macos_mouse.rs`](source:src-tauri/src/macos_mouse.rs) and [`linux_gestures.rs`](source:src-tauri/src/linux_gestures.rs) catch them and run the Go menu's **Back** and **Forward**.
+
 Android differs from iOS in places. Read aloud, for example, needs `tts_system` on Android, whose WebView has no speech synthesis, while iOS speaks through the webview.
 
 ## Long-running work
@@ -44,6 +46,16 @@ Android differs from iOS in places. Read aloud, for example, needs `tts_system` 
 `core::tasks` is a registry for user-facing operations such as reprocess batches, Discover and reconcile. A command opens one with `TaskBuilder`, and gets a `TaskHandle` that isn't `Clone`. If the command returns early, `Drop` finishes the task, so nothing can stay stuck as running. Workers hold a `TaskCtx` for progress and for polling `cancelled()`. Cancellation is cooperative, checked between work items. State changes emit the full snapshot as `task:update` to all windows, with progress ticks throttled, and a window that missed events rehydrates with `task_list`.
 
 CPU-bound work such as PDF parsing, the layout solver and note search goes through `spawn_blocking`. SQLite goes through `tokio_rusqlite`. `db::open` hands out clones of one cached connection per universe, backed by a dedicated thread, so writes serialize there.
+
+## Programs the app starts
+
+git, the TeX tools and the shells in terminals are separate programs, and most of them start others. Killing latexmk alone leaves the pdflatex it was waiting for running, so [`process_tree.rs`](source:src-tauri/src/process_tree.rs) ends a program with everything it started. On Unix the program leads a process group of its own and the whole group is killed. On Windows `taskkill /T` follows the parents. It also keeps only the end of what a program prints, since one in an endless loop prints without limit.
+
+- **LaTeX builds** run in [`latex.rs`](source:src-tauri/src/commands/latex.rs). latexmk runs the engine as often as the document needs, or a recipe's steps run in its place. A build ends when it's done, when `latex_stop` is called with its id, at a time limit of five minutes for all its steps together, or when another build of the same document starts. The PDF of the last good build is kept aside meanwhile and put back when this one fails or is stopped. The result carries the engine's own log beside what was printed, because that log covers the last pass only, and references that the first pass couldn't know are settled in it. In the window a build belongs to its document rather than to the editor that started it ([`latexBuilds.ts`](source:src/lib/latexBuilds.ts)), so an editor that is closed and opened again finds it.
+- **Terminals.** Every command an interactive shell starts is a job in a process group of its own, so [`terminal_jobs.rs`](source:src-tauri/src/terminal_jobs.rs) finds a terminal's programs by the terminal device they're on. `pty_running` lists them, so that a person is asked before they end. Ending a terminal hangs up on all of them and kills what is left after three seconds. When a window closes, the event `window:closed` lets the main window take over the terminals that still run something.
+- **git** goes through [`git_cli.rs`](source:src-tauri/src/git_cli.rs). `git_exec`, which the source control views use, accepts a list of subcommands and refuses options that would run something else. A rebase can only be continued or aborted, and `GIT_EDITOR` is set to a command that keeps the text as it is, since nobody could close an editor. `git status` is asked for with `-z`, because git otherwise quotes and escapes a name with a space or an accent in it.
+
+Quitting stops the builds and the terminals before the process exits.
 
 ## Pipeline permits
 
@@ -65,6 +77,8 @@ There are no separate pools for I/O and CPU. Tighter limits come from specific r
 
 The result is one `workspace:changed` event carrying the folder names, or an empty list meaning "reload everything". The renderer waits a further 1.5 s (`ENTRIES_RELOAD_DEBOUNCE_MS` in `src/App.tsx`) to ride out write bursts, patches the named papers, and runs `reconcile_index`. The watcher also signals the README index separately, because a different set of paths matters to it.
 
+A file tree in the Files widget can show a folder outside the universe, so it has a watch of its own. `folders_watch` in [`watcher/folders.rs`](source:src-tauri/src/watcher/folders.rs) takes the folders that are open in a tree. After each burst of events it lists them again and compares, and sends `folders:changed` when an item came, went or got another name. It doesn't go by the events themselves, because saving a file often writes another one and gives it the name, and macOS and Windows don't pair the two names of a rename. An item is the same one when the file system's id for it is, which is how an open file follows a rename made in another app.
+
 :::note[Desktop only]
 The watcher isn't compiled on mobile. There, the index catches up each time a universe opens, and the README index refreshes during autocommit passes. The git sync is the one thing that rewrites a phone's universe behind the app's back, so `subscribeWorkspaceChanges` in [`rp-shim.ts`](source:src/lib/rp-shim.ts) stands in for the watcher. On a host without `nativeWatcher`, a `pulled` or `hardResetToRemote` autocommit event reaches the renderer as a change that reloads everything. Pulling down on the phone's Library runs `reconcile_index` too.
 :::
@@ -72,6 +86,8 @@ The watcher isn't compiled on mobile. There, the index catches up each time a un
 ## Graph data and layout
 
 The research graph has two halves in different crates. `core::graph` assembles nodes and edges from the `connections` table and a scan of note links, memoized on `input_fingerprint`, a cheap hash of paper briefs plus the size and mtime of the database and every note. The `graph_fingerprint` command lets the renderer ask "did anything change?" without paying to serialize the graph.
+
+The lists of what links to a note, a canvas or a document don't use the graph. `notes_links` returns the links written in every note and canvas, leaving out code and comments, and [`backlinks.ts`](source:src/lib/backlinks.ts) resolves them with the code that a click on a link goes through, so the lists and the links agree. Tasks and events that something was added to are listed with them.
 
 `src-tauri/src/layout/` is a native force-directed solver, called through `layout_graph` on the blocking pool. It applies link, charge, collide and center forces, with a Barnes-Hut quadtree for charge. The call returns final positions in one shot, so the renderer paints a settled graph rather than animating a simulation on the main thread.
 
@@ -102,7 +118,7 @@ Rate limits are per host, enforced with `governor`:
 - `arxiv_limiter()` allows one request every 5 seconds, stricter than arXiv's published 1 in 3. Metadata fetches and the feeds wait on it.
 - `openreview_limiter()` allows one per second.
 
-The limiters don't cover everything. `arxiv_search`, the arXiv HTML and source fetches, and PDF downloads don't wait on them. The Import dialog also paces its own batch (`ARXIV_INTERVAL_MS`, `OPENREVIEW_INTERVAL_MS`), and Discover bounds its catalogue requests with a semaphore.
+The limiters don't cover everything. `arxiv_search`, the arXiv HTML and source fetches, and PDF downloads don't wait on them. The Import dialog also paces its own batch (`ARXIV_INTERVAL_MS`, `OPENREVIEW_INTERVAL_MS`), and Discover bounds its catalog requests with a semaphore.
 
 OpenAlex meters a daily budget, not a request rate. The app makes no local attempt to limit it. A 429 becomes an error whose message says whether the budget ran out, rather than reading as "no match".
 
@@ -133,6 +149,7 @@ A Tauri-free `core` keeps incremental builds short and forces the lower half to 
 - [`lib.rs`](source:src-tauri/src/lib.rs) for the builder, plugins, `generate_handler!`, window events and shutdown order.
 - [`commands/mod.rs`](source:src-tauri/src/commands/mod.rs) for modules and gates.
 - [`core/src/tasks.rs`](source:src-tauri/core/src/tasks.rs) for the task registry.
+- [`process_tree.rs`](source:src-tauri/src/process_tree.rs) and [`terminal_jobs.rs`](source:src-tauri/src/terminal_jobs.rs) for ending programs.
 - [`core/src/pipeline/mod.rs`](source:src-tauri/core/src/pipeline/mod.rs) for the batch runner.
 - [`core/src/fetch/mod.rs`](source:src-tauri/core/src/fetch/mod.rs) for clients and limiters.
 - [`core/src/error.rs`](source:src-tauri/core/src/error.rs) for the error type and its rules.

@@ -1,11 +1,11 @@
 ---
-title: "Research assistant"
+title: "AI assistant"
 description: "Chat with a model that can search your library, read your documents, write notes, and run research plans you approve."
 ---
 
-The research assistant is a chat that works inside your library using real tools. It searches your documents and notes, reads what you have open, finds papers online, and writes notes or edits canvases when you approve. It only runs when you ask it to, on the model you choose, unless you set up a [routine](routines.md) to run on its own. See [Models and privacy](models-and-privacy.md) to pick a model.
+The AI assistant is a chat that works inside your library using real tools. It searches your documents and notes, reads what you have open, finds papers online, and writes notes or edits canvases when you approve. What it says links to the documents and notes it means, so you can check it. It only runs when you ask it to, on the model you choose, unless you set up a [routine](routines.md) to run on its own. See [Models and privacy](models-and-privacy.md) to pick a model.
 
-<Screen id="ai" alt="The research assistant beside an open document, answering a question about the library with a comparison table" />
+<Screen id="ai" alt="The AI assistant beside an open document, answering a question about the library with a comparison table" />
 
 ## Open it
 
@@ -16,35 +16,45 @@ Click **AI assistant** in the sidebar (the brain icon) or press <kbd>Cmd/Ctrl</k
 You can also start from where you are:
 
 - **Dashboard.** Type in the **Search everything, or ask the assistant…** box and choose **Ask the assistant**.
-- **A document.** Use **Ask AI about this document…** in its sidebar. Your selected text goes along if you have any.
+- **A document.** Use **Ask AI about this document…** in its details panel. Your selected text goes along if you have any.
 - **A note.** Type `/ai` and choose **Ask AI about this note**. The note down to your cursor is attached, and you press Enter when ready.
-- **Selected text.** Right-click a selection in a document, a note, the code editor or a Markdown preview and choose **Add the selection to the chat** under **AI Assistant**. It goes into your next message as a quote. Selecting text doesn't send it on its own.
+- **Selected text.** Right-click a selection in a document, a note, the code editor or a Markdown preview and choose **Add the selection to the chat** under **AI assistant**. It goes into your next message as a quote.
 - **[Quick entry](quick-entry.md).** Type a question and choose **Ask**.
-- **A [split or space](workspace.md#split-the-screen).** Add the **Assistant** widget for a conversation of its own in a pane. Closing the widget deletes it.
+- **A [split or space](workspace.md#split-the-screen).** Add the **Assistant** widget for a conversation of its own in a pane. Closing the widget deletes the conversation.
 
 ## Compose a message
 
-The toolbar above the input holds **New chat**, [**Routines**](routines.md) (on the desktop), **API call trace**, a button showing the model, personality and effort in use, then the **Plan** button. Click that button to change any of the three. A chat keeps its own choice from its first message, and new chats start with your latest choice. The gear opens the AI settings.
+The toolbar above the message box holds [**Routines**](routines.md) (on the desktop), a button showing the model, personality and effort in use, and **Plan**. Click the button in the middle to change any of the three. A chat keeps its own choice from its first message, and new chats start with your latest choice. The gear opens the AI settings.
 
-If the model can't be reached, a banner above the input says so, with **Check again** and a way to switch to or connect another service.
+If the model can't be reached, a banner above the message box says so, with **Check again** and a way to switch to or connect another service.
 
 Type `/` for a menu of common requests, your skills, **Plan**, **Schedule** and **Routines**.
 
-When a reply takes a while or the assistant is waiting for your approval or your answer, and that chat isn't on screen, Minerva sends a notification.
+### Send, stop and edit
 
-Attach material in any of these ways:
+You can write the next message while a reply is still coming. It waits until the reply is done and then goes by itself. **Send now**, or <kbd>Cmd/Ctrl</kbd>+<kbd>Enter</kbd>, stops the reply and sends the message straight away. **Stop**, or <kbd>Esc</kbd> in the chat, stops the reply and sends nothing.
 
-- Type `@` at the start of a word, or click the magnifier (**Search library and notes to attach**), and pick from your documents, notes, canvases and projects. Escape before typing anything leaves a plain `@`.
+**Edit** beside a message you sent changes it and asks again. **Regenerate** under a reply asks for another answer. Both keep the version before, and the arrows under the message switch between them.
+
+When a longer reply is done, or the assistant is waiting for your approval or your answer, and that chat isn't on screen, Minerva sends a notification.
+
+### Attach things
+
+- Click the plus button in the message box, or type `@` at the start of a word, and pick from your documents, notes, canvases and projects. **Choose file…** in the same list attaches a file from your computer. Escape before typing anything leaves a plain `@`.
   - A LaTeX project or repository attaches as its path, its list of files and its main file (`main.tex`, or the README). The assistant reads the rest itself when it needs it.
   - Files inside your projects show up in the results too, below the rest. One attaches as its text, PDFs included, under its path in your notes folder.
-- Drag items in from the library or the sidebar. A document attaches as its extracted text. Notes and canvases attach as text.
-- Paste images or long text, or snip a region of a PDF.
+- Drag items in from the Library or the sidebar. A document attaches as its extracted text. Notes and canvases attach as text.
+- Drop in or paste images and text files, paste long text, or snip a region of a PDF.
 
 :::caution[A raw PDF is sent by name only]
-A raw PDF file attached directly reaches the model only as its file name. To send its contents, import it and attach the library document.
+A raw PDF file attached directly reaches the model only as its file name. To send its contents, import it and attach the document from your Library.
 :::
 
-The assistant also knows what you're looking at. It knows the tab you're on, or every pane of a split and which one you're in, and what the side pane holds. It gets the open document's title, authors, page and selected passage, and the path of the note or canvas in view, with the line and section your cursor is in once you've clicked into a note. For a LaTeX project or an imported repository, it gets the project's folder, the file open in it and, for LaTeX, where the PDF builds, all as full paths. Ask it to add to "my note" and it edits the note on screen. Say "put it here" and it goes at your cursor. Ask it to fix "the tex" and it edits the file open in the project. Ask it to open something beside what you're looking at, and it splits the tab.
+### What it knows is on screen
+
+The assistant is told what you're looking at, and the message box shows what that is, with a chip for each thing. The **×** on a chip leaves it out, and the **+** puts it back. Something you leave out stays out of every chat until you put it back or quit Minerva, and the assistant won't fall back on it when a request names nothing. It can still read it when you name it.
+
+It knows the tab you're on, or every pane of a split and which one you're in, and what the side pane holds. It gets the open document's title, authors and page, the passage you've selected in it (the chip then says **Selection**), and the path of the note or canvas in view, with the line and section your cursor is in once you've clicked into a note. For a LaTeX project or an imported repository, it gets the project's folder, the file open in it and, for LaTeX, where the PDF builds, all as full paths. Ask it to add to "my note" and it edits the note on screen. Say "put it here" and it goes at your cursor. Ask it to fix "the tex" and it edits the file open in the project. Ask it to open something beside what you're looking at, and it splits the tab.
 
 A document's own notes, the ones in its **Artefacts** tab, are within reach too. Ask for notes on the document you have open and the assistant asks whether they go in its notes or in a separate note, unless you've already said. Notes it puts on the document open in its **Artefacts** tab beside it, rather than in a split.
 
@@ -54,15 +64,16 @@ A new note goes in the folder you name, anywhere among your notes. If you don't 
 
 The [AI tools reference](../reference/ai-tools.md) lists every tool. In short, it can:
 
-- **Use your library.** It can search the library, read a document's full text, and open documents and notes. It finds anything in the sidebar by name, such as a LaTeX project, a repository, a folder, a board or a space, and opens it as a click would. On macOS it can also run OCR on a scanned document, which saves the recognised text for search without asking first.
+- **Use your library.** It can search the library, read a document's full text, and open documents and notes. It finds anything in the sidebar by name, such as a LaTeX project, a repository, a folder, a board or a space, and opens it as a click would. On macOS it can also run OCR on a scanned document, which saves the recognized text for search without asking first.
 - **Find more reading.** It can search arXiv, OpenAlex, Crossref and Semantic Scholar, search patents once you've added an [EPO key](library-and-import.md#search-patents), recommend from your citation graph, look things up on the web, and import a document.
-- **Write.** It can save new notes in any of your folders, read and edit any of your notes (found by name, folder or text) and the notes on any document in your library, and edit a canvas. An edit changes only the part you asked about, which can be a line under a heading, a passage it rewrites or a section it removes. It reads a long note section by section rather than all at once.
+- **Write.** It can save new notes in any of your folders, read and edit any of your notes (found by name, folder or text) and the notes on any document in your library. An edit changes only the part you asked about, which can be a line under a heading, a passage it rewrites or a section it removes. It reads a long note section by section rather than all at once.
+- **Work on a canvas.** It can read a canvas, draw on it, and add cards for documents, notes and other items. A card can show a quote from a document. Minerva looks the quote up in the PDF first and refuses words the document doesn't have.
 - **Work in your projects.** It can list the files of a LaTeX project or an imported repository, read any of them, including the text of a PDF there, and edit or create them. This reaches projects inside your universe's notes folder. A project made with **Reference a folder…** lives elsewhere, and the assistant can't reach its files.
-- **Manage boards.** It can list boards, create a board, add tasks with links to documents and notes and a due date, and list, change or delete tasks.
+- **Manage boards.** It can list boards, create a board, add tasks with links to documents and notes and a due date, and list, change or delete tasks. A task it marks done moves to the board's Done column, if there is one.
 - **Manage your calendar.** It can list, add, change and delete events.
 - **Set up routines.** It can see what runs on its own, and set up a [routine](routines.md).
 
-Each tool call appears as a chip in the reply. Turn off anything you don't want used under **Settings → AI assistant → Tools & connections**.
+Each tool call appears as a chip in the reply. One that didn't work says why in a few words. Turn off anything you don't want used under **Settings → AI assistant → Tools & connections**.
 
 ### Approve changes
 
@@ -84,11 +95,19 @@ The reply carries on from your answer. A [routine](routines.md), a research plan
 
 ### Set the effort
 
-**Effort** sets how hard the assistant works per message. The levels are **Low**, **Medium** (the default), **High** and **Mad Hatter**. Every level can use the tools and searches all four catalogues. Higher levels allow more tool calls, run more queries and read more results, and at **High** and **Mad Hatter** make extra model calls to rank what they find, so they take longer and use more of your provider's quota.
+**Effort** sets how hard the assistant works per message. The levels are **Low**, **Medium** (the default), **High** and **Mad Hatter**. Every level can use the tools and searches all four catalogs. Higher levels allow more tool calls, run more queries and read more results, and at **High** and **Mad Hatter** make extra model calls to rank what they find, so they take longer and use more of your provider's quota.
+
+### Follow its links
+
+A reply links to the documents, notes, canvases, boards, tasks and events it mentions, and a click opens them. A link after a quotation opens the document at the quoted words. A link to a note that doesn't exist offers to create it.
+
+### When a reply fails
+
+A reply that fails says why in a sentence, such as `Anthropic didn't accept the API key.` or `OpenRouter is getting too many requests at the moment. Try again in 20 seconds.` Where something can be done about it, a button goes with it, such as **Change the key**, **Choose a model**, **New chat** when the conversation is longer than the model can read, or **Try again**. What the provider itself answered is in the [API call trace](#see-what-was-sent).
 
 ## Research plans
 
-For work with many steps, click **Plan** before sending. The assistant proposes an ordered plan instead of answering, and shows it above the input. Choose **Approve & run**, **Open in editor** to read the steps in full, or **Reject**.
+For work with many steps, click **Plan** before sending. The assistant proposes an ordered plan instead of answering, and shows it above the message box. Choose **Approve & run**, **Open in editor** to read the steps in full, or **Reject**.
 
 Each step does one of four things. It runs a named tool, investigates a question using tools that can't write, writes up findings from earlier steps, or saves a note in the plan's own folder. Steps are checked as they finish. **Stop** pauses a running plan, and a failed or doubtful step pauses it too, so you can **Resume**, **Skip step** or **Abort**. A plan interrupted by quitting comes back paused.
 
@@ -108,12 +127,12 @@ Set these up under **Settings → AI assistant → Instructions**.
 
 ## Quiz yourself
 
-Right-click a document's tab and choose **Quiz me on this paper**, or click **Quiz me** on a highlight in the Dashboard's **From your highlights**. A chat starts on its own and tells the model to quiz you one question at a time, getting harder as you go and grading your answers against the document. If you have highlights in that document, it's told to draw on them.
+Right-click a document and choose **Quiz me on this document**, or click **Quiz me** on a highlight in the Dashboard's **From your highlights**. A chat starts on its own and tells the model to quiz you one question at a time, getting harder as you go and grading your answers against the document. If you have highlights in that document, it's told to draw on them.
 
 ## Talk instead of type
 
 - **Ultraresearch.** Talk to the assistant hands-free, with no panel open. See [Ultraresearch](ultraresearch.md).
-- **Dictate.** The microphone in the input transcribes as you speak. On desktop, download a model first under **Settings → Voice & audio → Speech recognition**.
+- **Dictate.** The microphone in the message box transcribes as you speak. On desktop, download a model first under **Settings → Voice & audio → Speech recognition**.
 - **Conversation.** **Start hands-free conversation, best with headphones** runs a voice loop. It sends after you pause and reads the reply aloud. Press **End** to stop. On phones, wait for **Listening** before speaking, because the voice model may still be loading.
 - **Read aloud.** Every reply has a **Read aloud** button, and right-clicking a reply gives **Read aloud** or **Stop reading** too. Choose the voice under **Settings → Voice & audio → Voice**, where each voice has a play button to hear it first.
 
@@ -134,20 +153,22 @@ iOS and Android use the phone's own speech recognition, with no model to downloa
 
 ## Find and manage chats
 
-The chat list shows pinned chats first, then the rest by when you last used them. The groups are **Today**, **Yesterday**, **Previous 7 days**, then one group per month. Chats are kept until you delete them. **Search chats…** at the top matches titles and message text. Titles are written by the model after the first reply.
+Your chats are listed beside the conversation, or over it when there's little room. **Show chats** and **Hide chats** in the header open and close the list, and **New chat** is beside them. Pinned chats come first, then the rest by when you last used them, in groups for **Today**, **Yesterday**, **Previous 7 days** and each month before that. **Search chats…** matches titles and message text. The model writes a chat's title after the first reply.
 
-Right-click a chat to:
+Click the title over the conversation, or right-click a chat in the list, to:
 
 - **Pin** it above the rest, or **Rename** it.
-- **Copy as Markdown.** This copies the whole conversation, titled, with each turn under **You** or **Assistant**. Only the replies you kept are included, not ones you regenerated. Reasoning and tool calls are left out, and attachments are listed by name.
-- **Create note.** This saves the same Markdown as a new note at the top of your notes, named after the chat. The note opens once it's written. Creating another later makes a second note rather than overwriting the first.
-- **Delete** it. Delete has no confirmation and moves the chat to your system trash.
+- **Copy as Markdown.** This copies the whole conversation, titled, with each turn under **You** or **Assistant**. Only the versions on show are included, not the ones you regenerated or edited. Reasoning and tool calls are left out, and attachments are listed by name.
+- **Create note.** This saves the same Markdown as a note at the top of your notes, named after the chat, and opens it. Creating another later makes a second note rather than overwriting the first.
+- **Delete** it. The chat goes at once and **Undo** brings it back. Once it can't be undone, it goes to your system trash. Chats are kept until you delete them.
 
 ### Copy from a reply
 
 A code block has **Copy** and **Copy as Markdown** in its header. Right-clicking a message gives **Copy message** and **Copy as Markdown**. Right-click a code block, a table or a formula and the menu also offers that part on its own. **Copy table** pastes into a spreadsheet as cells, and **Copy table as Markdown** keeps its formatting.
 
-**API call trace** shows what was sent to the model and what came back, with timings and token counts.
+### See what was sent
+
+**API call trace**, in the menu under the chat's title, shows every request the chat made and what came back, with timings and token counts. That includes the ones for its title and for your memory note. **Back to chat** returns to the conversation. On a phone, the trace has a button above the message box.
 
 ## Use alphaXiv
 

@@ -3,16 +3,16 @@ title: "Search and recommendations"
 description: "How each search surface works, covering library full-text search with FTS5, note search, Discover's fast and deep modes with Reciprocal Rank Fusion, patent search through EPO, alphaXiv's search and feeds, and recommendations."
 ---
 
-Local search is lexical, with SQLite FTS5 for the library and an on-demand scan for notes. Finding papers outside the library goes to public catalogues, either merged simply or fused with Reciprocal Rank Fusion, and patents come from EPO Open Patent Services. Recommendations come from citation data the library already holds.
+Local search is lexical, with SQLite FTS5 for the library and an on-demand scan for notes. Finding papers outside the library goes to public catalogs, either merged simply or fused with Reciprocal Rank Fusion, and patents come from EPO Open Patent Services. Recommendations come from citation data the library already holds.
 
 | Surface | Searches | Backend | Ranking |
 | --- | --- | --- | --- |
-| Library search page | The library, notes, the universe tree's items and conversations | `papers_search_fts` over FTS5, plus an in-memory metadata match, `notes_search` and a name match over the tree and conversation titles | Metadata hits first, then weighted BM25 |
+| The Library | Documents, notes, highlights, tasks, events, conversations and the other items of the universe | `papers_search_fts` over FTS5 and `notes_search`, plus matches in memory on names, metadata and highlights | Named documents first, then weighted BM25, with the kinds interleaved |
 | The assistant's `search_library` | The library | `papers_search_ranked` over the same FTS5 table | Two weighted BM25 rankings, fused |
 | Note search | `notes/` | `notes_search`, reading files on demand | Term occurrences plus bonuses |
-| Quick surfaces | Loaded library and tree | In the renderer | Fuzzy score |
-| Discover, fast | Catalogues | One command per source | Round-robin by source position |
-| Discover, deep | Catalogues, across query variants | `discover` | RRF, library novelty first |
+| Quick surfaces | What the window has loaded of the universe | In the renderer | Fuzzy score |
+| Discover, fast | Catalogs | One command per source | Round-robin by source position |
+| Discover, deep | Catalogs, across query variants | `discover` | RRF, library novelty first |
 | Patents | EPO Open Patent Services | `epo_search`, or `discover` with the EPO source | OPS's order, or RRF by patent family |
 | alphaXiv | alphaXiv's index, through the person's account | `alphaxiv_search`, or `discover` with the alphaXiv source | alphaXiv's order, or RRF |
 | Recommendations | Seeds from the library | `recommend_by_*` | Frequency and recency, with MMR diversity |
@@ -24,25 +24,30 @@ The assistant's tools use these same backends rather than an index of their own.
 `papers_fts` is an FTS5 table over `title`, `abstract`, `fulltext` and `authors`, with the `porter unicode61` tokenizer, filled by `db::papers::upsert` from `metadata.yaml` and `fulltext.txt`. The author names came last, through migration `0007_papers_fts_authors`, which rebuilds the table once from its stored text. `search_fts` in [`db/papers.rs`](source:src-tauri/core/src/db/papers.rs) does the query:
 
 - **Input is sanitized.** `fts_query_from_user_input` splits on anything that isn't a letter or digit, drops single-character tokens, and quotes each remaining one, so user text can't become an FTS5 expression. The last token gets `*` for prefix matching as you type.
-- **Every word must match.** The library page asks for the documents that have all the words typed.
+- **Every word must match.** The Library asks for the documents that have all the words typed.
 - **Ranking is weighted.** `bm25(0.0, 10.0, 5.0, 1.0, 10.0)` favors title and authors over abstract over full text. Authors weigh as much as the title because a name in a body is usually a citation. The weights are positional over every column, including the unindexed `id` at position zero. They are set as the table's `rank` and the query sorts by `rank`, so FTS5 sorts before it hands out rows and a snippet is built only for the rows returned.
 - **Snippets** come back with `<mark>` around matches. An optional tag filter narrows the match.
 
 The assistant's `search_library` runs `search_ranked` from the same file, through the `papers_search_ranked` command ([0064](../decisions/0064-the-assistants-library-search-ranks-by-any-word.md)). What reaches it is often a sentence, and few documents hold every word of one.
 
 - **Any content word counts.** The tokens lose English function words (`QUERY_STOPWORDS`) and are joined with `OR`, with no prefix on the last one. A query made only of function words keeps them.
-- **Two rankings are fused.** One ranks over `title`, `abstract` and `authors` and the other over `fulltext`, each by the weighted BM25 above and each kept to its best 100. Reciprocal rank fusion with a constant of 60 joins them, and a place in the first ranking counts double (`METADATA_WEIGHT`). An author's own papers therefore come before the papers that cite them, as they do on the library page. A tie goes to the better place in the first ranking, then to the lower rowid, so the order is the same on every run.
+- **Two rankings are fused.** One ranks over `title`, `abstract` and `authors` and the other over `fulltext`, each by the weighted BM25 above and each kept to its best 100. Reciprocal rank fusion with a constant of 60 joins them, and a place in the first ranking counts double (`METADATA_WEIGHT`). An author's own papers therefore come before the papers that cite them, as they do in the Library. A tie goes to the better place in the first ranking, then to the lower rowid, so the order is the same on every run.
 - **Snippets are built last,** for the hits returned and no others.
 - **`everyWord` says whether a hit has every word ranked by.** The tool passes it on as `matched`, and the model is told to check the titles when it reads `some words`.
 
-`PaperFinder.tsx` composes `search_fts` with client-side filtering:
+### The Library's results
 
-1. UI facets from `searchFacets.ts` and `author:`, `tag:` and `year:` operators in the query narrow the loaded papers. `type:` picks papers, notes or chats.
-2. Metadata hits, a substring match on title, ids, authors and tags, come first. The match is `includesLoose` from `src/lib/fuzzy.ts`, which treats spaces, hyphens and underscores as one character, so a query typed with spaces finds a hyphenated name. A query that names a paper should find that paper before others that merely cite it, so the browse sort doesn't apply while a query is active.
-3. Body hits follow in BM25 order, keeping only those that survived the filters.
-4. The Notes bucket comes from the universe tree as well as `notes_search`. `searchByName` in `src/lib/universeQuickSearch.ts` finds tree items whose own name contains the query, through the same `includesLoose`. Those items are projects, spaces, boards, canvases, graphs and notes, and a git project by its remote's owner/name. It drops the quick surfaces' loose subsequence and folder-only matches, which would flood a full page, and paper links, whose document is already a result. Name matches lead the bucket, then notes found only by their body. A note found both ways is one row.
-5. The Chats bucket is `searchByName` over the titles of conversations that aren't archived. Message text isn't searched.
-6. The buckets interleave round-robin with papers, since the ranked lists don't overlap.
+The Library's search box finds more than documents. `useLibraryResults.ts` in `src/components/knowledge/` asks every source for the same words and makes one list, with `librarySearch.ts` beside it holding the parts that need no backend.
+
+1. **Filters come first.** The filters of the page and the operators `author:`, `tag:` and `year:` narrow the loaded documents. `type:` picks one kind, such as `type:notes` or `type:highlights`, and overrides the kind chosen on the page. An operator that is still being typed asks for nothing.
+2. **Documents.** `findPapers` scores title, authors, tags and identifiers with `scoreFuzzy`. The start of a title counts most, then a word in one, then an author, a tag or an id. Documents found only by their text come after those, in the order of `search_fts` and with its snippet. A query that names a paper therefore finds it before the papers that cite it.
+3. **Notes and the rest of the sidebar.** `searchByName` in `src/lib/universeQuickSearch.ts` finds notes, canvases, spaces, boards, graphs, projects and lists whose own name contains the query, and a git project by its remote's owner and name. It leaves out loose matches, folders and document links, whose document is already a result. Notes found by their text through `notes_search` follow, and one found both ways is one row.
+4. **Highlights.** `searchHighlights` looks in the marked text and the notes on it, over the documents that passed the filters. The highlights are read from the documents' own files and kept in memory ([0073](../decisions/0073-highlights-are-read-from-each-documents-own-file.md)).
+5. **Tasks, events and conversations** also come from `searchByName`. A task or an event matches by its description too, and a conversation by its title only.
+
+With **Relevance** as the order the kinds take turns, best first, since their scores can't be compared, and something called exactly what was typed leads whatever its kind. With another order the documents are sorted by it and the other kinds follow them. A filter on documents, or one of the operators, leaves out everything a document filter can't apply to except highlights. The list on screen stays for up to 150 ms while the answers to a new query come in, so it changes once instead of once per source.
+
+`PaperFinder.tsx` is the smaller picker for choosing one document, used by the Document widget and by Discover's For you. It shares the same results with everything but documents left out.
 
 There's no vector search. An earlier semantic stack (embeddings with `sqlite-vec`) was removed. Migration `0006_drop_semantic_index` drops its tables from older databases, and startup on desktop deletes the downloaded model.
 
@@ -50,17 +55,23 @@ There's no vector search. An earlier semantic stack (embeddings with `sqlite-vec
 
 Notes aren't in the index. [`notes_search.rs`](source:src-tauri/src/commands/notes_search.rs) is the one ranker behind the search page, the assistant's `search_notes` tool, the folder dashboard, the composer's document search and the quick surfaces. It runs entirely in Rust on the blocking pool, so a search is one command call and note bodies don't cross the bridge, only the top hits.
 
-It walks `notes/`, or a subfolder passed as `scope_path`, using `walk_notes_dir`, shared with the graph's link scan so "what counts as a note" has one definition. A note scores its total term occurrences, plus a bonus for matching every term and a bonus per term found in the filename or heading. Notes with no matching term are dropped.
+It walks `notes/`, or a subfolder passed as `scope_path`, using `walk_notes_dir`, shared with the graph's link scan so "what counts as a note" has one definition. A note scores its total term occurrences, plus a bonus for matching every term and a bonus per term found in the filename or heading, or a smaller one for the names of its folders. Notes with no matching term are dropped. A note whose file name has every term comes ahead of the rest, however often another one says the words, and a hit is titled with that name, as the sidebar and the note's tab are.
 
 `SCAN_CAP` bounds how many files one search reads, and the result reports `truncated` when it's hit, so a partial answer isn't silent. `MAX_SCORED_CHARS` keeps one huge note from dominating the cost. A `scope_path` outside `notes/` returns nothing rather than leaking paths through the display field.
 
 ## Quick surfaces
 
-The command palette, the rail's search peek and the tray's quick-entry bar rank what the window already has in memory, using the shared `scoreFuzzy`, so they can run on every keystroke. A query with a space, hyphen or underscore in it is scored a second time with those made interchangeable, and the better score wins. See `src/lib/paperQuickSearch.ts` and `src/lib/universeQuickSearch.ts`. Only note bodies come from a backend, through `notes_search`. These surfaces deliberately don't use the search page's operator parser, and hand off to that page on Enter.
+The command palette, the rail's search peek, the tray's quick-entry bar, the assistant's document search and the pickers rank what the window already has in memory, so they can run on every keystroke. `rankUniverse` in `src/lib/universeQuickSearch.ts` covers everything a universe holds, and `src/lib/paperQuickSearch.ts` covers documents alone. Only the text of notes comes from a backend, through `notes_search`, and the palette leaves it out. These surfaces deliberately don't use the Library's operators.
+
+All of them, the Library included, compare names the same way, with `src/lib/fuzzy.ts`:
+
+- `foldText` drops case and the accents of Latin, Greek, Arabic and Hebrew letters, so `Muller` finds Müller. In other scripts a mark makes a different letter, and stays. The one exception is ё, which counts as е.
+- `scoreFuzzy` puts a match in a band. A title that starts with the query beats a word in it, then any other part of it, then the authors, tags or folder. An abbreviation, such as `cmdpal` for command palette, is offered only when nothing contains what was typed.
+- A query with a space, hyphen or underscore in it is scored a second time with those made interchangeable, and the better score wins.
 
 ## Discover
 
-Discover is a tab that fans a query out to arXiv, OpenAlex, Crossref and Semantic Scholar, each a command in [`commands/search.rs`](source:src-tauri/src/commands/search.rs) returning a uniform `SearchHit`, and to EPO for patents when that source is on. Per-tab state comes from a [scoped store](frontend.md#state). Users can switch sources on and off. A new search starts with the four paper catalogues (`DEFAULT_SEARCH_SOURCES` in `src/lib/searchApis.ts`).
+Discover is a tab that fans a query out to arXiv, OpenAlex, Crossref and Semantic Scholar, each a command in [`commands/search.rs`](source:src-tauri/src/commands/search.rs) returning a uniform `SearchHit`, and to EPO for patents when that source is on. Per-tab state comes from a [scoped store](frontend.md#state). Users can switch sources on and off. A new search starts with the four paper catalogs (`DEFAULT_SEARCH_SOURCES` in `src/lib/searchApis.ts`).
 
 ### Fast
 
@@ -80,7 +91,7 @@ A deep search does two more things.
 4. Break ties by source breadth, then recency.
 5. Flag papers already in the library, against the index, and move them behind the unseen ones. A patent is never matched to a library paper by title.
 
-A failing pair contributes no hits and shows up in `source_errors`, so one catalogue being down doesn't sink the call. Cancelling drains the queued jobs and still fuses what finished.
+A failing pair contributes no hits and shows up in `source_errors`, so one catalog being down doesn't sink the call. Canceling drains the queued jobs and still fuses what finished.
 
 ### Patents
 
@@ -134,4 +145,6 @@ FTS5 needs nothing beyond the SQLite index the app already keeps, and works on e
 - [`commands/discover.rs`](source:src-tauri/src/commands/discover.rs) for fan-out, RRF and novelty.
 - `src/lib/searchAggregate.ts` is the renderer's wrapper around `discover`.
 - `src/components/library/SearchTab.tsx` for fast and deep flows, and sorting.
-- `src/components/knowledge/PaperFinder.tsx` is the library search page.
+- `src/components/knowledge/useLibraryResults.ts` and `librarySearch.ts` beside it for what the Library's search finds and in which order.
+- `src/lib/fuzzy.ts` for how names are compared and scored.
+- `src/lib/libraryHighlights.ts` for the highlights of every document.

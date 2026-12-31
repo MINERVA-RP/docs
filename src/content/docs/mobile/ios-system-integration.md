@@ -85,13 +85,14 @@ document. The JSON is written last, so a half-copied file is never visible.
 `useIncomingShare` (`src/lib/incomingShare.ts`) drains the inbox on mount and
 on every return to the foreground, through `incoming_share_take_pending` and
 `takeIncoming`. The plugin moves each document into the app's caches before
-handing over its path. From there it follows the Android path, which is the
-Import tab, prefilled, waiting for the user to confirm.
+handing over its path. From there it follows the Android path. A document goes
+into the library at once, and the Import page opens and lists it with its
+state. A link or an identifier waits in the page's box for the user to confirm.
 
 The extension's activation rule offers Minerva for one document of a type the
 importer reads, a web link or plain text, which is the same set as Android's
 single-item share filter. Android also accepts several documents at once
-(`ACTION_SEND_MULTIPLE`), which the Import tab then takes one at a time.
+(`ACTION_SEND_MULTIPLE`) and adds them all.
 
 "Open in Minerva" (`CFBundleDocumentTypes` in the app's `Info.plist`, with
 `LSHandlerRank` `Alternate`) can't go through Rust. tao turns opened URLs into
@@ -120,9 +121,9 @@ iPadOS 26 shows an app's menus from the top edge, and lists its key commands
 when you hold Command. UIKit asks the application delegate for its menus, and
 tao's builds none. The quick-actions plugin (which already adds a method to
 tao's scene delegate) adds `buildMenuWithBuilder:` and one action method to
-tao's application delegate. The items are the desktop menu's (Settings… with
-Command-comma, New Note, New Canvas, New Folder, Import…, Dashboard, Research
-Assistant, Keyboard Shortcuts, Give Feedback…), with the desktop event names
+tao's application delegate. The items come from the desktop menu (Settings… with
+Command-comma, New Note, New Canvas, New Folder, Import…, Dashboard, the
+assistant, Keyboard Shortcuts, Give Feedback…), with the desktop event names
 as ids. A chosen item calls `window.__rpNativeMenu(id)`, and `Layout.tsx` runs
 the same handler the desktop listener for that event runs.
 

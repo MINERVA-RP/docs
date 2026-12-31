@@ -93,5 +93,12 @@ Use the decision record template in the [writing guide](https://github.com/MINER
 | [0064](0064-the-assistants-library-search-ranks-by-any-word.md) | The assistant's library search ranks by any word and fuses two rankings | Accepted |
 | [0065](0065-latex-build-settings-live-in-the-folder.md) | A LaTeX folder's build settings live in the folder | Accepted |
 | [0066](0066-latex-recipes-are-the-persons-own.md) | LaTeX build recipes are the person's own | Accepted |
-| [0068](0068-library-items-on-a-canvas-are-excalidraw-embeds.md) | Library items on a canvas are Excalidraw embeds | Accepted |
+| [0067](0067-extensions-run-in-sandboxed-frames.md) | Extensions run in sandboxed frames | Accepted |
+| [0068](0068-library-items-on-a-canvas-are-excalidraw-embeds.md) | Library items on a canvas are Excalidraw embeds | Accepted, ink over cards, **Find on canvas** and drops in a space superseded by [0070](0070-a-passage-on-a-canvas-is-a-papers-card-with-a-place.md) |
 | [0069](0069-synced-files-name-items-relative-to-the-universe.md) | Synced files name items relative to the universe | Accepted |
+| [0070](0070-a-passage-on-a-canvas-is-a-papers-card-with-a-place.md) | A passage on a canvas is a paper's card with a place in it | Accepted |
+| [0071](0071-one-undo-for-the-app.md) | One undo for the app, behind the question before a deletion | Accepted |
+| [0072](0072-one-rule-decides-which-panels-fit.md) | One rule decides which panels fit the window | Accepted |
+| [0073](0073-highlights-are-read-from-each-documents-own-file.md) | Highlights are read from each document's own file | Accepted |
+| [0074](0074-the-calendar-library-only-draws.md) | The calendar library only draws the calendar | Accepted |
+| [0075](0075-file-names-use-look-alike-characters.md) | File names use look-alike characters for the ones disks refuse | Accepted |

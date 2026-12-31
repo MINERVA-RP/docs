@@ -1,6 +1,6 @@
 ---
 title: "Frontend"
-description: "The React renderer and its boot, IPC, Zustand stores, layout, keep-alive tabs, lazy loading, embedded webviews, theming and i18n."
+description: "The React renderer and its boot, IPC, Zustand stores, layout, keep-alive tabs, history, layers, undo, canvas, lazy loading, embedded webviews, theming and i18n."
 ---
 
 The renderer is a React 18 app built with Vite and styled with Tailwind, running inside the OS webview of each window. It owns the UI and all interaction, and it reaches files and native features only through commands on the [Rust core](backend.md).
@@ -34,7 +34,7 @@ On the main window at launch the stage plays a short intro, about 1.25 seconds. 
 
 `App`'s first effect calls `releaseBootStage()` ([`lib/bootStage.ts`](source:src/lib/bootStage.ts)), and so does `AppErrorBoundary`. The stage waits for the intro to finish, then fades. The loading screen, `Splash.tsx`, draws the same lockup in the same place through `BrandLockup`, so when a universe is still opening only its progress appears. That is a hairline bar filled by the boot steps in `stores/bootProgress.ts`, the running step's name, and any step that failed. Over the sign-in screen or the picker the lockup eases forward as the stage fades, the same exit the loading screen makes onto the workspace. The dot grid behind both is `.rp-dot-backdrop`, which `BrandedBackdrop` uses on the sign-in, picker, onboarding and lock screens, so the sequence stays continuous.
 
-The phones play the same intro. Android's launch splash, the owl drawn natively, hands over as soon as the stage has painted (see [the Android shell](../mobile/android-shell.md#launch-splash)). The iOS launch screen is the app's background colour, light or dark with the system. The reasoning is in [0057](../decisions/0057-the-launch-intro-paints-from-index-html.md).
+The phones play the same intro. Android's launch splash, the owl drawn natively, hands over as soon as the stage has painted (see [the Android shell](../mobile/android-shell.md#launch-splash)). The iOS launch screen is the app's background color, light or dark with the system. The reasoning is in [0057](../decisions/0057-the-launch-intro-paints-from-index-html.md).
 
 ## IPC
 
@@ -67,7 +67,21 @@ Rendering stays cheap through narrow selectors. The widget registry wraps each w
 - **Desktop.** The engine is `DockviewWorkspace`, on dockview. The serialized split tree is stored opaquely in the space's `layout`, and `widgets` remains the truth for which widgets exist. One dockview instance stays mounted per open space, with `defaultRenderer="always"` so panels aren't re-created on a move.
 - **Compact.** The engine is `CompactSpaceDeck`, a deck of full-height cards using native horizontal scroll with snap points. Every card stays mounted. Reordering and hiding write only the space's `compact` field.
 
-`useIsCompactLayout` in `src/lib/useIsCompactLayout.ts` decides which applies. Below 768 px is compact and below 600 px very compact, mirrored onto `<html>` as `data-compact` and `data-very-compact` so CSS can use them. It reads the viewport rather than `rp.capabilities`, so an iPad gets the desktop layout and a narrow desktop window gets the compact one. The one exception is a pin for phones in landscape, detected by coarse pointer and a short physical screen side, so rotating doesn't flip the chrome.
+### Room for the page
+
+The sidebar, the tab rail, the assistant and the side pane each have a width the person gave them, and a window doesn't always have room for all of them beside the page. `fitWindow` in [`windowRoom.ts`](source:src/lib/windowRoom.ts) is the one place that decides who gives way, and [`stores/windowRoom.ts`](source:src/stores/windowRoom.ts) keeps the widths that are drawn. The page keeps 480 pixels while anything else can give way, in this order:
+
+1. The assistant and the side pane narrow to 400 pixels.
+2. The sidebar and the tab rail narrow to their minimum.
+3. The sidebar steps aside, then the tab rail, unless the tabs have no other place. Both open again from the icon rail, and come back by themselves when there's room.
+4. The assistant and the side pane narrow to 280 pixels.
+5. Only then does the page get less.
+
+A column that is opened again while it is aside stays, and the panels narrow around it. A panel stores the width the person set and never the fitted one, so a window that grows again puts everything back. Code that asks whether the sidebar can be seen reads the fitted room (`sidebarShown`) and not the sidebar's own store. The details panel of a paper or a note follows a rule of its own inside the page (`useDetailsPanel` in `src/components/knowledge/paperDetails/detailsPanel.ts`). On a wide page it is beside the document, on a tighter one only when it's asked for, and below that it opens over the document. The phone shell docks nothing and skips all of this. The decision is recorded in [0072](../decisions/0072-one-rule-decides-which-panels-fit.md).
+
+### Compact
+
+`useIsCompactLayout` in `src/lib/useIsCompactLayout.ts` decides which layout applies. Below 768 px is compact and below 600 px very compact, mirrored onto `<html>` as `data-compact` and `data-very-compact` so CSS can use them. It reads the viewport rather than `rp.capabilities`, so an iPad gets the desktop layout and a narrow desktop window gets the compact one. The one exception is a pin for phones in landscape, detected by coarse pointer and a short physical screen side, so rotating doesn't flip the chrome.
 
 Compact swaps more than the widget layout. It's the phone shell in `src/components/phone/`. `PhoneTabBar` (Home, Library, Assistant, You) and `PhoneTopBar` replace the sidebar, icon rail and tab strip. The assistant appears as a `research-assistant` tab rather than a dock, `src/components/ui/CodeEditor.tsx` uses CodeMirror in place of Monaco, and `Modal` presents as a bottom sheet.
 
@@ -80,7 +94,7 @@ The shell keeps the tab model. `src/stores/phoneNav.ts` maps each tab-bar sectio
 | Assistant | `research-assistant` | `ResearchAssistantTab` |
 | You | `you` | `PhoneYou` |
 
-Inside Library, `PhoneLibrary` has four segments (the paper list, `PhoneNotes`, a board list and the reading lists). `PhoneNotes` reuses the sidebar tree, `NotesTreePane`, in its `browse` mode. That mode shows one folder's children at a time, with a tap on a folder pushing it on a stack local to the segment, and the tree's **+** menu aimed at that folder. So rename, delete and every other item action come from the same code as on desktop. On a phone, `PaperFinder` draws library documents as `PhonePaperRow`s, a third the height of the desktop card, with the card's ⋯ menu behind a press-and-hold.
+Inside Library, `PhoneLibrary` has four segments (the documents, `PhoneNotes`, a board list and the lists). `PhoneNotes` reuses the sidebar tree, `NotesTreePane`, in its `browse` mode. That mode shows one folder's children at a time, with a tap on a folder pushing it on a stack local to the segment, and the tree's **+** menu aimed at that folder. So rename, delete and every other item action come from the same code as on desktop. On a phone, `ResultList` draws library documents as `PhonePaperRow`s, a third the height of the desktop card, with the card's ⋯ menu behind a press-and-hold.
 
 Every app-drawn menu (`ui/ContextMenu`, and `showContextMenu` on mobile) presents as a bottom action sheet when the host is mobile, with thumb-height rows, and a group opening as a page of the sheet. `useDoubleClickGuard` in `src/lib/clickIntent.ts` skips its 250 ms single-click wait when the press was a finger, since a touch has no double-click to wait for.
 
@@ -98,13 +112,23 @@ Switching tabs must keep scroll positions, editor state and PDF rendering intact
 - A PDF in a hidden tab doesn't render. `PdfViewerCore` pauses pdf.js as soon as the tab is hidden, in the middle of a page if need be, and carries on from there when the tab is shown. After five seconds it lets go of the pages around the ones it was showing. On a desktop it keeps the ones on screen, so coming back is immediate, and `src/lib/hiddenPdfPages.ts` caps what all hidden tabs hold between them, dropping the longest hidden first. A phone or tablet lets go of everything.
 - `useShownStore` in `src/lib/shownStore.ts` reads a store the way its own hook does, except that a component in a hidden tab keeps its last value and doesn't render again until the tab is shown. The paper pages and the dashboard read the library through it, so a change to one paper costs the same with one tab open as with fifteen.
 
-A switch paints in two steps. The strip highlight answers at once, and `LibraryView` reveals the new body from a `useDeferredValue` copy of the active tab, so a heavy body doesn't hold up the highlight. An urgent render restarts that deferred one, though, so a busy window can leave the old body showing for a few seconds. Cmd/Ctrl+Shift+F and the rail's Search can't wait like that. `goToLibrarySearch` in `src/lib/librarySearchLanding.ts` paints the All documents tab from the live pointer and holds the landing for a few seconds. It re-activates the tab and puts the cursor back in its search box if anything takes them, until the person clicks or types. Pressed inside an embedded page, it also takes the keyboard back from that page's native webview.
+A switch paints in two steps. The strip's highlight answers at once. The pages are drawn a step behind it from one snapshot of the tabs, in `src/components/library/shownTabs.ts`, so a heavy page doesn't hold up the highlight and no half of the window shows one tab while the rest shows another. A page that opens empty and then fills, such as a paper or the calendar, is mounted out of sight while the page before it stays up. It takes over when it calls `usePageReady` (`src/lib/pageReady.ts`), or after 400 ms. The phone shell doesn't do this, since its pages slide.
+
+Cmd/Ctrl+Shift+F and the rail's Search can't wait for a deferred render. `goToLibrarySearch` in `src/lib/librarySearchLanding.ts` paints the Library from the live state and holds the landing for a moment. It activates the tab again and puts the cursor back in its search box if anything takes them, until the person clicks or types. Pressed inside an embedded page, it also takes the keyboard back from that page's native webview.
 
 A hidden tab keeps its full-size rectangle underneath the visible one. Code that hit-tests or measures by geometry has to account for that. Native webviews can't rely on geometry at all, so `WorkspaceVisibilityContext` tells them directly.
 
+### Back and Forward
+
+[`navHistory.ts`](source:src/stores/navHistory.ts) keeps where the person has been in this window, as one line of places across every tab and kind of page. It follows the active tab, so nothing that opens a page has to report to it. A place outlives its tab, and going back to one that was closed opens it again. A jump inside a page, such as a citation followed to its entry, is a step too.
+
+Each place comes back where it was left. A page registers with `keepPosition` in `src/lib/pagePositions.ts` and says what it needs to find the spot again, which is a scroll offset for a list, a block for a note and a point on a page for a PDF. The positions stay on this device. A new kind of page has to keep its position, and call `usePageReady` if it opens empty.
+
 ## Command palette
 
-The palette (`src/components/CommandPalette.tsx`) lists two kinds of command. Global ones come from the shortcut registry in `src/components/shortcuts/`, where every registered shortcut is a command, with or without a key. Commands for the active tab come first, under their own headers:
+The palette (`src/components/CommandPalette.tsx`) finds things as well as commands. What is typed is matched against everything in the universe with `rankUniverse` (see [quick surfaces](search.md#quick-surfaces)), and before anything is typed the list starts with what was opened last.
+
+It lists two kinds of command. Global ones come from the shortcut registry in `src/components/shortcuts/`, where every registered shortcut is a command, with or without a key. Commands for the active tab come first, under their own headers:
 
 - **From the tab's surface.** What a board, a calendar, a PDF reader or a note editor can do lives in that component's state, which no module-level command can reach. The component calls `usePaletteCommands` from `src/lib/paletteContext.ts` with a provider that builds its commands from that state. `LibraryView` and `Layout` wrap each tab body and space in `PaletteScopeContext` with the tab's id, so a provider registers under its tab. The palette calls only the providers of `activeTabId` when it opens, so a kept-alive tab never adds commands while another tab is in front.
 - **From the tab itself.** `src/components/library/tabPaletteCommands.ts` builds what needs only the tab and the stores. That is the tab pill's menu (pin, close, move to a window, add to a group or space) and per-kind actions such as a space's **Add widget**.
@@ -113,21 +137,61 @@ The two sources merge by `PALETTE_ORDER`. A tab's surfaces lead its kind group, 
 
 ## Keyboard shortcuts
 
-App shortcuts listen on `window` in the capture phase. These are the registry's handler in `ShortcutProvider`, the palette and library-search keys in `App.tsx`, and a few scoped to a widget, such as the Documents widget's save and file palette. They run before any element sees the key, xterm included. So a terminal claims its keys by being asked. Each of those handlers returns early when `keyBelongsToTerminal` in `src/components/terminal/terminalKeys.ts` says the key was made in a terminal and belongs to it. The same file decides the terminal's own find, copy and paste keys. It keeps the zoom keys from the program but leaves them unhandled, so the View menu's Zoom items take them, as they do everywhere else. On macOS the program gets everything but Cmd and Ctrl+Tab. On Windows and Linux, where Ctrl is also the app's modifier, it gets Ctrl with a letter or a control-character key, and Ctrl+Shift stays with the app. A new window-level handler that acts on Control, Option or Esc should make the same check.
+App shortcuts listen on `window` in the capture phase. These are the registry's handler in `ShortcutProvider`, the palette and library-search keys in `App.tsx`, and a few scoped to a widget, such as the save key and the file palette of the Files widget. They run before any element sees the key, xterm included. So a terminal claims its keys by being asked. Each of those handlers returns early when `keyBelongsToTerminal` in `src/components/terminal/terminalKeys.ts` says the key was made in a terminal and belongs to it. The same file decides the terminal's own find, copy and paste keys. It keeps the zoom keys from the program but leaves them unhandled, so the View menu's Zoom items take them, as they do everywhere else. On macOS the program gets everything but Cmd and Ctrl+Tab. On Windows and Linux, where Ctrl is also the app's modifier, it gets Ctrl with a letter or a control-character key, and Ctrl+Shift stays with the app. A new window-level handler that acts on Control, Option or Esc should make the same check.
 
 Linux matches the native menu's accelerators in GTK, before the webview sees the key (`src-tauri/src/linux_gestures.rs`). The terminal reports its focus with `pty_key_focus`, and while it has focus Ctrl+W goes on to the webview instead of closing the tab.
+
+## Layers
+
+Dialogs, the palette, menus, popovers, peeks, phone sheets and messages are all layers, on the one stack in [`layers.ts`](source:src/components/ui/layers.ts). The stack settles three things that each of them would otherwise decide alone:
+
+- **Escape** closes the topmost layer and nothing else. What is inside it gets the key first, such as a search that clears.
+- **The keyboard** goes into a layer when it opens and back to exactly where it was when it closes, caret included. WebKit types where the caret is and not where the focus is, so a caret left behind a dialog would take what's typed in it.
+- **While a dialog is up,** nothing behind it answers a key. Cmd/Ctrl+W closes the dialog, other app shortcuts wait, and undo reaches only what was done since it opened.
+
+A dialog uses `useDialog`, which adds the backdrop, the Tab trap and the exit animation. Anything lighter calls `useLayer` and says whether it takes the keyboard. A pane or a reader in full screen is a layer as well, one that waits for what's on the page to take Escape first.
+
+## Undo
+
+Text editors and canvases have an undo history of their own. Everything else a person deletes, removes or moves goes through `offerUndo` in [`undo.ts`](source:src/lib/undo.ts), which shows a message with an **Undo** button and makes Cmd/Ctrl+Z do the same. `useUndoKey` in `src/components/shortcuts/` decides whose key it is. The field, editor or canvas that was used since the last offer gets it, and otherwise the app does.
+
+- **The key takes back the last thing done,** and pressed again the one before it. A change that can't be undone is reported with `noteChange`, after which the key leaves the steps before it alone.
+- **An undo outlives the page it was made on.** It goes through stores and files and reads them again when it runs, so it merges into what changed meanwhile instead of writing an old copy back. It follows files that were renamed since.
+- **An offer lasts ten minutes,** or until the universe closes. There is no redo.
+
+Deleting something a person made asks first, with `confirmAction`. The question passes `undoable: true` when an undo follows it, since agreeing to any other question counts as a change that can't be undone. Deleted files wait in the universe's own folder until they can't be put back any more (see [deleted items](data-and-storage.md#deleted-items)). [0071](../decisions/0071-one-undo-for-the-app.md) has the reasoning.
+
+The message is drawn by `MessageHost` from `src/stores/messages.ts`, which holds the short messages about what an action just did or what went wrong. They leave by themselves. What should still be readable later goes through `src/stores/notifications.ts` to the bell, which shows a message as well when it's worth one.
+
+## Drags and drops
+
+Library items, passages and files can be dropped on most things. A canvas makes cards of them, a board makes cards of its own, a concept map makes nodes, a calendar makes events, a note makes links, and a list takes the documents. The same drag over the edge of a pane or a half of a page opens the item beside what's there. [`paneDropSurface.ts`](source:src/components/widgets/paneDropSurface.ts) settles which is which. A surface that takes drops registers with it and gets the middle, and the dock keeps a band at the edges. Files from outside go to `FileDropLayer`, which adds them to the library wherever nothing closer takes them.
+
+## Canvas
+
+`CanvasEditorPane` in `src/components/notes/` is Excalidraw with the library on it. A card is an Excalidraw embed that names the item, and `CanvasCard` draws its face as React over the drawing ([0068](../decisions/0068-library-items-on-a-canvas-are-excalidraw-embeds.md)). [`canvasCards.ts`](source:src/lib/canvasCards.ts) reads and builds the elements.
+
+- **Passages and figures.** A card can show a passage or a figure of a paper instead of the paper. `PassageFace` draws the figure from the PDF at the size it's seen at. Opening it goes through `openPaperAt` in [`paperPlace.ts`](source:src/lib/paperPlace.ts), which shows the place in the paper where that is on screen already, and otherwise in its tab. `src/lib/addToCanvas.ts` puts cards on a canvas from the reader, through its editor when it's open and in its file when it isn't.
+- **Ink over cards.** Excalidraw paints all its shapes on one bitmap, and the cards are HTML above it. So each card carries the part of the shapes that crosses it as SVG (`cardInk.ts`, `InkLayer.tsx` in `src/components/notes/canvasCards/`), which moves and turns with the card and needs nothing kept in step.
+- **Excalidraw's own App.** A few things aren't in its public interface, such as what is under a point or what the eraser is about to take. [`excalidrawApp.ts`](source:src/components/notes/canvasCards/excalidrawApp.ts) reaches the component through the record React keeps on its element. That ties it to the pinned build, so everything that uses it has to work, if less well, without it. Check the cards, the menus, the keys and pasting when Excalidraw is upgraded.
+- **Fonts.** The `excalidrawFonts` plugin in `vite.config.mts` ships Excalidraw's fonts with the app, about 13 MB. Without them Excalidraw asks a public server, and a canvas drawn offline would change its letters.
+- **Saving.** The scene is written out only when something in it changed, judged by the versions of its elements, its files and the saved view settings, so opening a canvas doesn't write to it.
+
+## Calendar
+
+`CalendarTab` in `src/components/calendar/` draws the grid with Schedule-X, which only lays out and draws what it's given ([0074](../decisions/0074-the-calendar-library-only-draws.md)). [`calendarRecurrence.ts`](source:src/lib/calendarRecurrence.ts) works out when events happen. The page, the Dashboard, the phone's Home, search, the reminders and the assistant all ask it, so they agree about a date. `useGridEntries` turns the occurrences on show, the due tasks and the scheduled routines into entries, and `useGridDrag` and `useGridKeys` change them by pointer and by keyboard. A change made on the grid goes through `useCalendarChanges`, which asks whether a change to a repeating event is for one of them or for all, and offers the undo.
 
 ## Menu bar
 
 The native menu bar is built in Rust, in `src-tauri/src/menu.rs`, by one builder for every desktop. Each item says who owns its keys. A few have accelerators the OS fires itself (Settings, Close Tab and Close Window, the zoom keys and F11). The rest belong to the page, such as the editing keys, the palette's key and every shortcut in the registry, which the user can rebind. macOS shows these as the items' key equivalents. WKWebView gives a command key to the page first and passes it to the menu bar only when the page leaves it unhandled, so the page's own handler still runs, and the item catches only a keystroke nothing took, like one made in an embedded web page. Windows fires a hidden bar's accelerators as well as the page's handler, so there the keys are only drawn. [0054](../decisions/0054-the-menu-bar-shows-the-pages-shortcuts.md) has the reasoning.
 
-The plain zoom items (Cmd/Ctrl with `=`, `-` or `0`) zoom one surface, the one holding the zoom claim in `src/stores/zoomTarget.ts`. An embedded web page claims by its webview label, which is mirrored to Rust, and `commands/zoom.rs` zooms that webview directly. Anything drawn in the page (a PDF, the code editor, a note, a canvas, a graph, the terminal) claims with a callback when you click or focus into it, and Rust sends `app:zoom-intent` for `src/lib/zoomIntent.ts` to run it. A claim survives clicks on chrome such as a tab or the sidebar, but focusing a text field that no surface claims for drops it, so the keys do nothing in the chat box instead of zooming a PDF you've left. A new zoomable surface should claim on pointer-down and focus, in the capture phase, and release on unmount. The Shift items zoom the whole app and skip the claim.
+The plain zoom items (Cmd/Ctrl with `=`, `-` or `0`) zoom one surface, the one holding the zoom claim in `src/stores/zoomTarget.ts`. An embedded web page claims by its webview label, which is mirrored to Rust, and `commands/zoom.rs` zooms that webview directly. Anything drawn in the page (a PDF, the code editor, a note, a canvas, a graph, the terminal) claims with a callback when you click or focus into it, and Rust sends `app:zoom-intent` for `src/lib/zoomIntent.ts` to run it. A claim survives clicks on chrome such as a tab or the sidebar, but focusing a text field that no surface claims for drops it, so the keys do nothing in the chat box instead of zooming a PDF you've left. A new zoomable surface should claim on pointer-down and focus, in the capture phase, and release on unmount. While a dialog is open they do nothing in the page behind it. The Shift items zoom the whole app and skip the claim. [`appZoom.ts`](source:src/lib/appZoom.ts) keeps that level on the device, and **Text size** in Settings sets the same one.
 
 The bar is app-global, but windows differ. Each can be in another universe, on another tab, with its own bindings. So each window's renderer reports what its items should show, and Rust (`commands/app_menu.rs`) applies the focused window's report. `src/lib/menuSync.ts` sends which items can run now, check marks, the live shortcut bindings and the active tab's export commands. Availability reuses what already decides it (a shortcut's `when`, or the commands the active tab gives the palette), so **File → Print** and **File → Export** run a tab's own `print` and `export` palette commands.
 
 Items added after the bar grew past File reach the renderer on one `menu:action` event, carrying the item's id. `src/lib/menuActions.ts` runs the handler registered for that id, or else the registry shortcut the item stands for. App registers the handlers that work without a universe, the editing commands and the theme, and Layout those that need one.
 
-Windows and Linux don't show the native bar. The **Menu** button in their title bar draws it with the app's own menu. `menu_snapshot` returns the bar as Rust has it, and a pick runs through `menu_invoke`, the bar's own dispatch. The Edit commands run in `src/lib/editCommands.ts` instead, inside the click, because a browser lets a page cut and copy only during a user gesture. Undo, Redo and Select All replay their key at the focused element, so an editor with its own history handles them as it would the key. macOS's bar sends those three there too, and keeps AppKit's own Cut, Copy and Paste.
+Windows and Linux don't show the native bar. The **Menu** button in their title bar draws it with the app's own menu. `menu_snapshot` returns the bar as Rust has it, and a pick runs through `menu_invoke`, the bar's own dispatch. The Edit commands run in `src/lib/editCommands.ts` instead, inside the click, because a browser lets a page cut and copy only during a user gesture. Undo, Redo and Select All replay their key at the focused element, so an editor with its own history handles them as it would the key, and the app's own undo does otherwise. macOS's bar sends those three there too, and keeps AppKit's own Cut, Copy and Paste.
 
 ## Window chrome
 
@@ -168,7 +232,7 @@ Child webviews have no iOS or Android equivalent. On mobile `embeddedWebview` is
 
 Global rules in `src/index.css` shape the classes used here. Any `hover:bg-bg-*` class is repainted to the accent hover tint, a resting `bg-bg-overlay` on a `<button>` becomes solid accent, and a `<button>` with a `rounded-*` step gets a 4px corner. The nav pills in `src/components/ui/navPill.ts` therefore use `bg-fg-base/[…]` washes and an arbitrary `rounded-[8px]`, and follow the pointer through `hoverHeal` (`data-hoverable`), which the modal installs itself because it also opens before the app shell exists.
 
-Search is `settingsSearchIndex.ts`, which has one entry per setting, matched with `scoreFuzzy`, whose `id` is the DOM id of the row it jumps to. An entry can carry `available()` for a row that only some builds show, such as the voice engine's, or that only shows in some states, such as the device list. `settingsAnchors.test.tsx` renders each page and fails on an entry whose row is missing.
+Search is `settingsSearchIndex.ts`, which has one entry per setting, matched with `fuzzyRank`, whose `id` is the DOM id of the row it jumps to. An entry can carry `available()` for a row that only some builds show, such as the voice engine's, or that only shows in some states, such as the device list. `settingsAnchors.test.tsx` renders each page and fails on an entry whose row is missing.
 
 ## Theming
 
@@ -192,7 +256,10 @@ Generated bindings catch a changed Rust signature at compile time, and the facad
 
 - `src/lib/rp-shim.ts`, `src/lib/rp-types.ts` and `src/lib/bindings.ts` for the IPC layers.
 - `src/components/Layout.tsx` for the shell and its mount decisions.
-- `src/components/library/LibraryView.tsx` and `src/stores/libraryTabs.ts` for tabs and the keep-alive LRU.
+- `src/components/library/LibraryView.tsx`, `shownTabs.ts` beside it and `src/stores/libraryTabs.ts` for tabs, what is on screen and the keep-alive LRU.
+- `src/lib/windowRoom.ts` for which panels fit the window.
+- `src/components/ui/layers.ts`, `src/lib/undo.ts` and `src/stores/messages.ts` for layers, undo and messages.
+- `src/components/notes/CanvasEditorPane.tsx` and `canvasCards/` beside it for canvases.
 - `src/components/CommandPalette.tsx` and `src/lib/paletteContext.ts` for the palette and the commands tabs add to it.
 - `src-tauri/src/menu.rs`, `src/lib/menuSync.ts`, `src/lib/menuActions.ts` and `src/lib/menuBar.ts` for the menu bar, the state each window reports to it, and the burger menu that draws it.
 - `src/components/shell/WindowChrome.tsx`, `src-tauri/src/windows_shell.rs` and `src/lib/windowsShell.ts` for the Windows and Linux caption, and the Windows shell features behind it.

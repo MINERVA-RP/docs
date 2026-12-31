@@ -28,7 +28,7 @@ flowchart TB
   Clients -- HTTP --> Servers
 ```
 
-- **Main windows.** Each window runs the full React bundle from `index.html` with its own in-memory stores. The first is labelled `main`, and further desktop windows `main-N`. All of them share one localStorage origin, so per-window keys are namespaced by label.
+- **Main windows.** Each window runs the full React bundle from `index.html` with its own in-memory stores. The first is labeled `main`, and further desktop windows `main-N`. All of them share one localStorage origin, so per-window keys are namespaced by label.
 - **Quick entry bar.** The tray's floating search and ask bar is its own window (`quick-entry`) running `quick-entry.html`, a small separate React entry. It's built hidden at launch and kept alive so opening it is instant.
 - **Child webviews.** Web pages (the Web Browser widget, the AI panel's browser) are native webviews added to a window with Tauri's `add_child` and positioned over a placeholder element. They paint above the DOM, which shapes a lot of the [frontend](frontend.md#embedded-webviews).
 - **Rust core.** One process hosts every command, the per-universe background tasks, the import pipeline and the SQLite connections. On desktop, local speech models also run in this process (whisper.cpp for dictation, Kokoro through ONNX Runtime for read-aloud), and PDFium is a dynamic library it loads.
@@ -72,7 +72,7 @@ flowchart LR
   .gitignore               excludes .research-platform/ when the folder is a git repo
   <paper-id>/              one folder per paper: metadata.yaml, PDF, other sidecars
   notes/                   the Universe tree: notes, canvases, spaces, boards, graphs
-  .research-platform/      per-device: index.db, settings.json, lock, chat threads
+  .research-platform/      per-device: index.db, settings.json, lock, chat threads, deleted items that can be put back
 ```
 
 ## Code map
@@ -131,7 +131,7 @@ Generated reference pages list the [commands](../reference/commands.md), [widget
 | **Paper** or **document** | One library entry. The UI says "document" because an entry can be a PDF, an office file or a web link. Its id is its folder name, which is a UUID, apart from older folders the pipeline hasn't migrated. |
 | **Sidecar** | A data file in a paper's folder, such as `metadata.yaml` or `references.json`. Also used for dotfiles beside universe documents, such as `.universe-order.json`. |
 | **Index** | `index.db`, the per-universe SQLite database derived from sidecars. |
-| **Universe tree** | The sidebar's view of `notes/`, showing notes, canvases, spaces, boards, graphs and paper links. |
+| **Universe tree** | The sidebar's view of `notes/`, showing notes, canvases, spaces, boards, graphs, projects, repositories and document links. |
 | **Space** | A saved layout of widgets, stored as a `.space` JSON file in the tree. |
 | **Widget** | A tile inside a space, such as a terminal or a pinned document. See [modules and widgets](modules.md). |
 | **Module** | A first-party group of widget registrations in `src/modules/builtin/`. Not a plugin, and not every feature is one. |
@@ -144,6 +144,8 @@ Generated reference pages list the [commands](../reference/commands.md), [widget
 | **Pipeline** or **reprocess** | The per-paper enrichment batch that runs after import or on demand. See the [import pipeline](import-pipeline.md). |
 | **Actor** | A Tokio task that owns a piece of state and serves messages, such as the workspace state actor. |
 | **Capability** | A flag in `rp.capabilities` saying what this build can do, such as `terminalLocal`. |
+| **Layer** | Anything that opens over the app, from a dialog to a menu or a message, on one stack that decides who gets Escape and the keyboard. See [the frontend](frontend.md#layers). |
+| **Passage** | A quote or a figure of a paper with its place in the PDF, on a canvas or as a link in a note. |
 | **Compact layout** | The phone-style UI, chosen by viewport rather than by platform. See [the frontend](frontend.md#layout). |
 | **Discover** | The tab for finding papers outside the library. See [search](search.md). |
 

@@ -7,7 +7,7 @@ description: "How the macOS WidgetKit widgets are built, and how they get their 
 Written while this was being built, so parts of it may trail the app.
 :::
 
-Four WidgetKit widgets for the Mac desktop and Notification Centre, in
+Four WidgetKit widgets for the Mac desktop and Notification Center, in
 `src-tauri/gen/apple/MinervaWidgetMac/`:
 
 | Widget | Sizes | Shows |

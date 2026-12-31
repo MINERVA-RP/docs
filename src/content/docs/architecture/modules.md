@@ -74,7 +74,7 @@ Module files are in the main bundle, and implementations live in `src/components
 
 ### Retiring a type
 
-Keep it registered. The `latex` type is the example. That widget was folded into `documents`, so `src/modules/builtin/latex.ts` points at the Documents component with `hidden: true`, and saved layouts keep working while the picker leaves it out.
+Keep it registered. The `latex` type is the example. That widget was folded into `documents`, so `src/modules/builtin/latex.ts` points at the component of the Files widget (type `documents`) with `hidden: true`, and saved layouts keep working while the picker leaves it out.
 
 ## Panels
 

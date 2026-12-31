@@ -39,7 +39,7 @@ The conversion makes two passes over the pages. The first reads them all, and th
 
 Figures, tables, algorithms and display equations come from `detectPdfObjects` in [`pdfObjectDetection.ts`](source:src/lib/pdfObjectDetection.ts), the reader's own detection, given the document's columns as a hint. An algorithm takes the lines of pseudocode under its caption, which start with a keyword or a line number, hold an arrow, or are indented. [`objects.ts`](source:src/lib/pdfToMarkdown/objects.ts) places each one among the lines. The text inside its box leaves the text flow, its caption's lines are found from the caption the detection read, and an equation takes its number from the column's edge. A region that is only the space between a caption and the text around it is trimmed off lines that aren't the object's, such as a title page's row of authors.
 
-A table becomes a GFM table when its text forms a clear grid ([`tables.ts`](source:src/lib/pdfToMarkdown/tables.ts)). Its columns are the vertical strips of whitespace every row leaves open. pdf.js sometimes hands two neighbouring cells over as one run of text ("51.9 52.7"), so a run of numbers across a strip is split at its words. A header cell over several columns heads each of them, a booktabs rule ends the header, and a label row across the table goes in the first column. Cells set a little off their row's baseline, such as a label column aligned differently, join their row. Anything that doesn't line up stays a picture.
+A table becomes a GFM table when its text forms a clear grid ([`tables.ts`](source:src/lib/pdfToMarkdown/tables.ts)). Its columns are the vertical strips of whitespace every row leaves open. pdf.js sometimes hands two neighboring cells over as one run of text ("51.9 52.7"), so a run of numbers across a strip is split at its words. A header cell over several columns heads each of them, a booktabs rule ends the header, and a label row across the table goes in the first column. Cells set a little off their row's baseline, such as a label column aligned differently, join their row. Anything that doesn't line up stays a picture.
 
 [`render.ts`](source:src/lib/pdfToMarkdown/render.ts) draws a page once at the crop scale, on an `OffscreenCanvas` where there is one, and cuts each crop out of it. A crop keeps clear of its caption and of a running head above it, and a loose region is narrowed to its ink with `inkBounds`. Annotations aren't drawn, so the reader's own highlights don't appear in figures.
 
@@ -76,7 +76,7 @@ The gutter rule comes before horizontal cuts because two columns with aligned ba
 - Raised and lowered text becomes Unicode superscripts and subscripts where every character has one ("x²", "hₜ₋₁").
 - Text is escaped against Markdown and against the app's own math syntax. `$` is escaped, and no backslash is put before a bracket, since `\[` opens display math in the app's renderer.
 
-An equation's alt text, or its text when equations are asked for as text, is linearised from its glyph positions in [`math.ts`](source:src/lib/pdfToMarkdown/math.ts). An operator with limits becomes "∑ᵢ₌₁ⁿ" and a fraction "a/b".
+An equation's alt text, or its text when equations are asked for as text, is linearized from its glyph positions in [`math.ts`](source:src/lib/pdfToMarkdown/math.ts). An operator with limits becomes "∑ᵢ₌₁ⁿ" and a fraction "a/b".
 
 ### Fallbacks
 
@@ -100,7 +100,7 @@ An equation's alt text, or its text when equations are asked for as text, is lin
 
 ## Limits
 
-- Equations stay pictures by default, because a PDF keeps glyph positions, not the formula, and the linearised text is only good enough for alt text. Inline math is plain text.
+- Equations stay pictures by default, because a PDF keeps glyph positions, not the formula, and the linearized text is only good enough for alt text. Inline math is plain text.
 - Detection is tuned on LaTeX papers. Vector figures without captions, tables without captions, and algorithms without a box can leave their text in the flow as short paragraphs.
 - Merged table cells and tables with rotated headers stay pictures.
 - Right-to-left and vertical scripts aren't put in reading order.

@@ -11,12 +11,12 @@ Routines run on macOS, Windows and Linux. On a phone you see their results, beca
 
 ## Open it
 
-Routines are part of the [research assistant](research-assistant.md). Click **Routines** in the toolbar above the assistant's input, or type `/` there and choose **Routines**. The button, and the assistant's brain icon in the icon rail, are marked when a suggestion is waiting for you.
+Routines are part of the [AI assistant](research-assistant.md). Click **Routines** in the toolbar above the assistant's input, or type `/` there and choose **Routines**. The button, and the assistant's brain icon in the icon rail, are marked when a suggestion is waiting for you.
 
 ## Create a routine
 
-- **From a template.** Click one under **Start with one of these**, then fill in what's specific to you, such as your topic.
-- **By asking.** Tell the [research assistant](research-assistant.md) what you want, such as "every Monday, find new papers on attention". It shows a **Set up a routine** card to change and approve. Typing `/` and choosing **Schedule** starts the request for you.
+- **From a template.** Click one on the Routines page, then fill in what's specific to you, such as your topic. **New routine** starts from an empty one.
+- **By asking.** Tell the [AI assistant](research-assistant.md) what you want, such as "every Monday, find new papers on attention". It shows a **Set up a routine** card to change and approve. Typing `/` and choosing **Schedule** starts the request for you.
 - **From a chat.** Click **Repeat this…** under a reply or a finished research plan.
 - **From an event.** Open an event in the [calendar](calendar.md) and turn on **Ask AI to prepare**.
 
@@ -31,7 +31,7 @@ Routines are part of the [research assistant](research-assistant.md). Click **Ro
 
 A routine with AI follows the instructions under **What should it do?**, on the model and personality you pick, or your default ones.
 
-Two templates use no AI at all and spend nothing. **Saved search alert** only tells you when a search turns up something new, and **Recurring task** adds a task to a board.
+Two templates use no AI at all and spend nothing. **Saved search alert** only tells you when a search turns up something new, and **Recurring task** adds a task to the [board](task-boards.md) you choose under **Board**. The routine follows that board when you rename or move it. If the board is gone, the run reports an error and adds nothing.
 
 ## What it can change
 
@@ -55,6 +55,10 @@ A run starts within about 15 seconds of its time. A computer that's asleep runs 
 
 Each run saves a note, sends a notification, and appears on the routine's row. From there you can open the result, or start a chat about it. A saved search that found nothing new reports **Nothing new** and saves no note.
 
+## Delete a routine
+
+Deleting a routine asks first. Its settings and the notes it saved go to the trash with it. To stop a routine and keep its notes, use **Pause** on its row instead.
+
 ## Use more than one computer
 
 A routine belongs to the computer that created it, so a universe synced to two computers doesn't run it twice. The other computer shows that it runs elsewhere, and **Run it here instead** moves it.
@@ -65,7 +69,7 @@ Each routine has a folder at `notes/AI/Routines/<name>/` inside your universe. I
 
 ## Related
 
-- [Research assistant](research-assistant.md) covers the chat, its tools and approval cards.
+- [AI assistant](research-assistant.md) covers the chat, its tools and approval cards.
 - [Models and privacy](models-and-privacy.md) covers what a run sends to your provider.
 - [Calendar](calendar.md), where scheduled routines also appear on the grid.
 - [AI subsystem](../architecture/ai.md#routines) explains how this works.

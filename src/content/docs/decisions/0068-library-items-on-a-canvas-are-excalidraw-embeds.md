@@ -5,9 +5,11 @@ sidebar:
   label: "0068 Library items on a canvas are Excalidraw embeds"
 decision:
   number: "0068"
-  status: "accepted"
+  status: "partly superseded"
   date: "2026-12-29"
 ---
+
+[0070](0070-a-passage-on-a-canvas-is-a-papers-card-with-a-place.md) supersedes what this record says about ink over cards, **Find on canvas** and drops in a space.
 
 ## Context
 

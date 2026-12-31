@@ -7,7 +7,7 @@ description: "How sharing a document hands it to the operating system on each of
 Written while this was being built, so parts of it may trail the app.
 :::
 
-The goal is, from the paper's details sidebar, to hand the document to whatever
+The goal is, from the paper's details panel, to hand the document to whatever
 the OS can pass it to (Teams, Mail, Messages, AirDrop, Files/Drive) or, where no
 such thing exists, save a copy / email it / reveal it on disk.
 
@@ -73,7 +73,7 @@ itself is what gets printed. `share_print` sends it to the OS:
 The file is staged into the cache first, as for a share. `printDocument` in
 `share.ts` is the renderer's entry point, and `printsInApp()` says whether the
 print sheet comes up in the app, so the button can read **Print** instead of
-**Open in system viewer**. Notes don't use it. Their **Export PDF** builds an
+**Open in system viewer**. Notes don't use it. Their **Print…** builds an
 HTML page and hands it to the desktop browser, and stays desktop-only.
 
 ## Where the code lives
@@ -115,7 +115,7 @@ HTML page and hands it to the desktop browser, and stays desktop-only.
    popover with no `sourceRect` crashes. The renderer measures the trigger button
    (`getBoundingClientRect()`) and passes it down. macOS uses the same rect to
    place the picker's popover (flipping the y axis, since `WKWebView` is not a
-   flipped `NSView`). No anchor → centre of the view, no arrow.
+   flipped `NSView`). Without an anchor it goes to the center of the view, with no arrow.
 3. **Android grants need ClipData.** `FLAG_GRANT_READ_URI_PERMISSION` alone
    doesn't reliably cover `EXTRA_STREAM` on every ROM, so the URIs go in as
    `ClipData` as well. `ACTION_SEND_MULTIPLE` takes one type for the batch, so

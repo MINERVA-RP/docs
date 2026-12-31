@@ -47,7 +47,7 @@ Everything below goes to the provider you selected, each time you send a message
 
 - The messages in the chat, with your attachments as text or images.
 - Minerva's instructions, your personality's **System prompt**, and the names and descriptions of its skills.
-- What you're looking at (the open document's title, authors, library id, page and selected passage, and the path of the canvas or code file in view).
+- What's on your screen, less anything you [leave out in the message box](research-assistant.md#what-it-knows-is-on-screen). That is the open document's title, authors, library id, page and selected passage, the path of the note, canvas, board or project file in view, and the address of a web page shown in a pane.
 - Your memory note, unless **Remember things about me** is off.
 - Whatever the tools return. Searches return snippets, and reading a document returns its text, so asking about your library sends that part of your library.
 
@@ -86,7 +86,7 @@ Some tools contact the network themselves, whichever model you use:
 | Tool | Contacts | Sends |
 | --- | --- | --- |
 | Web search | DuckDuckGo and Wikipedia | The search text |
-| Find documents online | arXiv, OpenAlex, Crossref and Semantic Scholar | The search text, and any key or email you've set for that catalogue |
+| Find documents online | arXiv, OpenAlex, Crossref and Semantic Scholar | The search text, and any key or email you've set for that catalog |
 | Find patents | The European Patent Office | The search text, and your EPO key and secret to sign in |
 | alphaXiv tools, when connected | alphaXiv | What the model puts in the call, such as a search, a paper id or a researcher's name, under your alphaXiv account |
 | Recommend documents | OpenAlex, for its related-works method only | Lookups for missing titles |
@@ -119,11 +119,11 @@ Your other secrets are handled differently. Git tokens and a hash of your app lo
 
 In conversation mode and [Ultraresearch](ultraresearch.md), only the transcribed text goes to your provider.
 
-**Listen for “Hey Minerva”**, under **Settings → Voice & audio** on desktop, keeps the microphone open while Minerva is open so it can hear the phrase. It's recognised on your computer, using the built-in microphone, and nothing is sent anywhere until you talk to the assistant.
+**Listen for “Hey Minerva”**, under **Settings → Voice & audio** on desktop, keeps the microphone open while Minerva is open so it can hear the phrase. It's recognized on your computer, using the built-in microphone, and nothing is sent anywhere until you talk to the assistant.
 
 ## The local MCP server
 
-The MCP server is off by default. When on, it listens only on this computer and requires a token, which is kept in Minerva's settings file. Any app holding the token can use read tools with no prompt, including reading documents and notes, for as long as the server runs. **Regenerate** replaces the token straight away. Anything that writes asks you first. The one exception is OCR on a scanned document, which counts as a read tool and saves the recognised text for search.
+The MCP server is off by default. When on, it listens only on this computer and requires a token, which is kept in Minerva's settings file. Any app holding the token can use read tools with no prompt, including reading documents and notes, for as long as the server runs. **Regenerate** replaces the token straight away. Anything that writes asks you first. The one exception is OCR on a scanned document, which counts as a read tool and saves the recognized text for search.
 
 ## Outside tools
 
@@ -159,7 +159,7 @@ Minerva needs a signed-in account to open. While you're signed in, it checks in 
 
 Each document is a folder of plain files that hold its details, annotations and notes. The search index is rebuilt from them, so nothing is locked in. See [data and storage](../architecture/data-and-storage.md).
 
-Chats are JSON files in `.research-platform/ai/threads/` in your universe, and they're left out of library sync. If your universe sits in a folder that another sync tool watches, that tool will copy them. The API call trace stays in the app's local storage, with its oldest entries dropped as it fills.
+Chats are JSON files in `.research-platform/ai/threads/` in your universe, and they're left out of library sync. If your universe sits in a folder that another sync tool watches, that tool will copy them. The [API call trace](research-assistant.md#see-what-was-sent) stays in the app's local storage, with its oldest entries dropped as it fills.
 
 ## Lock the app
 
@@ -169,6 +169,6 @@ The lock guards the app. It doesn't encrypt your library, which stays plain file
 
 ## Related
 
-- [Research assistant](research-assistant.md) covers what the assistant does with this access.
+- [AI assistant](research-assistant.md) covers what the assistant does with this access.
 - [Sync and sharing](sync-and-sharing.md) covers what travels between your devices.
 - [AI subsystem](../architecture/ai.md) and [security and privacy](../architecture/security-and-privacy.md).

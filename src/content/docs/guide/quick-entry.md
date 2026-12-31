@@ -28,10 +28,10 @@ Click the Minerva icon in the macOS menu bar or the system tray. The bar rises f
 
 There's one box and no modes to switch between. As you type, what the bar can do appears above the box, with the default nearest to it:
 
-- **Search the library for "…"** runs the full library search in Minerva. This is what Enter does unless your text can be imported.
-- `Ask the assistant: "…"` starts a fresh conversation with the [research assistant](research-assistant.md) and sends your text straight away. Cmd/Ctrl+Enter picks this from anywhere.
+- `Search the library for “…”` runs the full library search in Minerva. This is what Enter does unless your text can be imported.
+- `Ask the assistant: “…”` starts a fresh conversation with the [AI assistant](research-assistant.md) and sends your text straight away. Cmd/Ctrl+Enter picks this from anywhere.
 - **Import …** appears, and becomes the default, when everything you typed is an arXiv ID, a DOI or a link. The import starts at once in the background, and Minerva stays behind the app you're in. A desktop notification says it has started, and another says when it's done, what failed, or that it was already in your library. The Import tab shows its progress when you switch to Minerva. Paste several at once, separated by spaces, commas or new lines. PDF and web links import one at a time.
-- Above those, a separate card lists the best matches across the universe, among documents, notes, canvases, spaces, LaTeX and git projects, boards, graphs, document lists, document links, chats, calendar events and the unfinished tasks on your boards. Matches inside note bodies appear a moment after you stop typing. Picking a result opens it.
+- Above those, a separate card lists the best matches across the universe, among documents, notes, canvases, spaces, projects, repositories, boards, graphs, folders, lists, document links, chats, calendar events and the unfinished tasks on your boards. Matches inside note bodies appear a moment after you stop typing. Picking a result opens it.
 
 The up and down arrows walk the list, Enter runs the highlighted row, and the button on the right does the same. Shift+Enter starts a new line for a longer question. Once your text has more than one line, the arrows move the cursor instead.
 
@@ -63,6 +63,6 @@ Right-click the tray icon, or Control-click it on a Mac, for the menu:
 
 - [Dashboard](dashboard.md), whose search box works the same way inside the app
 - [Library and import](library-and-import.md)
-- [Research assistant](research-assistant.md)
+- [AI assistant](research-assistant.md)
 - [Workspace and spaces](workspace.md)
 - [Home screen widgets](widgets.md), the equivalent shortcuts on a Mac desktop or phone

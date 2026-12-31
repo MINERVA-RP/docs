@@ -1,9 +1,9 @@
 ---
 title: "Sync and sharing"
-description: "Keep a universe in step across devices with git, see whether your devices are in sync, and send papers, notes and canvases to other people."
+description: "Keep a universe in step across devices with git, see whether your devices are in sync, and send documents, notes and canvases to other people."
 ---
 
-A universe syncs through git. Minerva commits your changes on a schedule, then pulls and pushes them to a remote you choose. To give someone a copy of a single paper, note or canvas, send it to them in Minerva or publish it as a web link.
+A universe syncs through git. Minerva commits your changes on a schedule, then pulls and pushes them to a remote you choose. To give someone a copy of a single document, note or canvas, send it to them in Minerva or publish it as a web link.
 
 Sync is off until you turn it on, and a universe with no remote stays on your device.
 
@@ -14,7 +14,7 @@ Sync is off until you turn it on, and a universe with no remote stays on your de
 3. Set **Check every** (5 minutes unless you change it) and, if you like, a **Default commit message**.
 4. Click **Save**.
 
-Each pass commits what changed, pulls, then pushes. What a pull, or a [reset to the remote](#when-the-histories-are-unrelated), brings in shows up in the library, search and notes without reopening the universe, and in anything you have open. That covers notes, boards, canvases, spaces, graphs, the calendar and a paper's highlights. **Sync now** runs a pass straight away with the saved settings and says how it ended. Below the remote, the panel shows when sync last reached it and any error it's stuck on. A network failure raises one notification and stays quiet until the error changes, so working offline doesn't fill your notifications.
+Each pass commits what changed, pulls, then pushes. What a pull, or a [reset to the remote](#when-the-histories-are-unrelated), brings in shows up in the library, search and notes without reopening the universe, and in anything you have open. That covers notes, boards, canvases, spaces, graphs, the calendar and a document's highlights. **Sync now** runs a pass straight away with the saved settings and says how it ended. Below the remote, the panel shows when sync last reached it and any error it's stuck on. A network failure raises one notification and stays quiet until the error changes, so working offline doesn't fill your notifications.
 
 If your changes can't be committed, a notification says why. On a computer, sync stops there, with `Sync stopped: changes not committed`. It means a git hook or commit signing refused the commit, or a merge or rebase you started in the folder isn't finished. Nothing is pulled or pushed until you fix it, so a half-finished merge never reaches your other devices. On a phone or tablet, where it usually means a file couldn't be read, the pass still pulls and pushes what was already committed.
 
@@ -79,13 +79,13 @@ The same view is on the Dashboard as **Devices**, once another device has report
 
 ### Ask the assistant
 
-The [research assistant](research-assistant.md) can use your devices too:
+The [AI assistant](research-assistant.md) can use your devices too:
 
 - "Are my devices in sync?" or "Is my iPad on?"
 - "Open this on my iPad." It opens what's on screen, or a document, note, page or search you name. A device that's asleep gets it when it next opens Minerva, within 2 minutes.
 - "Sync my devices."
 
-A paper or note only opens on a device that has the same universe open. A page such as the calendar opens anywhere.
+A document or note only opens on a device that has the same universe open. A page such as the calendar opens anywhere.
 
 ### What it shares
 
@@ -97,18 +97,20 @@ iOS and Android only check in while Minerva is open in front, so a phone in your
 
 ## When a document changed on two devices
 
-An open document is never saved over a version it didn't load. When a board, the calendar, a graph, your saved connections or a paper's highlights changed on another device while you were editing here, the two are combined. Cards, events, connections and highlights added or removed on either device are kept that way, and an edit wins over a deletion. If the same detail of a card, event or highlight changed differently on each, such as two different titles, both versions are kept, one after the other, so you can keep either.
+An open document is never saved over a version it didn't load. When a board, the calendar, a graph, your saved connections or a document's highlights changed on another device while you were editing here, the two are combined. Cards, events, connections and highlights added or removed on either device are kept that way, and an edit wins over a deletion. If the same detail of a card, event or highlight changed differently on each, such as two different titles, both versions are kept, one after the other, so you can keep either.
 
-A note opened elsewhere asks which version to keep. Where two versions can't be combined, such as a canvas or a board column renamed on both devices, the other device's stays in the file and yours is saved beside it as a `(conflicted copy)`.
+A note you have unsaved edits in says that it changed, with **Use the version on disk**, **Keep my version** and **Save mine as a copy**. A file open in a project's editor asks the same. Where two versions can't be combined, such as a canvas or a board column renamed on both devices, the other device's stays in the file and yours is saved beside it as a `(conflicted copy)`.
 
 A file that exists but can't be read, for example after a hand edit, opens with an error instead of empty, and is left as it is. Changes you make meanwhile are saved to a conflicted copy.
+
+When a file can't be saved, for example because the disk is full, a message says why. Your changes are kept for as long as Minerva stays open.
 
 ## When both sides changed the same lines
 
 Sync merges remote changes by itself, also when this device and another changed the same lines of a file. Each such file is settled this way:
 
-- **Boards, the calendar, spaces, graphs and a paper's highlights** are combined item by item, as [an open document](#when-a-document-changed-on-two-devices) is. A board whose column, tag, view or name changed differently on each device keeps the other device's in the file, and this device's whole board is saved beside it as a conflicted copy.
-- **A paper's reading position** keeps the one set later.
+- **Boards, the calendar, spaces, graphs and a document's highlights** are combined item by item, as [an open document](#when-a-document-changed-on-two-devices) is. A board whose column, tag, view or name changed differently on each device keeps the other device's in the file, and this device's whole board is saved beside it as a conflicted copy.
+- **A document's reading position**, and whether it's marked as read, keep the one set later.
 - **The universe's `README.md`** keeps both devices' edits to your own text. The index Minerva writes into it is rebuilt anyway.
 - **The assistant's memory** keeps what either device added.
 - **Any other file**, such as a note or a PDF, keeps this device's version, and the other device's is saved beside it as `<name> (conflicted copy <date>)`, numbered when that name is taken. You can keep either and delete the other.
@@ -124,7 +126,7 @@ Two universes started separately share no history, so they can't be combined fil
 
 ## Connect a private git host
 
-Open **Settings → Git accounts**, click **Add account**, and paste any repository URL on that host. Use `https://` for a personal access token, and `ssh://` or `git@` for a key. The **New universe** form walks you through the same steps when a clone fails for lack of credentials. Secrets stay in your device's keychain.
+Open **Settings → Git accounts**, click **Add account**, and paste any repository URL on that host. Use `https://` for a personal access token, and `ssh://` or `git@` for a key. The **New universe** form walks you through the same steps when a clone fails for lack of credentials. Secrets stay in your device's keychain. Removing an account deletes its token or key from the device, so it asks first and can't be undone.
 
 :::note[Desktop and mobile differ]
 **iOS and Android** run git inside the app. They use your token for HTTPS, and for SSH they generate a key on the device for you to add to your provider. GitHub, GitLab, Bitbucket and Codeberg host keys are built in. Any other server's key is shown once for you to check, then listed under **Trusted SSH hosts**.
@@ -144,16 +146,16 @@ Opening a universe in two places at once can lose workspace changes and corrupt 
 
 ## Send a copy to people
 
-**Send in Minerva** gives people in your organizations a copy of a paper, note or canvas. Organizations and their members are managed on the website. It appears once organizations are turned on for your account, like [cloud workspaces](#choose-where-it-syncs), and people without them aren't offered as recipients.
+**Send in Minerva** gives people in your organizations a copy of a document, note or canvas. Organizations and their members are managed on the website. It appears once organizations are turned on for your account, like [cloud workspaces](#choose-where-it-syncs), and people without them aren't offered as recipients.
 
-1. Open the item's details sidebar. On the **Info** tab, the **Share** section has **Send in Minerva**. A canvas also has **Send to people…** in its toolbar menu.
-2. For a paper, choose what goes along under **Include**, which offers **My notes**, **Highlights** and **Tags**. Its details and files always go.
+1. Open the item's details panel. On the **Info** tab, the **Share** section has **Send in Minerva**. A canvas also has **Send to people…** in its toolbar menu.
+2. For a document, choose what goes along under **Include**, which offers **My notes**, **Highlights** and **Tags**. Its details and files always go.
 3. Under **Send to**, tick people, or a whole organization. Anyone who joins later doesn't get it.
 4. Click the send button, which says how many people it reaches.
 
 Each person gets an email and a notification, and the item waits under **Shared with you** at the top of their notifications panel, with **Accept…** and **Decline**. Accepting asks where it goes:
 
-- A paper joins their library, with **Also add to folder** for placing a link in the tree. If they already have that paper, they can choose **Add their notes, highlights and tags to my copy** or **Keep it as a separate copy**.
+- A document joins their Library, with **Also add to folder** for placing a link to it among their folders. If they already have it, they can choose **Add their notes, highlights and tags to my copy** or **Keep it as a separate copy**.
 - A note or canvas goes in the folder they pick under **Put it in**.
 
 The two copies are independent from then on. Use a cloud workspace for ongoing collaboration. The files wait on the Minerva server without being encrypted first, and a share nobody answers expires.
@@ -163,7 +165,7 @@ The two copies are independent from then on. Use a cloud workspace for ongoing c
 A web link puts an encrypted copy at a private address on the Minerva website, for people who don't use Minerva.
 
 1. Click **Web link** in the **Share** section, or **Share as web link…** in the item's right-click menu.
-2. For a paper, choose its notes and canvases under **Include with the PDF**. A note publishes its text and images. A canvas publishes an exported picture.
+2. For a document, choose its notes and canvases under **Include with the PDF**. A note publishes its text and images. A canvas publishes an exported picture.
 3. Under **Who can open it**, choose **Anyone with the link**, or **Only people with a password** and enter a **Password** of at least 8 characters, or click **Generate**.
 4. Set **Link expires after**, from 1 to 30 days. The default is 7.
 5. Click **Create link**, then **Copy link**.
@@ -172,12 +174,12 @@ To stop while the link is being made, click **Cancel** or close the dialog. Noth
 
 The copy is encrypted on your device and decrypted in the viewer's browser, so the server never sees the contents.
 
-- **Anyone with the link.** The key that decrypts it is the part of the link after the `#`, which browsers never send to the server. Send the whole link. Anyone it's forwarded to can open it too. With **Show the title in link previews** on, apps such as Teams, Slack and Messages show the title when the link is pasted, and for a paper its authors, venue and year. Those are then stored unencrypted on the server. Turn it off and previews say only that it's a shared paper, note or canvas.
+- **Anyone with the link.** The key that decrypts it is the part of the link after the `#`, which browsers never send to the server. Send the whole link. Anyone it's forwarded to can open it too. With **Show the title in link previews** on, apps such as Teams, Slack and Messages show the title when the link is pasted, and for a document its authors, venue and year. Those are then stored unencrypted on the server. Turn it off and previews say only that it's a shared paper, note or canvas.
 - **Only people with a password.** Send the password separately from the link. It can't be recovered, and without it the link shows nothing. The server never sees the password or the title, and previews say only that it's a shared paper, note or canvas.
 
 See [0038](../decisions/0038-web-links-without-a-password.md) for why links work this way.
 
-To end a link early, reopen the dialog and use **Take down** under **Live links for this paper**, or take it down from your dashboard on the website. Expired links are deleted.
+To end a link early, reopen the dialog and use **Take down** under its live links, or take it down from your dashboard on the website. Expired links are deleted.
 
 ## Hand a file to another app
 
@@ -189,7 +191,7 @@ Linux has no share sheet, so **Share** doesn't appear. The **Files** section off
 
 ## Export a citation
 
-On a paper's **Info** tab, **Export citation** shows its **BibTeX** or **RIS**, ready to copy or save. To send papers to Zotero, see [Extensions and integrations](integrations.md).
+On a document's **Info** tab, **Export citation** shows its **BibTeX** or **RIS**, ready to copy or save. To send documents to Zotero, see [Extensions and integrations](integrations.md).
 
 ## What uses your account
 

@@ -1,9 +1,9 @@
 ---
 title: "Ultraresearch"
-description: "Talk to the research assistant hands-free. It listens, answers out loud, and searches, opens, imports and edits for you while you work."
+description: "Talk to the AI assistant hands-free. It listens, answers out loud, and searches, opens, imports and edits for you while you work."
 ---
 
-Ultraresearch is the [research assistant](research-assistant.md) as a voice. Switch it on and Minerva greets you, and from then on you talk. It searches your library, opens papers, notes and anything else in your sidebar by name, finds and imports new papers, and writes and edits your notes, answering in a sentence or two out loud. Listening, the voice and turn-taking all run on your computer.
+Ultraresearch is the [AI assistant](research-assistant.md) as a voice. Switch it on and Minerva greets you, and from then on you talk. It searches your library, opens documents, notes and anything else in your sidebar by name, finds and imports papers, and writes and edits your notes, answering in a sentence or two out loud. Listening, the voice and turn-taking all run on your computer.
 
 ## Start it
 
@@ -79,7 +79,7 @@ Ultraresearch runs in the desktop app, in Minerva's main window. The iOS and And
 
 ## Related
 
-- [Research assistant](research-assistant.md) is the same assistant, typed.
+- [AI assistant](research-assistant.md) is the same assistant, typed.
 - [Dashboard](dashboard.md) is where the Ultraresearch button is.
 - [Models and privacy](models-and-privacy.md) covers what reaches your provider.
 - [AI subsystem](../architecture/ai.md#ultraresearch) explains how this works.

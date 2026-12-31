@@ -28,6 +28,7 @@ export const sections = [
         items: [
           'guide/library-and-import',
           'guide/reader',
+          'guide/highlights',
           'guide/notes-and-writing',
           'guide/export',
           'guide/canvas',

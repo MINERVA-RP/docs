@@ -19,13 +19,13 @@ Install from Minerva or the [download page](https://aboutminerva.com/download), 
 - **Chrome, Edge and Brave, from a download.** Unzip the download and keep the folder, then load it the same way. This copy can't update itself. A dot on its icon means a newer version exists, and its popup offers to move you to the folder Minerva keeps.
 - **Firefox.** Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and choose the zip. Firefox removes an add-on loaded this way when it restarts. The download page explains how to keep it on Firefox Developer Edition or Nightly.
 
-To send a paper, open its page, click the Minerva icon, then **Send**. Minerva opens its import dialog with the link filled in, and you confirm there. If the app isn't running, the extension launches it first. The extension's popup shows which universe is open.
+To send a paper, open its page, click the Minerva icon, then **Send**. Minerva opens its Import page with the link filled in, and you confirm there. If the app isn't running, the extension launches it first. The extension's popup shows which universe is open.
 
 **Settings → Integrations → Chrome extension** lists each copy of the extension that has called Minerva since it started, with its version and how it was installed. If you load the folder Minerva keeps while an older downloaded copy is still installed, remove the old one. Its popup offers **Remove this copy**. PDF dark mode settings don't move between copies.
 
 ### Read PDFs in dark mode
 
-The Chrome extension can turn PDFs dark in Chrome's own viewer, with dark pages, light text, and colours you can still tell apart. It's off until you switch it on, works without Minerva running, and isn't in the Firefox extension.
+The Chrome extension can turn PDFs dark in Chrome's own viewer, with dark pages, light text, and colors you can still tell apart. It's off until you switch it on, works without Minerva running, and isn't in the Firefox extension.
 
 1. Click the Minerva icon and switch on **PDF dark mode**.
 2. Chrome asks to let the extension read and change your data on all websites. Allow it. A PDF can open from any address, so the extension has to look at every page to find one. Pages without a PDF are left alone.
@@ -37,15 +37,15 @@ To keep one site's PDFs as they are, use the switch next to the site's name in t
 
 | Setting | What it does |
 | --- | --- |
-| **Smart invert** | Dark pages, with colours kept recognisable. The default |
-| **Pure invert** | A straight negative, so colours become their opposites |
-| **Mono** | Drops colour, then inverts. Suits scans |
+| **Smart invert** | Dark pages, with colors kept recognizable. The default |
+| **Pure invert** | A straight negative, so colors become their opposites |
+| **Mono** | Drops color, then inverts. Suits scans |
 | **Warm dark** | Smart invert with a warm tint |
 | **Brightness**, **Contrast** | Tune washed-out or heavy scans |
-| **Keep Chrome's toolbar normal** | Leaves Chrome's PDF toolbar in its own colours |
+| **Keep Chrome's toolbar normal** | Leaves Chrome's PDF toolbar in its own colors |
 | **Toolbar height** | Moves where the dark area starts. A red band shows it on the PDF while you drag |
 
-If a PDF opens without turning dark, click **Re-apply to this tab**. The thumbnail sidebar and the grey area around the pages turn light, because they're inverted with the pages. Local PDFs need **Allow access to file URLs** on the extension's **Details** page. Your settings, including the sites you switched off, sync with your Chrome profile.
+If a PDF opens without turning dark, click **Re-apply to this tab**. The thumbnail sidebar and the gray area around the pages turn light, because they're inverted with the pages. Local PDFs need **Allow access to file URLs** on the extension's **Details** page. Your settings, including the sites you switched off, sync with your Chrome profile.
 
 ## Work from VS Code
 
@@ -118,7 +118,7 @@ The add-in talks to the Minerva app on the same computer, so it needs the deskto
 
 ## Connect Claude
 
-The MCP server lets other AI apps on your computer use the same tools as the [research assistant](research-assistant.md). It's off until you turn it on, and it only accepts connections from your own computer. Minerva has to stay open.
+The MCP server lets other AI apps on your computer use the same tools as the [AI assistant](research-assistant.md). It's off until you turn it on, and it only accepts connections from your own computer. Minerva has to stay open.
 
 1. Open **Settings → AI assistant → Tools & connections** and, under **MCP server**, switch on **Enable MCP server**.
 2. Copy **Add to Claude Code** into a terminal, or use the **Claude Desktop (claude_desktop_config.json)** snippet in that app's config file. Each one includes your **Bearer token**. Clients that only speak stdio can bridge with `mcp-remote`, as the panel shows.
@@ -136,20 +136,20 @@ Sign in under **Settings → Integrations** to read the reviews of your submissi
 
 ## Zotero
 
-Open **Import** in the sidebar and choose **Zotero**. Pick a **Source**:
+Click the **Import** icon in the icon rail and choose **Zotero**. Pick a **Source**:
 
 - **Zotero Web API.** Enter your **User ID** and **API key** from zotero.org/settings/keys.
 - **Local Zotero data folder.** Point at the folder holding `zotero.sqlite`. Minerva opens it read-only, so Zotero can stay running.
 
-Click **Save**, then **Test connection**, then **Import library**. Items you already have are matched by DOI, arXiv id, or title and year. They aren't duplicated, and their Zotero tags are merged in. Your collections become a folder tree under a **Zotero** folder, with each paper linked into its collections. Every file an item holds comes across, not just its PDF, and a file on its own in Zotero becomes a document of its own. See [Bring an existing library](library-and-import.md#bring-an-existing-library) for how each kind lands.
+Click **Save**, then **Test connection**, then **Import library**. Items you already have are matched by DOI, arXiv id, or title and year. They aren't duplicated, and their Zotero tags are merged in. Your collections become a folder tree under a **Zotero** folder, with each paper linked into its collections. Every file an item holds comes across, not just its PDF, and a file on its own in Zotero becomes a document of its own. See [Bring an existing library](library-and-import.md#bring-an-existing-library) for how each kind lands and how to make the text of imported documents searchable.
 
-To follow your library afterwards, use **Keep in sync with Zotero** below the import panel.
+To follow your library afterwards, use **Keep in sync with Zotero** below the import panel or in **Settings → Integrations**.
 
 | Setting | Choices |
 | --- | --- |
-| **Sync** | **Off**, **From Zotero to this space**, or **Both ways (Web API)** |
+| **Sync** | **Off**, **From Zotero to this universe**, or **Both ways (Web API)** |
 | **Check every** | How many minutes between passes (15 unless you change it) |
-| **When both sides changed the same field** | **Zotero's version wins** or **This space's version wins** |
+| **When both sides changed the same field** | **Zotero's version wins** or **This universe's version wins** |
 | **Add new Zotero items as documents** | On or off |
 
 When an item's attachments change in Zotero, the new files and links reach its document the way the import brings them in, and a file added to Zotero on its own arrives as a new document. A file you remove from a document isn't brought back. **Full resync** looks at every item's attachments again, which also fills in files that an older import left out.
@@ -185,7 +185,7 @@ You can copy a vault into Minerva, edit the same files from both apps, or keep l
 ## Related
 
 - [Library and import](library-and-import.md) covers every other way to bring a paper in.
-- [Research assistant](research-assistant.md) covers the tools the MCP server exposes.
+- [AI assistant](research-assistant.md) covers the tools the MCP server exposes.
 - [Sync and sharing](sync-and-sharing.md) covers citation export and moving a universe between devices.
 - [Security and privacy](../architecture/security-and-privacy.md) explains how the local servers are authenticated.
 - [The Word add-in](../architecture/word-addin.md) explains how it reaches the app, and what a document stores.

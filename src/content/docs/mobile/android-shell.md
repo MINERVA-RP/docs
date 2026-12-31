@@ -15,7 +15,7 @@ The code editor's key bar and the notes keyboard bar show whenever their editor 
 
 ## Launch splash
 
-On Android 12 and later the system shows a launch splash, which is the owl from the launcher icon, tinted to the app's text colour, on its background (`values-v31/themes.xml`). `MainActivity` keeps it up until the page reports its first paint through `RpAndroidShell.painted()`, or for at most five seconds, then fades it out over the page. The launch stage's inline script in `index.html` ([`src/brand/bootStage.ts`](source:src/brand/bootStage.ts)) reports as soon as the stage has painted, so the native owl gives way to the web intro while the bundle is still loading. `App` reports again from its first effect, for a page without the stage, and a second report does nothing. Before Android 12 the window background, the same colour, shows meanwhile.
+On Android 12 and later the system shows a launch splash, which is the owl from the launcher icon, tinted to the app's text color, on its background (`values-v31/themes.xml`). `MainActivity` keeps it up until the page reports its first paint through `RpAndroidShell.painted()`, or for at most five seconds, then fades it out over the page. The launch stage's inline script in `index.html` ([`src/brand/bootStage.ts`](source:src/brand/bootStage.ts)) reports as soon as the stage has painted, so the native owl gives way to the web intro while the bundle is still loading. `App` reports again from its first effect, for a page without the stage, and a second report does nothing. Before Android 12 the window background, the same color, shows meanwhile.
 
 ## Theme
 
@@ -29,11 +29,11 @@ iOS does the same through the `set_native_appearance` command, which sets each w
 
 ## Back
 
-Back goes to the page first. `EdgeBackCallback` asks `window.__rpAndroidBack` with the swipe's edge (Android 14 and later report it), and the page closes what's open or opens the panel off that edge. Anything it doesn't take falls through to Tauri's `AppPlugin` callback (TauriActivity turns Wry's off). That means WebView history, then leaving the app.
+Back goes to the page first. `EdgeBackCallback` asks `window.__rpAndroidBack` with the swipe's edge (Android 14 and later report it), and the page closes what's open. With nothing open, a phone goes to the page before in its tab, or to Home from another tab's first page, and a tablet's wide layout goes to the page visited before, as the Back button there does ([`androidBack.ts`](source:src/lib/androidBack.ts)). Anything the page doesn't take falls through to Tauri's `AppPlugin` callback (TauriActivity turns Wry's off). That means WebView history, then leaving the app.
 
 ## Shares into the app
 
-[`IncomingShare.kt`](source:src-tauri/gen/android/app/src/main/java/com/minerva/research/IncomingShare.kt) queues `ACTION_SEND` (a link or one document), `ACTION_SEND_MULTIPLE` (several documents) and `ACTION_VIEW` ("Open with"). Every item of a share is queued, not only the first. `commands/incoming_share.rs` copies the documents into the app cache when [`incomingShare.ts`](source:src/lib/incomingShare.ts) drains the queue. The import form holds one local file, so the first document opens in it and the rest wait in the renderer, each coming up when the one before is imported.
+[`IncomingShare.kt`](source:src-tauri/gen/android/app/src/main/java/com/minerva/research/IncomingShare.kt) queues `ACTION_SEND` (a link or one document), `ACTION_SEND_MULTIPLE` (several documents) and `ACTION_VIEW` ("Open with"). Every item of a share is queued, not only the first. `commands/incoming_share.rs` copies the documents into the app cache when [`incomingShare.ts`](source:src/lib/incomingShare.ts) drains the queue. All the documents of a share go into the library at once, and the Import page opens and lists them with their state. A shared link or identifier waits in the page's box for the user to confirm it.
 
 ## Files out
 

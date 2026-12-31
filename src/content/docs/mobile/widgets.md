@@ -77,9 +77,9 @@ Library and Tasks support `accessoryCircular`, `accessoryRectangular` and
 harness compiles these files, so the family list sits behind `#if os(iOS)`.
 On tinted and clear Home Screens, views marked `.widgetAccentable()` (the
 header glyph and title, the big counts and the Quick Actions glyphs) take the
-tint. The pieces that paint their own colour (the Library cover and the
-coloured discs behind the Quick Actions glyphs) read `widgetRenderingMode` and
-drop the colour there, leaving plain text and glyphs.
+tint. The pieces that paint their own color (the Library cover and the
+colored discs behind the Quick Actions glyphs) read `widgetRenderingMode` and
+drop the color there, leaving plain text and glyphs.
 
 ### The look
 
@@ -87,7 +87,7 @@ drop the colour there, leaving plain text and glyphs.
 macOS extension compiles it too, so the two platforms match. The look is a white
 or near-black surface, paper titles in the system serif (the app sets document
 titles in lists in its display serif), task rows led by a bar in the card's
-colour label, and a cover in the Minerva blue for the paper opened last.
+color label, and a cover in the Minerva blue for the paper opened last.
 Small Library is that cover, and medium puts it beside the next two papers.
 Small and medium Tasks show the open count with the next cards.
 

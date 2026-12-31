@@ -12,7 +12,7 @@ Minerva runs on macOS, Windows and Linux, with beta apps for iOS and Android. Yo
 | Feature | macOS | Windows | Linux | iOS | Android |
 | --- | --- | --- | --- | --- | --- |
 | Library, PDF reader, notes, canvases | Yes | Yes | Yes | Yes | Yes |
-| Task boards, calendar, dashboard, network graph | Yes | Yes | Yes | Yes | Yes |
+| Boards, calendar, Dashboard, network graph | Yes | Yes | Yes | Yes | Yes |
 | Spaces | Yes | Yes | Yes | One pane, can't add widgets | One pane, can't add widgets |
 | Full code editor (Monaco) | Yes | Yes | Yes | No | No |
 | LaTeX compile | Yes | Yes | Yes | No | No |
@@ -26,7 +26,7 @@ LaTeX compile needs `latexmk` and a TeX distribution on your computer, and it is
 
 Search text comes from PDFium on desktop and PDFKit on iOS. Android uses a smaller extractor with lower fidelity on complex or CJK layouts. A scanned PDF has no text to find unless OCR has run on it, which only macOS offers.
 
-## Research assistant and voice
+## AI assistant and voice
 
 | Feature | macOS | Windows | Linux | iOS | Android |
 | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Desktop dictation runs a Whisper model you download once. iOS uses Apple's built
 
 Desktop git uses the `git` installed on your computer, so install it first. Without it, a new universe can't start a repository. iOS and Android carry their own git and need nothing extra. See [Sync and sharing](sync-and-sharing.md).
 
-On mobile, the **Import** tab offers **Documents** only, and the first-run setup skips its import step. The Zotero panels under **Settings → Integrations** still show there, but they depend on a source you can only choose under **Import → Zotero** on desktop.
+On mobile, the Import page offers **Documents** only, and the first-run setup skips its voice and import steps. The Zotero panels under **Settings → Integrations** still show there, but they depend on a source you can only choose under **Import → Zotero** on desktop.
 
 ## The system around the app
 
@@ -68,6 +68,7 @@ On mobile, the **Import** tab offers **Documents** only, and the first-run setup
 | Siri, Shortcuts and Spotlight | No | No | No | Yes | No |
 | Control Center and Lock Screen controls | No | No | No | Yes | No |
 | Menu bar | Yes | Yes | Yes | iPad | No |
+| Text size for the whole app | Yes | No | Yes | No | No |
 | App lock with a passcode | Yes | Yes | Yes | Yes | Yes |
 | Biometric unlock | Touch ID | Windows Hello | No | Face ID or Touch ID | Fingerprint or face |
 | Calendar reminders while the app is closed | No | No | No | Yes | Yes |
@@ -81,7 +82,7 @@ The [download page](https://aboutminerva.com/download) has every build, and [Get
 
 ### macOS
 
-Minerva runs on Apple Silicon and Intel Macs with macOS 11 or later. Each has its own build, and the one-line installer picks the right one. The Intel build has no Kokoro voice and no voice engine, so no Ultraresearch. See [Research assistant and voice](#research-assistant-and-voice).
+Minerva runs on Apple Silicon and Intel Macs with macOS 11 or later. Each has its own build, and the one-line installer picks the right one. The Intel build has no Kokoro voice and no voice engine, so no Ultraresearch. See [AI assistant and voice](#ai-assistant-and-voice).
 
 The app is signed with a Developer ID but isn't notarized by Apple. The one-line installer sets it up with no prompts. If you install from the disk image and macOS won't open the app, or it bounces in the Dock without opening, clear the quarantine flag once:
 

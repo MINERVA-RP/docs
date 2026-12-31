@@ -5,7 +5,7 @@ description: "Minerva in one page, and the handful of words you need to make sen
 
 Minerva is a workspace for research. You read papers, write notes, plan your work and talk it through with an AI assistant in one app, and everything is kept as plain files in a folder you own.
 
-<Screen id="library" alt="The Minerva library, a searchable list of papers beside a tree of notes, boards and spaces" />
+<Screen id="library" alt="The Minerva library, a searchable list of documents beside a tree of notes, boards and spaces" />
 
 ## What makes it different
 
@@ -19,11 +19,11 @@ Minerva is a workspace for research. You read papers, write notes, plan your wor
 | Word | What it means |
 | --- | --- |
 | **Universe** | The folder that holds one body of work (its documents, notes, boards, spaces and settings). A window has one universe open. You can have several, and each can be a git repository. |
-| **Library** | The papers and documents in a universe. Search, filter and tag them here. |
-| **Notes** | Your writing (Markdown notes, canvases, task boards and spaces), arranged in a tree you control. |
+| **Library** | The documents in a universe, such as papers, books and web pages. Search, filter and tag them here. |
+| **Notes** | Your writing and planning (Markdown notes, canvases, boards and spaces), arranged in folders in the sidebar. |
 | **Space** | A saved layout for a project. You arrange widgets in it and come back to it later. |
 | **Widget** | A tile inside a space, such as a board, a note, a terminal or a browser. Not the same as the [home screen widgets](widgets.md) your operating system shows. |
-| **Assistant** | The AI you talk to. It uses real tools to search your library, read papers and propose changes. |
+| **AI assistant** | The AI you talk to. It uses real tools to search your library, read papers and propose changes. |
 
 ## Where to go next
 

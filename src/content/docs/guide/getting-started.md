@@ -64,21 +64,23 @@ On Android the universe lives in the app's own folder, so **New universe…** ma
 A new universe opens a short **Welcome to Minerva** setup. Each step applies straight away, and **Skip setup** leaves at any point:
 
 1. **Appearance.** Set your theme and editor preferences.
-2. **Voices.** These are optional downloads for dictation and reading aloud.
+2. **Voices.** On a computer, these are optional downloads for dictation and reading aloud.
 3. **AI.** Connect a provider you have access to. See [Models and privacy](models-and-privacy.md) for the options, including fully local ones.
-4. **Import.** Bring in a library from Zotero, Obsidian or Notion.
+4. **Import.** On a computer, bring in a library from Zotero, Obsidian or Notion.
+5. **Privacy.** Choose whether to share anonymous usage data.
 
 Everything here is also in Settings, so you can change it later.
 
 ## Bring in your first papers
 
-Press **Import** in the sidebar and paste an arXiv link, a DOI or a PDF link, or drop in a file. On a phone, tap **+** at the top of **Home** or **Library**, or **Save** on any paper in the Home feed. Minerva fetches the details, files the paper in your library and makes its text searchable. [Library and import](library-and-import.md) covers every source, including batches and whole libraries.
+Click the **Import** icon in the icon rail on the left and paste an arXiv link, a DOI or a PDF link. You can also drop files anywhere in the window. On a phone, tap **+** at the top of **Home** or **Library**, or **Save** on any paper in the Home feed. Minerva fetches the details, files the paper in your library and makes its text searchable. [Library and import](library-and-import.md) covers every source, including batches and whole libraries.
 
 Then open a paper in the [reader](reader.md) and put your [notes](notes-and-writing.md) beside it.
 
 ## Learn your way around
 
 - <kbd>Cmd/Ctrl</kbd> <kbd>/</kbd> lists the [keyboard shortcuts](../reference/shortcuts.md), and you can rebind most of them in **Settings → Keyboard shortcuts**.
-- The [dashboard](dashboard.md) shows what you were reading, what's due and what to read next.
+- The [Dashboard](dashboard.md) shows what you were working on, what's due and what to read next.
+- <kbd>Cmd/Ctrl</kbd> <kbd>Z</kbd> takes back what you did last, including deleting a document, a note or a folder. See [Undo a change](workspace.md#undo-a-change).
 - [Spaces](workspace.md) keep a separate layout for each project.
 - On a phone, the tab bar along the bottom has **Home**, **Library**, **Assistant** and **You**. See [On a phone or tablet](workspace.md#on-a-phone-or-tablet).

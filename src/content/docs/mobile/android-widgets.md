@@ -44,7 +44,7 @@ Android changes three things compared with iOS:
   Backup can't restore one library's titles onto another device.
 - **No reload budget.** Pushing RemoteViews isn't rate-limited, so the sync uses
   a short interval (`ANDROID_TIMING` in `lib/iosWidgetsSync.ts`). The snapshot
-  also carries eight rows and each card's column as well as its colour label
+  also carries eight rows and each card's column as well as its color label
   (iOS carries only the label), since a column change costs nothing to publish.
 - **Still no Rust or webview in the widget.** The system calls a provider to
   draw a widget that was just placed, resized or restored after a reboot, and it
@@ -70,8 +70,8 @@ than fixed families:
 | widget | default | narrow (< 220dp wide, i.e. 2 cells) | wider |
 | --- | --- | --- | --- |
 | Library | 4x2 | count tile ("128 documents") | header with count, then as many recent papers as fit |
-| Tasks | 4x2 | count tile ("9 open tasks") | header with count, then as many open cards as fit, each with its colour dot and `Board · Column` |
-| Quick Actions | 4x1 | 2x2 grid of tiles, or at 2x1 a row of bare glyphs | one row of four labelled tiles, with a header once it's ≥ 110dp tall |
+| Tasks | 4x2 | count tile ("9 open tasks") | header with count, then as many open cards as fit, each with its color dot and `Board · Column` |
+| Quick Actions | 4x1 | 2x2 grid of tiles, or at 2x1 a row of bare glyphs | one row of four labeled tiles, with a header once it's ≥ 110dp tall |
 
 From Android 12 on, the launcher reports every size it may show the widget at
 (portrait and landscape), and the provider builds a RemoteViews for each
@@ -83,14 +83,14 @@ font setting doesn't clip the last row. Its constants mirror
 
 ## Look
 
-- **Colours.** From Android 12 on, the surface and text use the system's
+- **Colors.** From Android 12 on, the surface and text use the system's
   dynamic (wallpaper) neutrals (`values-v31`, `values-night-v31`), the way the
   iOS widgets sit on the system material. Before 12, they use the app's own
   light and dark tokens from `src/index.css`. The accent is always the app's
   `--accent`.
-- **Card colour dots** use the app's `--tab-group-*` palette in both themes. The
+- **Card color dots** use the app's `--tab-group-*` palette in both themes. The
   dot is a `level-list` (`drawable/minerva_widget_dot.xml`) rather than a baked
-  colour, so it follows dark mode when the launcher re-inflates, without a
+  color, so it follows dark mode when the launcher re-inflates, without a
   republish.
 - **Glyphs** are the app's own lucide icons converted to VectorDrawables. To
   change one, edit the map in `scripts/android-widget-icons.mjs`, rerun it and

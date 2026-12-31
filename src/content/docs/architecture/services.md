@@ -74,7 +74,7 @@ Signed out, the app shows only the login screen, so the last column below mostly
 | Update manifests | A background check fails silently and tries again. A manual check shows the error | Not applicable |
 | Analytics | Rows stay in the local queue, oldest dropped past the cap | The flusher does nothing while it has no token. A rejected batch stays queued |
 | Heartbeat | Ignored | Skipped with no token. A refusal is ignored |
-| Feedback | An error notification. The draft is kept | Sending is disabled with the reason shown. A refusal shows as an error |
+| Feedback | The dialog says why beside its button, and the draft is kept | Sending is disabled with the reason shown. A refusal shows as an error |
 | Crash reports | As analytics and feedback | As analytics and feedback |
 | Claude skill | Can't be downloaded. An installed copy keeps working, since it only uses the local MCP server | Not applicable |
 | Extension updates | The extension stays on its version, silently | Not applicable |
@@ -121,13 +121,13 @@ None of these go through the Minerva site or need a Minerva account. Each is cal
 | Hacker News, Europe PMC | Discovery feeds | None | [`feeds.rs`](source:src-tauri/src/commands/feeds.rs) |
 | GitHub releases | On desktop, the Pandoc and Typst downloads Export offers when neither is installed | None | [`tools.rs`](source:src-tauri/src/commands/export/tools.rs). See [Export](export.md) |
 | OpenReview | Import by link, the person's submissions and their reviews, posting replies | The person's OpenReview session. Guests are refused since mid-2026 | [`fetch/openreview_api.rs`](source:src-tauri/core/src/fetch/openreview_api.rs), [`openreview_service.rs`](source:src-tauri/core/src/fetch/openreview_service.rs). See [0032](../decisions/0032-openreview-session-and-device-cache.md) |
-| alphaXiv | Its Hot, For you and Following feeds and the person's folders in Discover, an opt-in search source, the paper sidebar's folders and notes, and the assistant's alphaXiv tools, all through its MCP server | The person's alphaXiv sign-in or API key, per device | [`alphaxiv.rs`](source:src-tauri/src/commands/alphaxiv.rs), [`tools.ts`](source:src/lib/ai/alphaxiv/tools.ts). See [0033](../decisions/0033-alphaxiv-through-its-mcp-server.md) |
+| alphaXiv | Its Hot, For you and Following feeds and the person's folders in Discover, an opt-in search source, the folders and notes in a paper's details panel, and the assistant's alphaXiv tools, all through its MCP server | The person's alphaXiv sign-in or API key, per device | [`alphaxiv.rs`](source:src-tauri/src/commands/alphaxiv.rs), [`tools.ts`](source:src/lib/ai/alphaxiv/tools.ts). See [0033](../decisions/0033-alphaxiv-through-its-mcp-server.md) |
 | NeurIPS, PMLR | Import by link | None | [`src-tauri/core/src/fetch`](source:src-tauri/core/src/fetch) |
 | DuckDuckGo, Wikipedia | The assistant's `web_search` tool | None | [`webSearch.ts`](source:src/lib/ai/tools/builtin/webSearch.ts) |
 | Zotero | Import, sync and export, when configured | The person's key | [`fetch/zotero`](source:src-tauri/core/src/fetch/zotero), [`zotero_export.rs`](source:src-tauri/src/commands/zotero_export.rs) |
 | AI providers | The assistant, when configured | The person's key or CLI login | [`ai_chat.rs`](source:src-tauri/src/commands/ai_chat.rs). See [AI subsystem](ai.md) |
 
-A failure here stays with that source. Discovery reports per-catalogue errors in `source_errors` while the others return results. Enrichment records the failure against that paper and moves on to the next step.
+A failure here stays with that source. Discovery reports per-catalog errors in `source_errors` while the others return results. Enrichment records the failure against that paper and moves on to the next step.
 
 ## Why it's built this way
 

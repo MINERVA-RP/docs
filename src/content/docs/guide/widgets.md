@@ -35,9 +35,9 @@ Windows and Linux have no widgets. Use the [quick-entry bar](quick-entry.md) fro
 
 **Tasks** shows open cards from your [boards](task-boards.md). Done cards are left out.
 
-- On macOS, small is the open count and the next three cards. Medium shows the count beside the next few, under their column, and large up to eight, with how many more are waiting. Each card shows its colour label, and its board when the widget shows more than one.
-- On iPhone and iPad, small is the open count and the next three cards. Medium shows the count beside the next few. Each card shows its colour label, and its board when the widget shows more than one. To follow a single board, touch and hold the widget, choose **Edit Widget** and pick it. Only boards Minerva has open are offered, and if you later close that board the widget says so instead of showing other boards' cards.
-- On Android, a narrow widget is the open count. A wider one shows the count and as many cards as fit, each with its colour label, board and column.
+- On macOS, small is the open count and the next three cards. Medium shows the count beside the next few, under their column, and large up to eight, with how many more are waiting. Each card shows its color label, and its board when the widget shows more than one.
+- On iPhone and iPad, small is the open count and the next three cards. Medium shows the count beside the next few. Each card shows its color label, and its board when the widget shows more than one. To follow a single board, touch and hold the widget, choose **Edit Widget** and pick it. Only boards Minerva has open are offered, and if you later close that board the widget says so instead of showing other boards' cards.
+- On Android, a narrow widget is the open count. A wider one shows the count and as many cards as fit, each with its color label, board and column.
 
 **Quick Actions** has four buttons (**Import**, **Assistant**, **New Note** and **Dashboard**).
 
@@ -53,7 +53,7 @@ Widgets don't let you edit anything. Every tap opens Minerva, and it needs a uni
 | A task row | That card's board |
 | A small Library widget | On macOS, iOS and iPadOS, the last document you opened. On Android, the library. |
 | A small Tasks widget | On macOS, the next card's board. On iOS and Android, the library. |
-| **Import** | The Import tab |
+| **Import** | The Import page |
 | **Assistant** | On macOS, the docked assistant panel. On iOS and Android, the assistant's tab. |
 | **New Note** | A new, untitled note |
 | **Dashboard** | The Dashboard |
@@ -90,7 +90,7 @@ The snapshot holds the titles, authors and years of your recent documents, the t
 
 ## Related
 
-- [Task boards](task-boards.md)
+- [Boards](task-boards.md)
 - [Dashboard](dashboard.md)
 - [Quick entry](quick-entry.md)
 - [Workspace and spaces](workspace.md), for the widgets inside a space
