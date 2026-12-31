@@ -84,7 +84,7 @@ The card shows the reference and whether it's in your library. When it isn't, **
 
 When other documents in your library cite the same work, the card's **Cited in your library** section quotes a sentence from each of up to three of them, newest first, with the citation marked. Click a sentence to open that document there.
 
-Resting the pointer on another link inside the paper, such as "Table 1", previews the page it goes to. Zoom and move around in the preview, or press **Go to page** to go there.
+Resting the pointer on another link inside the paper, such as "Table 1", previews the page it goes to. Zoom and move around in the preview, or press **Go to page** to go there. The page numbers in a table of contents, an index or a "cited on pages" note show no preview. Click one to go to its page.
 
 The **Connections** tab has the paper's **Reference graph**, **Cited by** and **References**. See the [knowledge graph](knowledge-graph.md). Under each document in **Cited by**, Minerva quotes the sentences it cites this paper in. Documents that quote it come first, newest first. Click a sentence to open the document at that sentence.
 
